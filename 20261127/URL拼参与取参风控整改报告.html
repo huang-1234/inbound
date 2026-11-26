@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三条 COE 复盘与 URL 拼参 / 取参风控整改报告</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --line: #e5e7eb;
+    --text: #1f2329;
+    --muted: #646a73;
+    --accent: #2f6feb;
+    --p0: #d93026;
+    --p1: #d97706;
+    --p2: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 80px; }
+  header { border-bottom: 2px solid var(--text); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 28px; line-height: 1.35; margin: 0 0 10px; letter-spacing: -.3px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  h3 { font-size: 16px; margin: 26px 0 10px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #b42318;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  .cards { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0 30px; }
+  .card {
+    flex: 1 1 180px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card .num { font-size: 30px; font-weight: 700; line-height: 1.2; }
+  .card .label { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .card.p0 .num { color: var(--p0); }
+  .card.p1 .num { color: var(--p1); }
+  .card.acc .num { color: var(--accent); }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin-right: 8px;
+    vertical-align: 2px;
+  }
+  .badge.p0 { background: var(--p0); }
+  .badge.p1 { background: var(--p1); }
+  .badge.p2 { background: var(--p2); }
+  .risk {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--p2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    background: #fff;
+  }
+  .risk.p0 { border-left-color: var(--p0); }
+  .risk.p1 { border-left-color: var(--p1); }
+  .risk h3 { margin: 0 0 8px; }
+  .risk dl { margin: 0; display: grid; grid-template-columns: 66px 1fr; gap: 4px 12px; }
+  .risk dt { color: var(--muted); font-size: 13px; }
+  .risk dd { margin: 0; }
+  .note {
+    background: #fff8e6;
+    border: 1px solid #f5d98a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .note strong { color: #8a5a00; }
+  .boundary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  @media print { .wrap { padding: 0; } .risk, .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>三条 COE 复盘与 URL 拼参 / 取参风控整改报告</h1>
+  <div class="meta">日期：2026-11-27　·　事实来源：用户提供的分析文本（含三条内网 COE 链接）　·　源码未复核，证据边界见文末</div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="num">3</div><div class="label">已复盘 COE</div></div>
+  <div class="card acc"><div class="num">7</div><div class="label">命中风险点</div></div>
+  <div class="card p0"><div class="num">2</div><div class="label">P0 紧急项</div></div>
+  <div class="card p1"><div class="num">3</div><div class="label">P1 高优项</div></div>
+  <div class="card"><div class="num">4</div><div class="label">POST 相关 COE</div></div>
+</div>
+
+<h2>一、结论摘要</h2>
+<p>三条 COE 指向同一类根因：<strong>URL 被当作凭证 / 用户态的搬运通道，且缺少统一的拼参与取参约束</strong>。</p>
+<ul>
+  <li>当前工程命中 <strong>7 处</strong>（P0 × 2、P1 × 3、P2 × 2），另有 1 项补充风险（保险截图 base64 走 POST body）。</li>
+  <li>最高优先级：<code>formatUrl</code>（直接影响小程序 WebView 跳转）与 <code>report.ts</code>（合规链路静默丢数据）。</li>
+  <li>整改主线：凭证不进 URL → 统一拼参 / 取参工具 → 长度预算前置 → 解析容错 → 参数单一数据源 → 缓存可失效 → 失败不静默。</li>
+  <li><strong>POST 专项补充</strong>：把 token 从 URL 挪进 body 只能规避通道类风险，<strong>规避不了 token 来源 / 生命周期 / 结构问题，且失败更难观测</strong>（详见第四章）。</li>
+</ul>
+
+<h2>二、三条 COE 的共性</h2>
+<table>
+  <thead><tr><th style="width:100px">COE</th><th>事故</th><th>根因类型</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/263202">263202</a></td><td>开票 webview 跳转失败</td><td>凭证（全量 token）拼进 URL，长度超限，微信识别失败</td></tr>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/278048">278048</a></td><td>综提单页「优惠校验失败」，176 笔错误订单</td><td>前置页缓存的 token 拼到提单页 URL，与当前登录态不一致；页面接口与下单接口取值来源不同</td></tr>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/278570">278570</a></td><td>商后台职伤详情白屏</td><td>手拼 query，iframe 上出现 <code>token=&amp;token=xxx</code>，空值被 <code>.trim()</code> 抛出</td></tr>
+  </tbody>
+</table>
+<ol>
+  <li><strong>URL 过长</strong>：全量凭证进入 URL，超出外部容器（微信）限制。</li>
+  <li><strong>凭证 / 用户态进 URL 且双源</strong>：缓存态与当前态并存，页面接口与下单接口取值不一致。</li>
+  <li><strong>手拼 query 不判空、不判重、不 encode</strong>：双 key、空值、特殊字符错位。</li>
+</ol>
+
+<h2>三、当前工程命中项明细</h2>
+
+<div class="risk p0">
+  <h3><span class="badge p0">P0-1</span>formatUrl 手拼全量 token（关联 263202 / 278570）</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-stay-gift/src/utils.ts:5-14</code>；调用点 <code>index.tsx:100</code>、<code>GiveGiftModal/index.tsx:23</code></dd>
+    <dt>机理</dt><dd><code>userid=${userId}&amp;token=${token}</code> 手拼；token 未 encode（含 <code>+</code> / <code>=</code> 会错位）、未判空（可拼出 <code>token=undefined</code>）、未判重（URL 已带 token 则出现两个 token）、无长度控制。微信小程序跳转时外层还会整体 <code>encodeURIComponent</code> 再包一层，长度约膨胀 3 倍（估算值，待核实）；<code>couponListJumpUrl</code> 本身较长时即为 263202 的复现路径。MRN 端 WebView 走同一函数。</dd>
+    <dt>影响</dt><dd>跳转失败；鉴权失败；H5 可能取到空 token（取决于 H5 取参实现，待核实）。</dd>
+    <dt>建议</dt><dd>移除 URL 中的全量 token，改一次性 code / header / cookie；接入统一 <code>appendQuery</code>；拼接前做长度预算，超限降级并打点；空值跳过、同键去重。</dd>
+  </dl>
+</div>
+
+<div class="risk p0">
+  <h3><span class="badge p0">P0-2</span>回溯上报拼参未 encode 且失败静默（关联 263202 型）</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-insurance-tying/src/utils/trace/report.ts:30-39</code></dd>
+    <dt>机理</dt><dd>上报 URL query 拼 <code>token/userId/uuid</code> 未 encode；token 含 <code>+</code> / <code>&amp;</code> 时鉴权静默失败；<code>catch</code> 直接 <code>return false</code>，无打点、无重试；<code>ok: !!response?.data?.message</code> 用 <code>message</code> 判成功不可靠。</dd>
+    <dt>影响</dt><dd>合规材料丢失且无法感知。</dd>
+    <dt>建议</dt><dd>凭证改 header，query 只用短 ID；统一 encode；成功判定改用 code / status；失败独立打点 + error code + 有限重试。</dd>
+  </dl>
+</div>
+
+<div class="risk p1">
+  <h3><span class="badge p1">P1-1</span>InsuranceItem 拼参缺陷 + traceContext 未传（关联 278570）</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-insurance-tying/src/components/InsuredItem/index.tsx:81-96</code>；调用点 <code>index.tsx:325-339</code></dd>
+    <dt>机理</dt><dd>用 <code>url.indexOf('?')</code> 判断，不处理 hash 路由（<code>#/page</code> 场景参数会落进 hash）；不判重（后端模板已带同名字段则变双 key）；<code>params</code> 为空时仍拼分隔符。且当前 <code>index.tsx</code> 根本未给 <code>InsuranceItem</code> 传 <code>traceContext</code>，实际输出为 <code>url?</code>（裸问号），H5 拿不到 <code>sessionId</code>。</dd>
+    <dt>影响</dt><dd>hash 路由下参数失效；双 key；双通道同 <code>uniqueId</code> 设计未生效。</dd>
+    <dt>建议</dt><dd>补传 <code>traceContext</code>；统一 <code>appendQuery</code>（hash 在 query 之后）；空参数不拼分隔符。</dd>
+  </dl>
+</div>
+
+<div class="risk p1">
+  <h3><span class="badge p1">P1-2</span>用户态缓存绑定在 __duo__ 引用上（关联 278048）</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-insurance-tying/src/index.tsx:77-79</code></dd>
+    <dt>机理</dt><dd><code>useMemo(() =&gt; __duo__.getCommonParams().userInfo, [__duo__])</code>：token 被缓存，多账号切换后若 <code>__duo__</code> 引用不变（框架实例复用）就不重算。</dd>
+    <dt>影响</dt><dd>轻则 401 丢材料；重则截图（含姓名、证件号）记到别人名下。</dd>
+    <dt>建议</dt><dd>缓存绑定 <code>userId</code> + 过期时间；账号切换事件强刷；token 只允许一个来源，禁止「URL 优先、用户态兜底」。</dd>
+  </dl>
+</div>
+
+<div class="risk p1">
+  <h3><span class="badge p1">P1-3</span>支付回跳解析 / 拼参缺陷</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-lifecycle-logic/src/utils/payOrder.mrn.ts:19-56</code>、<code>hotel-submit-lifecycle-logic/src/utils.ts:138-174</code></dd>
+    <dt>机理</dt><dd><code>queryParse</code> 用 <code>split('=')</code> 只取第一段，<code>extra_data</code> 为 JSON / base64 含 <code>=</code> 会被截断，后续 <code>JSON.parse(extra_data)</code> 抛错；<code>parseUrl</code> 不处理 hash；<code>transBizData</code> 手拼 <code>key=value</code> 未 encode，值含 <code>&amp;</code> / <code>#</code> 污染后续参数；query 为空时拼出 <code>baseUrl?</code>。</dd>
+    <dt>影响</dt><dd>回跳解析失败、参数污染、业务中断。</dd>
+    <dt>建议</dt><dd>统一 <code>parseQuery</code> / <code>appendQuery</code>：按首个 <code>=</code> 切分（<code>indexOf</code> + <code>slice</code>），<code>decodeURIComponent</code> 包 try-catch，hash 在 query 之后处理。</dd>
+  </dl>
+</div>
+
+<div class="risk">
+  <h3><span class="badge p2">P2</span>通用工具同样存在截断与解码异常</h3>
+  <dl>
+    <dt>位置</dt><dd><code>hotel-submit-room-detail/src/utils.ts:4-15</code>、<code>hotel-submit-preview-logic/src/report.ts:96-112</code></dd>
+    <dt>机理</dt><dd><code>split('=')</code> 截断；<code>decodeURIComponent</code> 无 try-catch，遇 <code>%</code> 抛 <code>URIError</code> 中断逻辑。</dd>
+    <dt>影响</dt><dd>room-detail 用其取 <code>goods_id / shop_id</code> 决定打开哪个房型，解析错即业务错误。</dd>
+    <dt>建议</dt><dd>收敛到统一工具，禁止各包自行实现。</dd>
+  </dl>
+</div>
+
+<div class="note">
+  <strong>补充风险 · 截图 base64 走 POST body：</strong>保险截图 base64 放在 POST body，PNG 全屏无压缩、无大小校验，是「263202 超长」的 body 版本——会以 413 形式丢材料。建议上传前压缩并设大小上限，超限走独立错误码与打点。
+</div>
+
+<h2>四、POST 入参与 token 生命周期专项</h2>
+<p>补充判断：POST body 能规避「链接过长、URL 日志、<code>+</code> / <code>=</code> 编码」这几类通道问题，但<strong>规避不了 token 本身的来源、生命周期和结构问题，而且更难被发现</strong>。历史 COE 中恰好有一条就是 body 取 token 造成的。</p>
+
+<h3>4.1 风险迁移表</h3>
+<table>
+  <thead><tr><th>URL 传参的风险</th><th style="width:120px">POST body 是否规避</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>链接过长（微信识别失败、414）</td><td>✅ 规避</td><td>改受 body size 限制（通常 2MB / 10MB，需确认网关实际配置），超限变 413</td></tr>
+    <tr><td>token 进 access log / Referer / 分享链接</td><td>✅ 规避</td><td>但会被请求体日志、APM、错误上报采集，泄露面只是换了地方</td></tr>
+    <tr><td><code>+</code>、<code>&amp;</code>、<code>=</code> 未 encode 导致解析错位</td><td>✅ 规避</td><td>JSON 结构化传输，但要防「字符串里再套一层 query」</td></tr>
+    <tr><td>空值 / 重复 key（<code>token=&amp;token=</code>）</td><td>✅ 规避</td><td>结构化字段不会重复，除非服务端做了 URL 兜底</td></tr>
+    <tr><td><strong>token 来源不一致（双源）</strong></td><td>❌ 不规避</td><td>这是 COE 278048 的根因</td></tr>
+    <tr><td><strong>缓存旧 token / 账号切换未刷新</strong></td><td>❌ 不规避</td><td>145661 同族</td></tr>
+    <tr><td><strong>入参结构 / 字段层级错</strong></td><td>❌ 不规避，且更隐蔽</td><td>URL 里能肉眼看出来，body 只能抓包</td></tr>
+    <tr><td><strong>失败更难观测</strong></td><td>❌ 恶化</td><td>400 / 401 不会抛 JS error，前端监控无感</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 历史 COE 证据</h3>
+<table>
+  <thead><tr><th style="width:80px">COE</th><th>与 POST 入参的关系</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/278048">278048</a></td><td><strong>最直接</strong>。复盘中写明：填单页接口的 token 从请求 URL 取（App 网络库自动加，正确），下单接口的 token 从 <strong>body</strong> 取，而 body 里是前置团详页缓存的旧 token（错误）。同一页面两条取值来源，176 笔错误订单、7.6 小时</td></tr>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/282670">282670</a></td><td>POST 入参从「URL 手拼 query」改成「query 对象交给 axios」，少包一层 <code>query</code> 字段 → 400。低频功能，<strong>上线 3 个月才被发现</strong>，灰度期间无人触发</td></tr>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/145661">145661</a></td><td>账号维度的缓存上下文未清理，切换账号后仍用上一个账号的数据。与 token 缓存同族</td></tr>
+    <tr><td><a href="https://coe.mws.sankuai.com/detail/98103">98103</a></td><td>GET 链接过长，与 263202 同类（反向说明 body 确实能规避这一类）</td></tr>
+  </tbody>
+</table>
+<p><strong>结论</strong>：POST 不会重演 263202 / 278570，但<strong>会重演 278048</strong>——因为 278048 的问题不在传输通道，而在「token 从哪来、什么时候刷新、各接口取的是不是同一份」。</p>
+<div class="note"><strong>口径提醒（待核实）：</strong>上一版分析称 278048 是「前置页缓存的 token 拼到提单页 URL」，本节称「页面接口从 URL 取（正确）、下单接口从 body 取旧 token」。两者对<strong>双源根因</strong>一致，但对<strong>承载通道</strong>的描述不一致；具体以 COE 复盘原文为准。</div>
+
+<h3>4.3 当前项目的混合模式判断</h3>
+<p>当前回溯上报 <code>report.ts:30-39</code> 是<strong>混合模式</strong>，两头的风险都占了：</p>
+<ul>
+  <li><code>token/userId/uuid</code> 在 <strong>URL query</strong>（未 encode）→ 263202 / 278570 的通道问题；</li>
+  <li>截图 base64 在 <strong>body</strong> → 413、请求体可能进日志；</li>
+  <li>token 来自 <code>__duo__.getCommonParams().userInfo</code> 的 <code>useMemo</code> 缓存 → <strong>278048 / 145661 的取值问题</strong>；</li>
+  <li>失败 <code>catch</code> 直接返回 false，无 error code 打点 → 282670 式的「长期无人发现」。</li>
+</ul>
+<p>也就是说：即使把 token 从 query 挪到 body，当前实现仍有两处会重演 278048（<strong>token 缓存不刷新、无失败观测</strong>）。</p>
+
+<h3>4.4 POST / token 生命周期规矩</h3>
+<ol>
+  <li><strong>token 只走 header</strong>（<code>Authorization</code> / <code>X-Token</code>），query 和 body 都不放；body 只放业务数据。</li>
+  <li><strong>单一取值来源</strong>：所有接口（查询、截图上报、下单）统一调 <code>getAuth()</code> 取当前用户态，禁止「URL 优先、body 兜底」或反过来的双源。</li>
+  <li><strong>缓存绑定身份</strong>：token / 用户态缓存必须绑定 <code>userId</code> + 过期时间，账号切换强制失效，<code>sessionId</code> 一并重置。</li>
+  <li><strong>入参用类型约束</strong>：POST 入参要求服务端 schema 校验，前端用 TS interface + 统一 request 封装，避免 282670 那种「少包一层」。</li>
+  <li><strong>失败可观测</strong>：区分 401 / 403 / 400 / 413 / 超时，打独立 error code；body 不进日志，但必须能追溯 token 是否过期。</li>
+  <li><strong>大小预算</strong>：截图上传前校验单张与总 body 体积，超限先降级（压缩 / 裁剪）再发。</li>
+</ol>
+
+<h2>五、要立的七条规矩</h2>
+<ol>
+  <li><strong>凭证不进 URL</strong>：token 只走 header / cookie / 一次性 code；URL 只放短、非敏感、可枚举的 ID。确需传递时用 code 换 token。</li>
+  <li><strong>禁止手拼 query</strong>：统一一个 <code>appendQuery / parseQuery</code>（URL API 或 URLSearchParams），自动 encode、跳过空值、处理 hash 在 query 之后、同键去重。</li>
+  <li><strong>长度预算前置</strong>：拼接前算总长，超阈值打点告警并降级（如小程序端只带 <code>sessionId</code> 不带 <code>uuid</code>）；跳转前调用内部 URL 校验（原文称已有 2000 字符限制规则，<strong>规则文档链接待补</strong>）。</li>
+  <li><strong>解析必须容错</strong>：按第一个 <code>=</code> 切分（<code>indexOf</code> + <code>slice</code>），<code>decodeURIComponent</code> 包 try-catch，支持 <code>#/route?x=1</code>。</li>
+  <li><strong>参数单一数据源</strong>：同一语义参数只允许一个来源（token 只从用户态取，禁止「URL 优先、用户态兜底」双源），查询 / 下单 / 上报取同一份。</li>
+  <li><strong>缓存必须可失效</strong>：token / 用户态缓存绑定 <code>userId</code> + 过期时间，账号切换强刷；禁止跨页面用 URL 搬运用户态。</li>
+  <li><strong>空值不拼、失败不静默</strong>：空 / undefined 一律不拼参数；拼接失败、长度超限、鉴权失败要有独立打点和 error code。</li>
+</ol>
+
+<h2>六、优先级与验收要点</h2>
+<table>
+  <thead><tr><th style="width:70px">阶段</th><th>改造项</th><th>核心交付物</th><th>验收要点</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge p0">P0</span></td><td><code>formatUrl</code> 移除 token 进 URL</td><td>新 <code>appendQuery</code> + 调用方改造</td><td>小程序 / MRN 跳转成功；URL 无全量 token；超长降级并打点</td></tr>
+    <tr><td><span class="badge p0">P0</span></td><td><code>report.ts</code> encode + 失败可观测</td><td>encode、成功判定、打点 / 重试</td><td>含 <code>+</code> <code>&amp;</code> token 可鉴权；失败有 error code 与打点</td></tr>
+    <tr><td><span class="badge p0">P0</span></td><td><code>report.ts</code> token 挪 header + 去 <code>useMemo</code> 缓存</td><td><code>getAuth()</code> 单一来源、header 透传</td><td>query / body 均无 token；账号切换后取当前态</td></tr>
+    <tr><td><span class="badge p0">P0</span></td><td>上报失败分类打点</td><td>401 / 403 / 400 / 413 / 超时独立 error code</td><td>失败有告警，不再长期静默</td></tr>
+    <tr><td><span class="badge p1">P1</span></td><td><code>InsuranceItem</code> 补 <code>traceContext</code> + 统一拼参</td><td>调用点传参、<code>appendQuery</code> 处理 hash / 去重</td><td>H5 收到 <code>sessionId</code>；hash 路由正确；无 <code>url?</code> 裸问号</td></tr>
+    <tr><td><span class="badge p1">P1</span></td><td>用户态缓存可失效</td><td>绑定 <code>userId</code> + TTL + 账号切换强刷</td><td>多账号切换后 token 与截图归属正确</td></tr>
+    <tr><td><span class="badge p1">P1</span></td><td>支付回跳解析收敛</td><td><code>parseQuery</code> / <code>appendQuery</code></td><td><code>extra_data</code> 含 <code>=</code> 完整解析；无 <code>baseUrl?</code></td></tr>
+    <tr><td><span class="badge p2">P2</span></td><td>通用解析工具收敛</td><td>统一工具替换各包实现</td><td>非法 <code>%</code> 不抛错；<code>goods_id / shop_id</code> 解析正确</td></tr>
+    <tr><td>补充</td><td>截图上传压缩与大小校验</td><td>上传前单张 / 总 body 体积预算 + 降级 + 错误码</td><td>超限压缩 / 裁剪后再发，无 413 静默丢失</td></tr>
+    <tr><td>补充</td><td>POST 入参结构约束</td><td>服务端 schema 校验 + 前端 TS interface / 统一 request 封装</td><td>字段层级错误被拦截并返回明确 400 错误码</td></tr>
+  </tbody>
+</table>
+
+<h2>七、建议验收用例</h2>
+<table>
+  <thead><tr><th style="width:40px">#</th><th style="width:46%">输入</th><th>期望</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>token 含 <code>+</code> <code>=</code> <code>&amp;</code></td><td>encode 后可正确取回，无参数错位</td></tr>
+    <tr><td>2</td><td>URL 已带 token，再拼一次</td><td>仅一个 token 键，新值覆盖</td></tr>
+    <tr><td>3</td><td>token 为 <code>undefined</code> / 空串</td><td>不拼该参数，不出现 <code>token=</code></td></tr>
+    <tr><td>4</td><td>URL 带 hash：<code>#/page?x=1</code></td><td>新参数插在 <code>#</code> 之前</td></tr>
+    <tr><td>5</td><td><code>couponListJumpUrl</code> 较长 + 小程序外层编码</td><td>总长在预算内；超限降级并打点</td></tr>
+    <tr><td>6</td><td>多账号切换</td><td><code>userInfo</code> / token 刷新，材料归属正确</td></tr>
+    <tr><td>7</td><td><code>extra_data</code> 为含 <code>=</code> 的 base64</td><td>解析完整，<code>JSON.parse</code> 成功</td></tr>
+    <tr><td>8</td><td>query 含孤立 <code>%</code></td><td>解码不抛 <code>URIError</code>，保留原值</td></tr>
+    <tr><td>9</td><td>上报鉴权失败</td><td>有打点、error code、有限重试</td></tr>
+    <tr><td>10</td><td><code>params</code> 为空</td><td>不产生裸 <code>?</code></td></tr>
+    <tr><td>11</td><td>截图 PNG 超过上限</td><td>压缩或拒绝，有独立错误码与提示</td></tr>
+    <tr><td>12</td><td>检查上报请求的 token 位置</td><td>只在 header，query 与 body 均无</td></tr>
+    <tr><td>13</td><td>账号切换后立即上报</td><td>取到新账号 token，<code>sessionId</code> 同步重置</td></tr>
+    <tr><td>14</td><td>查询 / 上报 / 下单各接口取 token</td><td>都走 <code>getAuth()</code>，值一致</td></tr>
+    <tr><td>15</td><td>POST 入参层级错误（如少包一层 query）</td><td>服务端 schema 拦截，返回明确 400 错误码与打点</td></tr>
+    <tr><td>16</td><td>413 / 401 / 超时</td><td>各有独立 error code 与打点，不静默</td></tr>
+  </tbody>
+</table>
+
+<h2>八、证据与边界</h2>
+<div class="boundary">
+  <ul>
+    <li><strong>事实来源</strong>：用户提供的两份分析文本，共六条 COE 链接（263202 / 278048 / 278570 / 282670 / 145661 / 98103；均属 <code>coe.mws.sankuai.com</code> 内网，本次未访问）。其中 176 笔错误订单、7.6 小时、上线 3 个月才被发现等数字均引自原文。</li>
+    <li><strong>源码未复核</strong>：<code>/Users/huangsq/meituan/...</code> 路径在本机不存在，本报告中的文件路径、行号与缺陷描述均引自原文，未做代码级验证。</li>
+    <li><strong>待核实项</strong>：原文提到的「2000 字符限制规则」未附规则文档链接，实施前需确认具体阈值与适用端；<code>encodeURIComponent</code> 外层再编码约 3 倍膨胀为估算，需按实际 URL 实测；H5「取第一个 token」的行为依赖其取参实现，待核实；<strong>278048 的通道口径不一致</strong>（第一份称旧 token 拼到提单页 URL，第二份称页面接口从 URL 取、下单接口从 body 取旧 token，双源根因一致但通道描述不一致，以 COE 复盘原文为准）；POST body 的「通常 2MB / 10MB」为原文概述，需确认实际网关 / 框架配置。</li>
+    <li><strong>建议性质</strong>：第四章专项判断、第五章规矩、第六至七章优先级与验收用例为工程建议，非已验证结论。</li>
+  </ul>
+</div>
+
+<footer>生成日期：2026-11-27　·　文档位置：/Users/huangshuiqing/WorkBuddy/java-code/20261127/</footer>
+
+</div>
+</body>
+</html>
