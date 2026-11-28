@@ -3,3 +3,6 @@ dist/
 target/
 *.log
 .DS_Store
+
+# husky 运行时目录，由 `husky` 命令（package.json 的 prepare）自动生成
+.husky/_

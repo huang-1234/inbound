@@ -1,0 +1,4 @@
+# asdf / mise 读取。与 .nvmrc、package.json 的 packageManager、volta 字段保持一致。
+nodejs 22.22.2
+pnpm 12.15.0
+yarn 1.22.22
