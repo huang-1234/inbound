@@ -11,19 +11,16 @@ import { useDisplay } from '../api/display'
 import { ErrorBanner, errorBanner } from '../components/ErrorBanner'
 import { AmountLine } from '../components/AmountLine'
 import { CancelPolicy } from '../components/CancelPolicy'
-import { DateTimeDual, parts } from '../components/DateTimeDual'
+import { DateTimeDual } from '../components/DateTimeDual'
+import { PriceBreakdown } from '../components/PriceBreakdown'
+import { formatStamp } from '../lib/date'
+import { actionsFor, can } from '../domain/order-status'
 import styles from './OrderDetailPage.module.css'
 
-function stamp(at: number, tz: string): string {
-  const value = parts(at, tz)
-  return `${value.date} ${value.time}`
-}
-
 function dualStamp(at: number, hotelTz: string, displayTz: string): string {
-  const hotel = parts(at, hotelTz)
-  if (hotelTz === displayTz) return `${hotel.date} ${hotel.time}`
-  const display = parts(at, displayTz)
-  return `${hotel.date} ${hotel.time} / ${display.date} ${display.time}`
+  const hotel = formatStamp(at, hotelTz)
+  if (hotelTz === displayTz) return hotel
+  return `${hotel} / ${formatStamp(at, displayTz)}`
 }
 
 export function OrderDetailPage() {
@@ -100,7 +97,7 @@ export function OrderDetailPage() {
         </div>
         <div className={styles.kv}>
           <T id="LABEL_UPDATED_AT" className={styles.metaLabel} />
-          <span className={styles.mono} translate="no" data-notranslate>{stamp(order.updatedAt, tz)}</span>
+          <span className={styles.mono} translate="no" data-notranslate>{formatStamp(order.updatedAt, tz)}</span>
         </div>
       </section>
 
@@ -132,14 +129,15 @@ export function OrderDetailPage() {
 
       <section className={styles.card}>
         <T id="PRICE_TITLE" className={styles.cardTitle} />
-        {order.amounts.items.map((item, index) => (
-          <AmountLine
-            key={`${item.itemType}-${index}`}
-            labelKey={codeKey(descriptionKeys, item.descriptionCode, 'DESC_UNKNOWN')}
-            money={item}
-          />
-        ))}
-        <AmountLine labelKey="LABEL_TOTAL" money={order.amounts.total} />
+        <PriceBreakdown
+          currency={order.amounts.total.currency}
+          total={order.amounts.total}
+          lines={order.amounts.items.map((item, index) => ({
+            key: `${item.itemType}-${index}`,
+            labelKey: codeKey(descriptionKeys, item.descriptionCode, 'DESC_UNKNOWN'),
+            money: item,
+          }))}
+        />
         <AmountLine labelKey="LABEL_DISPLAY_AMOUNT" money={order.amounts.display} />
         {order.amounts.display.rate !== undefined && (
           <div className={styles.kv}>
@@ -151,7 +149,7 @@ export function OrderDetailPage() {
           <div className={styles.kv}>
             <T id="LABEL_RATE_LOCKED_AT" className={styles.metaLabel} />
             <span className={styles.mono} translate="no" data-notranslate>
-              {stamp(order.amounts.display.lockedAt, tz)}
+              {formatStamp(order.amounts.display.lockedAt, tz)}
             </span>
           </div>
         )}
@@ -224,12 +222,16 @@ export function OrderDetailPage() {
       )}
 
       <div className="sticky-action">
-        <button type="button" className="secondary" onClick={() => query.refetch()}>
-          <T id="BTN_REFRESH" />
-        </button>
-        <button type="button" onClick={() => navigateWithQuery('/orders/cancel', { orderId })}>
-          <T id="BTN_CANCEL_ORDER" />
-        </button>
+        {actionsFor(order.orderStatus).includes('refresh') && (
+          <button type="button" className="secondary" onClick={() => query.refetch()}>
+            <T id="BTN_REFRESH" />
+          </button>
+        )}
+        {can(order.orderStatus, 'cancel') && (
+          <button type="button" onClick={() => navigateWithQuery('/orders/cancel', { orderId })}>
+            <T id="BTN_CANCEL_ORDER" />
+          </button>
+        )}
       </div>
     </main>
   )

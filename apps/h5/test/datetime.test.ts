@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parts } from '../src/components/DateTimeDual'
+import { parts } from '../src/lib/date'
 
 describe('DateTimeDual 时区与 DST', () => {
   it('绝对时间戳按 IANA 时区转换，DST 切换日不差一小时', () => {

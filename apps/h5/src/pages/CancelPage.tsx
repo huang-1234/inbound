@@ -10,7 +10,8 @@ import { cancelOrder, getOrder, useCancelPreview, useRefund } from '../api/order
 import { useDisplay } from '../api/display'
 import { ErrorBanner, errorBanner, type Banner } from '../components/ErrorBanner'
 import { AmountLine } from '../components/AmountLine'
-import { DateTimeDual, parts } from '../components/DateTimeDual'
+import { DateTimeDual } from '../components/DateTimeDual'
+import { parts } from '../lib/date'
 import { track } from '../telemetry/events'
 import styles from './CancelPage.module.css'
 

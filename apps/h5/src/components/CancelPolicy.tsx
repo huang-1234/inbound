@@ -1,7 +1,8 @@
 import { T } from '../i18n/translateAdapter'
 import { codeKey, deadlineRuleKeys, penaltyTypeKeys } from '../i18n/codeMap'
 import { formatMoney } from './AmountLine'
-import { DateTimeDual, parts } from './DateTimeDual'
+import { DateTimeDual } from './DateTimeDual'
+import { parts } from '../lib/date'
 import type { CancelPolicy as CancelPolicyData } from '../api/types'
 import styles from './CancelPolicy.module.css'
 

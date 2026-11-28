@@ -10,6 +10,7 @@ export type TelemetryEvent =
   | 'api_error_code'
   | 'account_switch'
   | 'stale_response_dropped'
+  | 'amount_mismatch'
 
 const SENSITIVE_KEY = /(docno|passport|name|amount|email|phone|orderno|token|address)/i
 // 方案 §7：上报走统一网关；未配置地址时本地只计数，不发请求。

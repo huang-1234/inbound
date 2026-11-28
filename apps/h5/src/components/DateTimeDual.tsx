@@ -1,27 +1,7 @@
 import { T } from '../i18n/translateAdapter'
 import type { TranslationKey } from '../i18n/zh-CN'
+import { parts, zoneOffset } from '../lib/date'
 import styles from './DateTimeDual.module.css'
-
-export function parts(at: number, tz: string): { date: string; time: string } {
-  const formatter = new Intl.DateTimeFormat('zh-CN', {
-    timeZone: tz,
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hour12: false,
-  })
-  const values: Record<string, string> = {}
-  for (const part of formatter.formatToParts(at)) {
-    if (part.type !== 'literal') values[part.type] = part.value
-  }
-  return {
-    date: `${values.year}-${values.month}-${values.day}`,
-    time: `${values.hour}:${values.minute}`,
-  }
-}
-
-function zoneOffset(at: number, tz: string): string {
-  const formatter = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
-  return formatter.formatToParts(at).find((part) => part.type === 'timeZoneName')?.value ?? tz
-}
 
 export function DateTimeDual({ at, hotelTz, displayTz, labelKey }: {
   at: number
