@@ -13,7 +13,7 @@ export type CancelReasonCode = 'PLAN_CHANGED' | 'FLIGHT_CHANGED' | 'BOOKED_ELSEW
 export type RefundEtaCode = '7_15' | '3_7'
 export type ServiceHoursCode = 'SERVICE_HOURS_0900_2100' | 'SERVICE_HOURS_24H'
 export type DeadlineRuleCode = 'HOTEL_LOCAL_DAY_18:00'
-export type DescriptionCode = 'ROOM_2_NIGHTS' | 'CITY_TAX'
+export type DescriptionCode = 'ROOM_2_NIGHTS' | 'ROOM_NIGHTS' | 'CITY_TAX'
 export type TimelineEventCode =
   | 'ORDER_CREATED' | 'PAY_SUCCEEDED' | 'HOTEL_CONFIRMED' | 'ORDER_CANCELLED'
   | 'REFUND_REQUESTED' | 'REFUND_ACCEPTED' | 'REFUND_SUCCEEDED' | 'REFUND_FAILED'
@@ -25,6 +25,8 @@ export type ErrorCode =
   | 'ORDER_STATUS_CONFLICT' | 'CANCEL_DEADLINE_PASSED' | 'PENALTY_CHANGED' | 'REFUND_IN_PROGRESS'
   | 'DOWNSTREAM_UNAVAILABLE' | 'RATE_LIMITED' | 'PAYLOAD_TOO_LARGE' | 'REQUEST_TIMEOUT'
   | 'INTERNAL_ERROR' | 'ORDER_NOT_FOUND' | 'TERMS_LANG_UNAVAILABLE' | 'RISK_REJECTED'
+  // 以下为前端本地产生的错误码（无服务端响应），不属于契约 §8.2 的服务端错误码。
+  | 'NETWORK_ERROR'
 
 export const orderStatusKeys: Record<OrderStatusCode, TranslationKey> = {
   CREATED: 'ORDER_STATUS_CREATED',
@@ -67,6 +69,7 @@ export const amountItemKeys: Record<AmountItemTypeCode, TranslationKey> = {
 
 export const descriptionKeys: Record<DescriptionCode, TranslationKey> = {
   ROOM_2_NIGHTS: 'DESC_ROOM_2_NIGHTS',
+  ROOM_NIGHTS: 'DESC_ROOM_NIGHTS',
   CITY_TAX: 'DESC_CITY_TAX',
 }
 
@@ -136,6 +139,7 @@ export const errorKeys: Record<ErrorCode, TranslationKey> = {
   ORDER_NOT_FOUND: 'ERROR_ORDER_NOT_FOUND',
   TERMS_LANG_UNAVAILABLE: 'ERROR_TERMS_LANG_UNAVAILABLE',
   RISK_REJECTED: 'ERROR_GENERIC',
+  NETWORK_ERROR: 'ERROR_NETWORK',
 }
 
 const maps = [

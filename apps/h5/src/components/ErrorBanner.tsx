@@ -10,6 +10,18 @@ export interface Banner {
   params?: InterpolationParams
 }
 
+// 带 {requestId} 的模板在拿不到编号时降级为无编号文案，避免出现「请求编号 -」。
+const PLAIN_FALLBACK: Partial<Record<TranslationKey, TranslationKey>> = {
+  ERROR_GENERIC: 'ERROR_GENERIC_PLAIN',
+  ERROR_INTERNAL_ERROR: 'ERROR_INTERNAL_PLAIN',
+  ERROR_UNKNOWN: 'ERROR_UNKNOWN_PLAIN',
+}
+
+function withRequestId(key: TranslationKey, requestId?: string): Banner {
+  if (requestId) return { key, params: { requestId } }
+  return { key: PLAIN_FALLBACK[key] ?? key }
+}
+
 export function errorBanner(error: ApiError): Banner {
   switch (error.code) {
     case 'PRICE_CHANGED': {
@@ -35,11 +47,14 @@ export function errorBanner(error: ApiError): Banner {
       return { key: 'ERROR_ORDER_STATUS_CONFLICT', params: { currentStatus: String(error.params.currentStatus ?? '-') } }
     case 'RATE_LIMITED':
       return { key: 'ERROR_RATE_LIMITED', params: { seconds: Math.ceil(Number(error.params.retryAfterMs ?? 0) / 1000) } }
+    case 'NETWORK_ERROR':
+      return { key: 'ERROR_NETWORK' }
     case 'INTERNAL_ERROR':
+      return withRequestId('ERROR_INTERNAL_ERROR', error.requestId)
     case 'UNKNOWN':
-      return { key: 'ERROR_GENERIC', params: { requestId: error.requestId ?? '-' } }
+      return withRequestId('ERROR_UNKNOWN', error.requestId)
     default:
-      return { key: errorKeys[error.code as keyof typeof errorKeys] ?? 'ERROR_UNKNOWN', params: { requestId: error.requestId ?? '-' } }
+      return withRequestId(errorKeys[error.code as keyof typeof errorKeys] ?? 'ERROR_UNKNOWN', error.requestId)
   }
 }
 

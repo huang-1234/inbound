@@ -1,6 +1,6 @@
 import { T } from '../i18n/translateAdapter'
 import { codeKey, deadlineRuleKeys, penaltyTypeKeys } from '../i18n/codeMap'
-import { AmountLine } from './AmountLine'
+import { formatMoney } from './AmountLine'
 import { DateTimeDual, parts } from './DateTimeDual'
 import type { CancelPolicy as CancelPolicyData } from '../api/types'
 import styles from './CancelPolicy.module.css'
@@ -19,15 +19,17 @@ export function CancelPolicy({ policy, hotelTz, displayTz }: {
         at={policy.freeCancelDeadlineAt}
         hotelTz={hotelTz}
         displayTz={displayTz}
-        labelKey="LABEL_CANCEL_POLICY"
+        labelKey="LABEL_FREE_CANCEL_DEADLINE"
       />
       {policy.deadlineRuleCode && (
         <T id={codeKey(deadlineRuleKeys, policy.deadlineRuleCode, 'OPTIONAL_UNAVAILABLE')} className={styles.rule} />
       )}
       {policy.rules.map((rule, index) => (
-        <div className={styles.rule} key={`${rule.penaltyType}-${index}`}>
+        <div className={styles.ruleRow} key={`${rule.penaltyType}-${index}`}>
           <T id={codeKey(penaltyTypeKeys, rule.penaltyType, 'PENALTY_UNKNOWN')} />
-          <AmountLine labelKey="LABEL_PENALTY" money={rule.fee} />
+          <span className={styles.ruleFee} translate="no" data-notranslate>
+            {formatMoney(rule.fee)} {rule.fee.currency}
+          </span>
         </div>
       ))}
     </section>

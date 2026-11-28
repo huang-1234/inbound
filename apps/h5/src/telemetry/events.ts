@@ -12,6 +12,8 @@ export type TelemetryEvent =
   | 'stale_response_dropped'
 
 const SENSITIVE_KEY = /(docno|passport|name|amount|email|phone|orderno|token|address)/i
+// 方案 §7：上报走统一网关；未配置地址时本地只计数，不发请求。
+const TELEMETRY_URL = import.meta.env.VITE_TELEMETRY_URL as string | undefined
 let dropped = 0
 
 export function getTelemetryDropCount(): number {
@@ -23,13 +25,17 @@ export function track(event: TelemetryEvent, fields: Record<string, string | num
   for (const [key, value] of Object.entries(fields)) {
     if (!SENSITIVE_KEY.test(key)) safe[key] = value
   }
+  if (!TELEMETRY_URL) {
+    dropped += 1
+    return
+  }
   const payload = JSON.stringify({ event, fields: safe })
   const ok = typeof navigator.sendBeacon === 'function'
-    ? navigator.sendBeacon('/api/v1/telemetry', payload)
+    ? navigator.sendBeacon(TELEMETRY_URL, payload)
     : false
   if (!ok) {
     dropped += 1
-    void fetch('/api/v1/telemetry', {
+    void fetch(TELEMETRY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: payload,

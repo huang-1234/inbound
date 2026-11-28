@@ -1,13 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { T, TranslationProvider } from './i18n/translateAdapter'
 import { DisplayProvider, useDisplay } from './api/display'
-import { setAccountChangeHandler, setAuth } from './api/auth'
+import { setAccountChangeHandler } from './api/auth'
 import { clearEtags } from './api/client'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { OrderDetailPage } from './pages/OrderDetailPage'
 import { CancelPage } from './pages/CancelPage'
+import { PAGE_ROUTES } from './routes'
 import styles from './App.module.css'
 
 declare global {
@@ -24,6 +25,12 @@ setAccountChangeHandler(() => {
   queryClient.clear()
   clearEtags()
 })
+
+const ROUTE_ELEMENTS: Record<string, ReactNode> = {
+  '/checkout': <CheckoutPage />,
+  '/orders': <OrderDetailPage />,
+  '/orders/cancel': <CancelPage />,
+}
 
 const LANGS = ['zh-CN', 'en-US', 'de-DE', 'ru-RU']
 const TIMEZONES = ['Asia/Shanghai', 'America/New_York', 'Europe/London', 'Europe/Berlin', 'Asia/Tokyo']
@@ -62,9 +69,9 @@ function Routing() {
       <DisplayBar />
       <Routes>
         <Route path="/" element={<Navigate to="/checkout" replace />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/orders/:orderId" element={<OrderDetailPage />} />
-        <Route path="/orders/:orderId/cancel" element={<CancelPage />} />
+        {PAGE_ROUTES.map((route) => (
+          <Route key={route.path} path={route.path} element={ROUTE_ELEMENTS[route.path]} />
+        ))}
         <Route path="*" element={<Navigate to="/checkout" replace />} />
       </Routes>
     </TranslationProvider>
@@ -72,11 +79,6 @@ function Routing() {
 }
 
 export function App() {
-  useEffect(() => {
-    const auth = window.__AUTH__
-    if (auth) setAuth(auth.token, auth.userId, auth.expiresAt)
-  }, [])
-
   return (
     <QueryClientProvider client={queryClient}>
       <DisplayProvider>

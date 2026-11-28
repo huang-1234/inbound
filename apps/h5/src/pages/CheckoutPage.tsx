@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate, useSearchParams } from 'react-router-dom'
 import { T, CriticalText } from '../i18n/translateAdapter'
+import { usePageQuery } from '../pageQuery'
 import { codeKey, descriptionKeys } from '../i18n/codeMap'
 import { APP_VERSION, ApiError, MIN_CLIENT_VERSION, compareVersion, newIdempotencyKey } from '../api/client'
 import { createOrder, createQuote } from '../api/orders'
@@ -22,19 +22,18 @@ function parseAt(value: string | null): number {
 }
 
 export function CheckoutPage() {
-  const [params, setParams] = useSearchParams()
-  const navigate = useNavigate()
+  const { query, navigateWithQuery } = usePageQuery()
   const queryClient = useQueryClient()
   const { lang, tz } = useDisplay()
 
   const quoteInput = useMemo<QuoteRequest>(() => ({
-    hotelId: params.get('hotelId') ?? '',
-    roomTypeId: params.get('roomTypeId') ?? '',
-    checkInAt: parseAt(params.get('checkInAt')),
-    checkOutAt: parseAt(params.get('checkOutAt')),
-    guestCount: Math.max(1, Number(params.get('guestCount') ?? 1) || 1),
-    displayCurrency: params.get('displayCurrency') ?? 'USD',
-  }), [params])
+    hotelId: query.hotelId ?? '',
+    roomTypeId: query.roomTypeId ?? '',
+    checkInAt: parseAt(query.checkInAt),
+    checkOutAt: parseAt(query.checkOutAt),
+    guestCount: Math.max(1, Number(query.guestCount ?? 1) || 1),
+    displayCurrency: query.displayCurrency ?? 'USD',
+  }), [query])
 
   const canQuote = Boolean(quoteInput.hotelId && quoteInput.roomTypeId && quoteInput.checkInAt && quoteInput.checkOutAt)
   const quoteQuery = useQuery({
@@ -146,7 +145,7 @@ export function CheckoutPage() {
         termsAccepted: { version: quote.terms.version, lang: quote.terms.recommendedLang ?? lang },
       }, key)
       keyRef.current = null
-      navigate(`/orders/${created.orderId}`)
+      navigateWithQuery('/orders', { orderId: created.orderId })
     } catch (cause) {
       await handleError(cause as ApiError)
     } finally {
@@ -183,7 +182,7 @@ export function CheckoutPage() {
             <T id="LABEL_QUOTE_CURRENCY" />
             <input value={entry.displayCurrency} onChange={(event) => setEntry({ ...entry, displayCurrency: event.target.value })} />
           </label>
-          <button type="button" onClick={() => setParams({
+          <button type="button" onClick={() => navigateWithQuery('/checkout', {
             hotelId: entry.hotelId, roomTypeId: entry.roomTypeId,
             checkInAt: String(Date.parse(entry.checkIn)), checkOutAt: String(Date.parse(entry.checkOut)),
             guestCount: entry.guestCount, displayCurrency: entry.displayCurrency,

@@ -60,7 +60,7 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.fail(ErrorCode.INVALID_PARAM, param("field", e.getParameterName())));
     }
 
-    /** 路径参数类型不匹配（如 orderId=abc）同样是参数错误，不是内部错误。 */
+    /** 路径参数类型不匹配（如 refundId=abc）同样是参数错误，不是内部错误。注意 orderId 已改字符串接收，不在此列。 */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
         metrics.apiError(ErrorCode.INVALID_PARAM.getCode());

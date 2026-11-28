@@ -105,6 +105,12 @@ export interface TermsAcceptance {
   lang: string
 }
 
+// 详情快照用 acceptedLang；下单请求用 lang。两者字段名不同，来自契约 §5.2 / §5.3。
+export interface TermsSnapshot {
+  version: string
+  acceptedLang: string
+}
+
 export interface CreateOrderRequest {
   quoteId: string
   displayCurrency: string
@@ -161,7 +167,7 @@ export interface OrderDetail {
   refund: RefundDetail | null
   refundUnavailable?: boolean
   serviceLanguage?: { languages: string[]; hoursCode: ServiceHoursCode }
-  termsSnapshot: TermsAcceptance
+  termsSnapshot: TermsSnapshot
 }
 
 export interface CancelPreview {

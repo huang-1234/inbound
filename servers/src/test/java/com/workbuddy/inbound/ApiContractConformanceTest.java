@@ -22,6 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
@@ -435,9 +436,60 @@ class ApiContractConformanceTest {
         assertEquals(paidAt, paid.get("paidAt").asLong());
 
         assertError(getRaw("/api/v1/orders/999999999/pay-result", u), 404, "ORDER_NOT_FOUND", null, null);
-        assertError(getRaw("/api/v1/orders/abc/pay-result", u), 400, "INVALID_PARAM", "field", "orderId");
+        assertError(getRaw("/api/v1/orders/abc/pay-result", u), 404, "ORDER_NOT_FOUND", null, null);
         long other = user();
         assertError(getRaw("/api/v1/orders/" + orderId + "/pay-result", other), 403, "FORBIDDEN", null, null);
+    }
+
+    // ---------------------------------------------------------------- 订单引用
+
+    @Test
+    @DisplayName("{orderId} 同时接受内部 id 与订单号：4 个端点解析一致，越权与非法入参不放松")
+    void orderRefAcceptsIdAndOrderNo() throws Exception {
+        long u = user();
+        String quoteId = quoteData(u).get("quoteId").asText();
+        JsonNode created = createData(u, quoteId, "conf-orderref-1");
+        String orderId = created.get("orderId").asText();
+        String orderNo = created.get("orderNo").asText();
+        assertTrue(orderNo.startsWith("INB"), orderNo);
+
+        // 详情：id / 订单号 / 小写订单号 三种写法同一份数据
+        JsonNode byId = data(getJson("/api/v1/orders/" + orderId, u));
+        JsonNode byNo = data(getJson("/api/v1/orders/" + orderNo, u));
+        JsonNode byLower = data(getJson("/api/v1/orders/" + orderNo.toLowerCase(Locale.ROOT), u));
+        assertEquals(orderId, byNo.get("orderId").asText());
+        assertEquals(orderId, byLower.get("orderId").asText());
+        assertEquals(orderNo, byNo.get("orderNo").asText());
+        assertEquals(byId.get("orderStatus").asText(), byNo.get("orderStatus").asText());
+        assertEquals(byId.get("version").asInt(), byNo.get("version").asInt());
+
+        // 支付结果查询、取消试算同样支持订单号
+        assertEquals("PENDING_PAY",
+                data(getJson("/api/v1/orders/" + orderNo + "/pay-result", u)).get("orderStatus").asText());
+        assertEquals(orderId,
+                data(getJson("/api/v1/orders/" + orderNo + "/cancel-preview", u)).get("orderId").asText());
+
+        // 执行取消：订单号提交后，用同一 key + 主键重放，命中同一条幂等记录
+        callback(payBody(orderNo, 123_456L, "pay-conf-orderref", System.currentTimeMillis()));
+        String cancelBody = "{\"cancelReasonCode\":\"FLIGHT_CHANGED\",\"expectedPenalty\":{\"amount\":0,"
+                + "\"currency\":\"CNY\"},\"termsAccepted\":{\"version\":\"cn-2026-11-01\",\"lang\":\"en-US\"}}";
+        JsonNode cancelled = data(postCancel(u, orderNo, "conf-orderref-cancel", cancelBody));
+        assertEquals(orderId, cancelled.get("orderId").asText());
+        assertEquals("CANCELLING", cancelled.get("orderStatus").asText());
+        JsonNode replay = data(postCancel(u, orderId, "conf-orderref-cancel", cancelBody));
+        assertEquals(cancelled.get("refundNo").asText(), replay.get("refundNo").asText());
+
+        // 不放松：他人订单号 403；查不到的一律 404（不再按「像不像数字」判 400）
+        long other = user();
+        assertError(getRaw("/api/v1/orders/" + orderNo, other), 403, "FORBIDDEN", null, null);
+        assertError(getRaw("/api/v1/orders/INB99999999999999999999", u), 404, "ORDER_NOT_FOUND", null, null);
+        assertError(getRaw("/api/v1/orders/abc", u), 404, "ORDER_NOT_FOUND", null, null);
+        // 20 位数字段：超出 long 上限，当不了主键，也不是任何订单号 → 只是"不存在"
+        assertError(getRaw("/api/v1/orders/20261128161742862084", u), 404, "ORDER_NOT_FOUND", null, null);
+        assertError(getRaw("/api/v1/orders/20261128161742862084/pay-result", u), 404, "ORDER_NOT_FOUND", null, null);
+        assertError(getRaw("/api/v1/orders/20261128161742862084/cancel-preview", u), 404, "ORDER_NOT_FOUND", null, null);
+        // 400 只保留给超长入参（长度上限 64）
+        assertError(getRaw("/api/v1/orders/" + "a".repeat(65), u), 400, "INVALID_PARAM", "field", "orderId");
     }
 
     // ---------------------------------------------------------------- 取消与退款
@@ -714,7 +766,7 @@ class ApiContractConformanceTest {
         long owner = user();
         JsonNode created = createData(owner, quoteData(owner).get("quoteId").asText(), "conf-header-1");
         assertError(getRaw("/api/v1/orders/999999999", owner), 404, "ORDER_NOT_FOUND", null, null);
-        assertError(getRaw("/api/v1/orders/abc", owner), 400, "INVALID_PARAM", "field", "orderId");
+        assertError(getRaw("/api/v1/orders/abc", owner), 404, "ORDER_NOT_FOUND", null, null);
 
         // 未传 X-Trace-Id 时服务端生成，并回写响应头
         MvcResult detail = mvc.perform(authed(get("/api/v1/orders/" + created.get("orderId").asText()), owner))

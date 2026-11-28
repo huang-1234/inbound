@@ -38,9 +38,9 @@ function renderPage() {
     <QueryClientProvider client={new QueryClient()}>
       <DisplayProvider>
         <TranslationProvider lang="zh-CN">
-          <MemoryRouter initialEntries={['/orders/1/cancel']}>
+          <MemoryRouter initialEntries={['/orders/cancel?orderId=1']}>
             <Routes>
-              <Route path="/orders/:orderId/cancel" element={<CancelPage />} />
+              <Route path="/orders/cancel" element={<CancelPage />} />
             </Routes>
           </MemoryRouter>
         </TranslationProvider>

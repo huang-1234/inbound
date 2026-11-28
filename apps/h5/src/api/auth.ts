@@ -37,6 +37,23 @@ export function invalidateAuth(): void {
   auth = null
 }
 
+/**
+ * 登录态注入必须在首个请求发出前完成，否则子组件 effect 里的查询会先以无 token 发出，
+ * 触发一次 401 + 刷新失败。因此在 createRoot().render() 之前同步调用。
+ * 生产环境只认宿主注入的 window.__AUTH__；开发态可用 .env.development 的 VITE_DEV_AUTH_TOKEN。
+ */
+export function bootstrapAuth(): void {
+  const injected = window.__AUTH__
+  if (injected) {
+    setAuth(injected.token, injected.userId, injected.expiresAt)
+    return
+  }
+  const devToken = import.meta.env.DEV ? import.meta.env.VITE_DEV_AUTH_TOKEN : undefined
+  if (devToken) {
+    setAuth(devToken, devToken.startsWith('u_') ? devToken.slice(2) : 'dev', Date.now() + 24 * 3600 * 1000)
+  }
+}
+
 export async function refreshAuth(): Promise<boolean> {
   if (refreshing) return refreshing
   refreshing = (async () => {

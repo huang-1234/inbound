@@ -7,6 +7,7 @@ import com.workbuddy.inbound.dto.Dtos;
 import com.workbuddy.inbound.service.CancelService;
 import com.workbuddy.inbound.service.DetailService;
 import com.workbuddy.inbound.service.OrderQueryService;
+import com.workbuddy.inbound.service.OrderRefResolver;
 import com.workbuddy.inbound.service.OrderService;
 import com.workbuddy.inbound.service.PaymentService;
 import com.workbuddy.inbound.service.QuoteService;
@@ -36,17 +37,19 @@ public class OrderController {
     private final CancelService cancelService;
     private final RefundService refundService;
     private final PaymentService paymentService;
+    private final OrderRefResolver orderRef;
 
     public OrderController(QuoteService quoteService, OrderService orderService, OrderQueryService orderQueryService,
                            DetailService detailService, CancelService cancelService, RefundService refundService,
-                           PaymentService paymentService) {
+                           PaymentService paymentService, OrderRefResolver orderRef) {
+        this.paymentService = paymentService;
+        this.orderRef = orderRef;
         this.quoteService = quoteService;
         this.orderService = orderService;
         this.orderQueryService = orderQueryService;
         this.detailService = detailService;
         this.cancelService = cancelService;
         this.refundService = refundService;
-        this.paymentService = paymentService;
     }
 
     @PostMapping("/orders/quotes")
@@ -70,15 +73,22 @@ public class OrderController {
             @RequestParam(name = "cursor", required = false) String cursor,
             @Parameter(description = "每页条数，1–100，默认 20", example = "20")
             @RequestParam(name = "limit", required = false) Integer limit,
-            @Parameter(description = "按订单状态过滤，大小写不敏感；不传则全部", example = "PAID")
+            @Parameter(description = "按订单状态过滤，大小写不敏感；不传则全部。常用值 "
+                    + "PENDING_PAY / CONFIRMED / CANCELLED（PAID 是秒级瞬态，会被酒店确认立刻推进为 CONFIRMED，"
+                    + "不适合作列表过滤条件）")
             @RequestParam(name = "status", required = false) String status) {
         return ApiResponse.ok(orderQueryService.list(cursor, limit, status));
     }
 
+    @Operation(
+            summary = "订单详情",
+            description = "orderId 按字符串接收：既可传内部主键（如 6），也可传订单号（如 INB20261128161742862084），二者等价；都查不到返回 404 ORDER_NOT_FOUND。")
     @GetMapping("/orders/{orderId}")
-    public ResponseEntity<Object> detail(@PathVariable long orderId,
-                                         @RequestHeader(name = "If-None-Match", required = false) String ifNoneMatch) {
-        Model.Order order = detailService.order(orderId, RequestContext.get().getUserId());
+    public ResponseEntity<Object> detail(
+            @Parameter(description = "订单引用（字符串）：内部 id 或订单号，两种写法等价", example = "6")
+            @PathVariable String orderId,
+            @RequestHeader(name = "If-None-Match", required = false) String ifNoneMatch) {
+        Model.Order order = detailService.order(orderRef.resolve(orderId), RequestContext.get().getUserId());
         String etag = detailService.etag(order);
         String serverTime = String.valueOf(System.currentTimeMillis());
         if (etag.equals(ifNoneMatch)) {
@@ -90,20 +100,29 @@ public class OrderController {
                 .body(ApiResponse.ok(detailService.detail(order)));
     }
 
+    @Operation(summary = "支付结果查询", description = "orderId 按字符串接收，支持内部 id 或订单号，规则同订单详情。")
     @GetMapping("/orders/{orderId}/pay-result")
-    public ApiResponse<Map<String, Object>> payResult(@PathVariable long orderId) {
-        return ApiResponse.ok(paymentService.payResult(orderId, RequestContext.get().getUserId()));
+    public ApiResponse<Map<String, Object>> payResult(
+            @Parameter(description = "订单引用（字符串）：内部 id 或订单号，两种写法等价", example = "6")
+            @PathVariable String orderId) {
+        return ApiResponse.ok(paymentService.payResult(orderRef.resolve(orderId), RequestContext.get().getUserId()));
     }
 
+    @Operation(summary = "取消试算", description = "orderId 按字符串接收，支持内部 id 或订单号，规则同订单详情。")
     @GetMapping("/orders/{orderId}/cancel-preview")
-    public ApiResponse<Map<String, Object>> cancelPreview(@PathVariable long orderId) {
-        return ApiResponse.ok(cancelService.preview(orderId, RequestContext.get().getUserId()));
+    public ApiResponse<Map<String, Object>> cancelPreview(
+            @Parameter(description = "订单引用（字符串）：内部 id 或订单号，两种写法等价", example = "6")
+            @PathVariable String orderId) {
+        return ApiResponse.ok(cancelService.preview(orderRef.resolve(orderId), RequestContext.get().getUserId()));
     }
 
+    @Operation(summary = "执行取消", description = "orderId 按字符串接收，支持内部 id 或订单号；两种写法生成的幂等指纹一致。")
     @PostMapping("/orders/{orderId}/cancel")
-    public ApiResponse<Map<String, Object>> cancel(@PathVariable long orderId,
-                                                   @Valid @RequestBody Dtos.CancelRequest req) {
-        return ApiResponse.ok(cancelService.cancel(orderId, req));
+    public ApiResponse<Map<String, Object>> cancel(
+            @Parameter(description = "订单引用（字符串）：内部 id 或订单号，两种写法等价", example = "6")
+            @PathVariable String orderId,
+            @Valid @RequestBody Dtos.CancelRequest req) {
+        return ApiResponse.ok(cancelService.cancel(orderRef.resolve(orderId), req));
     }
 
     @GetMapping("/refunds/{refundId}")

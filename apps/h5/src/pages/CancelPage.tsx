@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
 import { T, Overlay } from '../i18n/translateAdapter'
+import { usePageQuery } from '../pageQuery'
 import {
   cancelReasonKeys, codeKey, fxModeKeys, penaltyTypeKeys, refundEtaKeys, refundStatusKeys, eventKeys,
   type CancelReasonCode,
@@ -17,7 +17,8 @@ import styles from './CancelPage.module.css'
 type Step = 'preview' | 'confirm' | 'progress'
 
 export function CancelPage() {
-  const { orderId = '' } = useParams()
+  const { query } = usePageQuery()
+  const orderId = query.orderId ?? ''
   const { lang, tz } = useDisplay()
   const previewQuery = useCancelPreview(orderId)
   const preview = previewQuery.data

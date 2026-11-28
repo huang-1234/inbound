@@ -1,7 +1,101 @@
-.metaLabel { display: block; color: #606670; margin-block-start: 8px; }
-.hotelName { display: block; font-size: 18px; font-weight: 600; margin-block: 4px; }
-.hotelAddress { display: block; color: #606670; font-size: 12px; margin-block: 4px; }
-.status { display: block; font-size: 16px; font-weight: 600; }
-.guest { display: flex; gap: 12px; flex-wrap: wrap; padding-block: 4px; }
-.event { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 4px; }
-.eventTime { color: #8a9099; font-size: 12px; font-variant-numeric: tabular-nums; }
+.page { display: flex; flex-direction: column; gap: 12px; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid #dbe7ff;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eaf1ff, #f8fbff);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -36px;
+  inset-inline-end: -40px;
+  inline-size: 130px;
+  block-size: 130px;
+  border-radius: 50%;
+  background: rgb(47 111 237 / 8%);
+}
+
+.heroTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.heroCaption { display: block; color: #5d6b80; font-size: 12px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #2f6fed;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge[data-status='CANCELLED'],
+.badge[data-status='REFUND_FAILED'],
+.badge[data-status='CLOSED'] { background: #c5221f; }
+
+.badge[data-status='CANCELLING'],
+.badge[data-status='PENDING_PAY'] { background: #e08c00; }
+
+.hotelName {
+  margin: 8px 0 6px;
+  font-size: 22px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.hotelMeta { display: block; color: #4b5563; font-size: 12px; margin-block-start: 4px; overflow-wrap: anywhere; }
+
+.copyButton {
+  margin-block-start: 12px;
+  padding-inline: 12px;
+  font-size: 12px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid #eceef2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cardTitle { display: block; margin-block-end: 10px; font-size: 15px; font-weight: 600; }
+.metaLabel { color: #6b7280; font-size: 12px; }
+.kv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-block: 4px; }
+.mono { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+.guestRow { padding-block: 10px; border-block-end: 1px solid #eef0f2; }
+.guestRow:last-child { border-block-end: 0; }
+.guestName { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.guestDocType { display: block; color: #6b7280; font-size: 12px; margin-block-start: 2px; }
+.guestMeta { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; font-size: 12px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { position: relative; display: flex; gap: 12px; padding-block-start: 14px; }
+.timeline li:first-child { padding-block-start: 0; }
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 5px;
+  inline-size: 1px;
+  block-size: calc(100% - 14px);
+  background: #dfe3e8;
+}
+
+.dot {
+  flex: 0 0 auto;
+  inline-size: 11px;
+  block-size: 11px;
+  margin-block-start: 4px;
+  border-radius: 50%;
+  background: #2f6fed;
+}
+
+.eventTitle { display: block; font-weight: 600; }
+.eventTime { display: block; color: #8a9099; font-size: 12px; font-variant-numeric: tabular-nums; }

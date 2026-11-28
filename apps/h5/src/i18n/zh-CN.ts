@@ -1,5 +1,5 @@
 // 唯一内容源。服务端只下发 code + 结构化参数；条款定稿文本除外。
-export const COPY_VERSION = '2026-11-27.1'
+export const COPY_VERSION = '2026-11-28.3'
 
 export const zh = {
   CHECKOUT_TITLE: '填写订单',
@@ -11,7 +11,13 @@ export const zh = {
   TERMS_TITLE: '条款与取消政策',
   HOTEL_ADDRESS: '地址：',
   HOTEL_NAME_EN: '英文名：',
+  HOTEL_PHONE: '酒店电话：',
   LABEL_HOTEL_NAME_ORIGINAL: '酒店中文原名（到店出示）',
+  LABEL_UPDATED_AT: '最近更新',
+  LABEL_STAY: '入住信息',
+  LABEL_TERMS_VERSION: '条款版本',
+  LABEL_TERMS_LANG: '确认语言',
+  LABEL_RATE: '汇率快照',
   REFUND_UNAVAILABLE_HINT: '退款进度暂不可用，订单不受影响',
 
   BTN_SUBMIT_ORDER: '提交订单',
@@ -56,6 +62,7 @@ export const zh = {
   LABEL_SERVICE_HOURS: '客服时段',
   LABEL_TERMS_SNAPSHOT: '下单时确认的条款',
   LABEL_CANCEL_POLICY: '取消政策',
+  LABEL_FREE_CANCEL_DEADLINE: '免费取消截止',
   LABEL_REFUND_PROGRESS: '退款进度',
   LABEL_REFUND_STATUS: '退款状态',
   LABEL_CANCEL_REASON: '取消原因',
@@ -118,6 +125,7 @@ export const zh = {
   AMOUNT_ITEM_REFUND: '退款',
   AMOUNT_ITEM_UNKNOWN: '其他费用',
   DESC_ROOM_2_NIGHTS: '2 晚房费',
+  DESC_ROOM_NIGHTS: '房费',
   DESC_CITY_TAX: '城市税',
   DESC_UNKNOWN: '费用明细',
 
@@ -170,6 +178,8 @@ export const zh = {
   OPTIONAL_UNAVAILABLE: '该信息暂不可用',
 
   ERROR_GENERIC: '出错了，请稍后重试（请求编号 {requestId}）',
+  // 无 requestId 时不展示「请求编号 -」这种无意义占位
+  ERROR_GENERIC_PLAIN: '出错了，请稍后重试',
   ERROR_INVALID_PARAM: '参数错误：{field}',
   ERROR_UNAUTHORIZED: '登录状态已失效，请重新登录',
   ERROR_FORBIDDEN: '无权访问该订单',
@@ -192,6 +202,7 @@ export const zh = {
   ERROR_PAYLOAD_TOO_LARGE: '内容过长，请缩短后重试',
   ERROR_REQUEST_TIMEOUT: '请求超时，请重试（不会重复下单）',
   ERROR_INTERNAL_ERROR: '服务异常（请求编号 {requestId}）',
+  ERROR_INTERNAL_PLAIN: '服务异常，请稍后重试',
   ERROR_TERMS_LANG_UNAVAILABLE: '该语言暂无定稿条款，已切换为其他语言',
   ERROR_URL_TOO_LONG: '链接过长，已精简参数',
   ERROR_NETWORK: '网络连接异常，请检查后重试',
@@ -199,6 +210,7 @@ export const zh = {
   ERROR_PROCESSING: '上次提交仍在处理中，请勿重复操作',
   ERROR_ORDER_NOT_FOUND: '订单不存在',
   ERROR_UNKNOWN: '出错了，请稍后重试（请求编号 {requestId}）',
+  ERROR_UNKNOWN_PLAIN: '出错了，请稍后重试',
 } as const
 
 export type TranslationKey = keyof typeof zh
