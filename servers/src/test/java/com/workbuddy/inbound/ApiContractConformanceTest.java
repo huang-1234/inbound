@@ -727,6 +727,85 @@ class ApiContractConformanceTest {
         assertEquals("BOOKING", defaultScene.get("scene").asText());
     }
 
+
+    @Test
+    @DisplayName("GET /orders 当前用户订单列表：字段、游标分页、状态过滤、跨用户隔离与参数反例")
+    void orderListFieldsAndPagination() throws Exception {
+        long a = user();
+        long b = user();
+        String firstId = createData(a, quoteData(a).get("quoteId").asText(), "list-a-1")
+                .get("orderId").asText();
+        String secondId = createData(a, quoteData(a).get("quoteId").asText(), "list-a-2")
+                .get("orderId").asText();
+        String otherId = createData(b, quoteData(b).get("quoteId").asText(), "list-b-1")
+                .get("orderId").asText();
+
+        // 第一页：limit=1，必须给出下一页游标
+        JsonNode page1 = data(getJson("/api/v1/orders?limit=1", a));
+        assertEquals(1, page1.get("orders").size(), page1.toString());
+        assertTrue(page1.get("hasMore").asBoolean());
+        String cursor = page1.get("nextCursor").asText();
+        assertFalse(cursor.isBlank());
+        JsonNode first = page1.get("orders").get(0);
+        assertListOrderFields(first);
+        assertEquals(secondId, first.get("orderId").asText()); // id 倒序，最新在前
+
+        // 第二页：不重复、不再有游标
+        JsonNode page2 = data(getJson("/api/v1/orders?limit=1&cursor=" + cursor, a));
+        assertEquals(1, page2.get("orders").size());
+        assertFalse(page2.get("hasMore").asBoolean());
+        assertTrue(page2.get("nextCursor").isNull());
+        assertEquals(firstId, page2.get("orders").get(0).get("orderId").asText());
+        assertListOrderFields(page2.get("orders").get(0));
+
+        // 默认 limit 返回全部自己的订单，且不混入他人订单
+        JsonNode all = data(getJson("/api/v1/orders", a));
+        assertEquals(2, all.get("orders").size());
+        assertFalse(all.get("hasMore").asBoolean());
+        for (JsonNode item : all.get("orders")) {
+            assertFalse(otherId.equals(item.get("orderId").asText()));
+        }
+        JsonNode other = data(getJson("/api/v1/orders", b));
+        assertEquals(1, other.get("orders").size());
+        assertEquals(otherId, other.get("orders").get(0).get("orderId").asText());
+        assertEquals(0, data(getJson("/api/v1/orders", user())).get("orders").size());
+
+        // 状态过滤（大小写不敏感）
+        assertEquals(2, data(getJson("/api/v1/orders?status=pending_pay", a)).get("orders").size());
+        assertEquals(0, data(getJson("/api/v1/orders?status=CANCELLED", a)).get("orders").size());
+
+        // 参数反例：三态与边界
+        assertError(getJson("/api/v1/orders?limit=0", a), 400, "INVALID_PARAM", "field", "limit");
+        assertError(getJson("/api/v1/orders?limit=101", a), 400, "INVALID_PARAM", "field", "limit");
+        assertError(getJson("/api/v1/orders?limit=abc", a), 400, "INVALID_PARAM", "field", "limit");
+        assertError(getJson("/api/v1/orders?cursor=!!!", a), 400, "INVALID_PARAM", "field", "cursor");
+        assertError(getJson("/api/v1/orders?status=BOGUS", a), 400, "INVALID_PARAM", "field", "status");
+    }
+
+    private void assertListOrderFields(JsonNode item) {
+        assertEquals(123_456L, item.get("total").get("amount").asLong());
+        assertEquals("CNY", item.get("total").get("currency").asText());
+        assertEquals(usd(123_456L), item.get("display").get("amount").asLong());
+        assertEquals("USD", item.get("display").get("currency").asText());
+        assertEquals("fx_001", item.get("display").get("fxRateId").asText());
+        assertTrue(item.get("display").get("rate").asDouble() > 0);
+        assertTrue(item.get("display").get("lockedAt").asLong() > 0);
+        assertEquals("88210031", item.get("hotel").get("hotelId").asText());
+        assertEquals("The Peninsula Beijing", item.get("hotel").get("nameEn").asText());
+        assertFalse(item.get("hotel").get("nameOriginal").asText().isBlank());
+        assertTrue(item.get("stay").get("checkInAt").asLong() > 0);
+        assertTrue(item.get("stay").get("checkOutAt").asLong() > item.get("stay").get("checkInAt").asLong());
+        assertEquals("Asia/Shanghai", item.get("stay").get("hotelTz").asText());
+        assertEquals("PENDING_PAY", item.get("orderStatus").asText());
+        assertTrue(item.get("orderNo").asText().startsWith("INB"));
+        assertTrue(item.get("createdAt").asLong() > 0);
+        assertTrue(item.get("updatedAt").asLong() > 0);
+        assertEquals(1, item.get("version").asInt());
+        assertFalse(item.has("guests"));          // 列表不返回入住人证件
+        assertFalse(item.has("refund"));
+        assertFalse(item.has("termsSnapshot"));
+    }
+
     // ---------------------------------------------------------------- helpers
 
     private long user() { return USERS.incrementAndGet(); }

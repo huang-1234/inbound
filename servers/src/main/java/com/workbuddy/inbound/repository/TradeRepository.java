@@ -205,6 +205,39 @@ public class TradeRepository {
         return rows.isEmpty() ? null : rows.get(0);
     }
 
+    /**
+     * 当前用户的订单列表：游标 = 上一页最后一单的内部 id，按 id 倒序 keyset 分页。
+     * limit 由调用方校验（1–100），这里传 limit+1 用于判断是否还有下一页。
+     */
+    public List<Model.Order> findOrdersByUser(long userId, Long beforeId, int limit, String status) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM orders WHERE user_id=?");
+        List<Object> args = new ArrayList<>();
+        args.add(userId);
+        if (beforeId != null) {
+            sql.append(" AND id<?");
+            args.add(beforeId);
+        }
+        if (status != null) {
+            sql.append(" AND status=?");
+            args.add(status);
+        }
+        sql.append(" ORDER BY id DESC LIMIT ?");
+        args.add(limit);
+        return jdbc.query(sql.toString(), (rs, n) -> mapOrder(rs), args.toArray());
+    }
+
+    /** 列表页批量取酒店主档，避免逐单查库（N+1）。ids 来自库内记录，只拼占位符。 */
+    public Map<String, Model.HotelInfo> findHotelsByIds(java.util.Collection<String> ids) {
+        if (ids.isEmpty()) return new HashMap<>();
+        String placeholders = String.join(",", java.util.Collections.nCopies(ids.size(), "?"));
+        List<Model.HotelInfo> rows = jdbc.query(
+                "SELECT * FROM hotels WHERE hotel_id IN (" + placeholders + ")",
+                (rs, n) -> mapHotel(rs), ids.toArray());
+        Map<String, Model.HotelInfo> result = new HashMap<>();
+        for (Model.HotelInfo h : rows) result.put(h.getHotelId(), h);
+        return result;
+    }
+
     private Model.Order mapOrder(ResultSet rs) throws SQLException {
         Model.Order o = new Model.Order();
         o.setId(rs.getLong("id"));
