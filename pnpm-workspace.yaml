@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'servers'
+
+# esbuild 的 postinstall 负责落地平台二进制，Vite 构建需要。
+allowBuilds:
+  esbuild: true

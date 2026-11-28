@@ -1,0 +1,11 @@
+.warning { display: block; color: #d93025; font-weight: 600; margin-block-end: 8px; }
+.metaLabel { display: block; color: #606670; margin-block-start: 8px; }
+.reason { display: flex; align-items: center; gap: 8px; padding-block: 6px; }
+.reason input { width: 20px; min-height: 20px; flex: 0 0 auto; }
+.termsCheck { display: flex; gap: 8px; align-items: flex-start; margin-block: 12px; }
+.termsCheck input { width: 20px; min-height: 20px; flex: 0 0 auto; margin-block-start: 2px; }
+.dialog { max-width: 420px; margin-inline: auto; padding: 18px; border-radius: 12px; background: #fff; box-shadow: 0 8px 30px rgb(0 0 0 / 18%); }
+.dialogActions { display: flex; gap: 10px; margin-block-start: 16px; }
+.dialogActions button { flex: 1 1 auto; }
+.event { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 4px; }
+.eventTime { color: #8a9099; font-size: 12px; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,15 @@
+{
+  "name": "inbound-trade-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "dev": "pnpm --filter inbound-h5 dev",
+    "build": "pnpm --filter inbound-h5 build",
+    "test": "pnpm --filter inbound-h5 test",
+    "build:all": "pnpm -r --if-present build",
+    "test:all": "pnpm -r --if-present test",
+    "build:server": "pnpm --filter inbound-trade-server build",
+    "test:server": "pnpm --filter inbound-trade-server test"
+  }
+}

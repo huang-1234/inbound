@@ -1,0 +1,7 @@
+.metaLabel { display: block; color: #606670; margin-block-start: 8px; }
+.hotelName { display: block; font-size: 18px; font-weight: 600; margin-block: 4px; }
+.hotelAddress { display: block; color: #606670; font-size: 12px; margin-block: 4px; }
+.status { display: block; font-size: 16px; font-weight: 600; }
+.guest { display: flex; gap: 12px; flex-wrap: wrap; padding-block: 4px; }
+.event { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 4px; }
+.eventTime { color: #8a9099; font-size: 12px; font-variant-numeric: tabular-nums; }

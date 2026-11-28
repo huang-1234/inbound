@@ -1,0 +1,96 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  color: #1c1f23;
+  background: #f5f6f8;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+button, input, select, textarea { font: inherit; }
+
+button {
+  min-width: 96px;
+  padding: 10px 16px;
+  border: 1px solid #2f6fed;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+button.secondary { background: #fff; color: #2f6fed; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d5d9de;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+.translation-root {
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 12px 12px 96px;
+}
+
+.overlay-portal { position: relative; z-index: 30; }
+
+.card {
+  margin-block: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card-title {
+  margin-block: 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.skeleton-block {
+  min-height: 84px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #eceef1, #f7f8fa, #eceef1);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+.error-banner {
+  margin-block: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-inline-start: 3px solid #d93025;
+  background: #fff1f0;
+}
+
+.notice-banner {
+  margin-block: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-inline-start: 3px solid #e08c00;
+  background: #fff8e6;
+}
+
+.sticky-action {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  border-block-start: 1px solid #e5e7ea;
+}
+
+.sticky-action button { flex: 1 1 auto; }

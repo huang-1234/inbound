@@ -1,0 +1,73 @@
+---
+description: Spring AI 编码约束。仅当项目引入 Spring AI 依赖后生效；当前 Boot 3.2.5 不满足版本前提，先读第 0 节版本闸门。
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Spring AI 规则（条件生效）
+
+## 0. 版本闸门 —— 先读，不满足就停
+
+| 项 | 事实 | 来源 / 日期 |
+|---|---|---|
+| 本项目 | Spring Boot **3.2.5** / Java **17** / Maven，`servers/pom.xml` 当前**无** Spring AI 依赖 | 本地 `servers/pom.xml`，2026-11-27 |
+| Spring AI 1.0.0+ | 官方支持 Boot **3.4.x / 3.5.x** | docs.spring.io/spring-ai/reference/1.1/getting-started.html，查询于 2026-11-26 |
+| 结论 | **Boot 3.2.5 不能直接上 Spring AI 1.x / 2.x** | 由上两项推出，非官方逐字表述 |
+
+因此：
+
+- 任务要求引入 Spring AI 时，**先报告版本冲突**，给出两个选项让人决定：
+  1. 升级 Boot 到 3.4 / 3.5（需单独评审与全量回归，不在本次任务内顺手做）；
+  2. 使用 1.0 之前的 milestone（非 GA，需额外仓库配置，不推荐）。
+- **禁止**自行升级父 POM、私自加 BOM 或 starter 依赖。
+- 版本前提未满足时，下面第 1 节之后的规则**全部不适用**，不要拿它们去生成代码。
+- 本规则里不出现 Boot 4 / Java 21+ / `RestClient` / Spring AI 2.x 的写法。
+
+## 1. 版本前提满足后：注入与分层
+
+- **注入 `ChatClient.Builder`，不要注入 `ChatClient`**；用构造器注入。`ChatClient.create(model)` 只用于 demo 或一次性简单场景。
+- **禁止 Controller 直接调 `ChatClient`**，必须封装成 Service 方法；Controller 仍只做校验与路由，沿用 `AGENTS.md` 的分层。
+- 结构化输出用 `.entity(Class)`，禁止手写 JSON 字符串再解析。
+
+## 2. Prompt 模板
+
+- Prompt 模板统一放 `servers/src/main/resources/prompts/*.st`，Mustache `{var}` 占位。
+- **禁止在 Java 代码里硬编码超过 50 字符的 Prompt**；超过就外置成模板文件。
+- 禁止把用户输入直接拼进模板指令区（Prompt 注入面）；用户输入只作为 `{var}` 的值传入。
+- 模板变更必须同时补对应的输入 / 输出断言，不能只改模板不留测试。
+
+## 3. Advisor
+
+- 自定义 Advisor 必须实现 `CallAroundAdvisor` / `StreamAroundAdvisor`。
+- `aroundCall()` / `aroundStream()` 里**必须调用 `chain.nextAroundCall()` / `nextAroundStream()`**，否则链路直接断掉。
+- 多个 Advisor 用 `order()` 控制顺序，禁止依赖 bean 注册顺序这种隐式行为。
+- 禁止在 Advisor 里吞异常后返回空结果；失败走项目统一 `BizException` + `ErrorCode`，与 `GlobalExceptionHandler` 保持一致。
+
+## 4. 工具调用（Function Calling）
+
+- 工具用 `@Tool` + `@ToolParam(description = "...")` 声明，description 必填且写清楚边界。
+- 租户 / 用户信息通过 `ToolContext` 传递，**禁止把它们暴露成模型可见参数**；沿用 `RequestContext.get().getUserId()` 推导身份。
+- 工具方法**不返回 `Mono` / `Flux`**（本项目是 Servlet MVC 栈，不是 WebFlux）。
+- 需要直接回用户时设 `returnDirect = true`，否则由模型继续编排。
+- 工具入参必须做边界校验；模型输出**禁止**直接拼进 SQL、URL 或文件路径。
+
+## 5. 生产配置
+
+- 必须**显式配置** `spring.ai.retry` 与 `temperature`，不依赖框架默认值。
+- 禁止使用已废弃的 `ChatModel.call(Prompt)`。
+- 超时链路必须给出确认路径（结果查询 / 状态轮询 / 幂等键查询），不能只设超时时间——与 `fullstack-boundary-review` 的「超时确认路径」一致。
+- API key 与 base-url 只走环境变量 / 配置注入，禁止硬编码，禁止写进 Prompt 模板或日志。
+
+## 6. 与项目既有规则的叠加
+
+- 遵守 `.claude/rules/coding-constraints.md`：Prompt 注入防护、工具权限控制、数据脱敏、重试 / 降级 / 限流 / 熔断、Token 与延迟指标等加固，**只有任务明确要求时才做**；范围外的问题只报告，不动手。
+- 遵守 `AGENTS.md`：构造器注入、对外 ID 用 string、金额用分 + 币种、写操作走幂等、状态变更走状态机、字段三态、时间只存绝对时间戳。
+- 若任务明确涉及 RAG：**必须**复用现有 PostgreSQL + pgvector 起步；引入独立向量库必须先报告、由人决定；链路按「解析 → 切分 → 向量化 → 检索 → 重排 → 上下文注入」逐段可验证。
+- 若任务明确涉及流式对话：MVC 栈用 SSE，工具方法仍不返回 `Flux`；AI 指标（Token 消耗 / 延迟 / 召回命中率）走统一 Micrometer 门面，不另起一套埋点体系。
+- 禁止因为「官方示例这么写」就引入新依赖或改构建配置。
+
+## 7. 自检
+
+1. 先复述第 0 节结论：当前版本是否满足前提；不满足则停止，只输出版本冲突报告。
+2. 满足前提时执行 `mvn -q -f servers/pom.xml compile && mvn -q -f servers/pom.xml test`，全绿才交付。
+3. 检查：Controller 没有直接调 `ChatClient`；Prompt 没有硬编码在 Java 里；Advisor 调了 `chain.next...`；工具方法没返回响应式类型；没有新增未批准依赖。
