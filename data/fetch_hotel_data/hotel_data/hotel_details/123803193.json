@@ -1,0 +1,494 @@
+{
+  "hotel_id": "123803193",
+  "detail_url": "https://hk.trip.com/hotels/detail/?hotelId=123803193&checkIn=2026-12-01&checkOut=2026-12-02",
+  "name": "米漾酒店（福田會展中心崗廈地鐵站店）",
+  "name_en": "Meyo-plus--Hotel",
+  "star": 4,
+  "city_name": "深圳",
+  "city_en_name": "Shenzhen",
+  "about_list": [
+    {
+      "question": "最近的機場",
+      "answer": "深圳機場（寶安機場）",
+      "rank": 1
+    },
+    {
+      "question": "距離機場",
+      "answer": "33.18KM",
+      "rank": 2
+    },
+    {
+      "question": "最近的火車站",
+      "answer": "福田站",
+      "rank": 3
+    },
+    {
+      "question": "距離火車站",
+      "answer": "1.97KM",
+      "rank": 4
+    },
+    {
+      "question": "最近的地鐵站",
+      "answer": "崗廈北",
+      "rank": 5
+    },
+    {
+      "question": "距離地鐵站",
+      "answer": "0.08KM",
+      "rank": 6
+    },
+    {
+      "question": "起始平均價格",
+      "answer": "HKD814",
+      "rank": 7
+    },
+    {
+      "question": "酒店星級",
+      "answer": "4",
+      "rank": 8
+    }
+  ],
+  "faq": [
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）的入住和退房時間分別是幾點？是否支援延遲退房？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）的入住時間為 14:00 起，退房時間為 12:00 前。如需提早入住或延遲退房，可於預訂時備註提出，實際安排需視乎當天房況而定，且可能產生額外費用。"
+    },
+    {
+      "question": "如何從最近的機場前往米漾酒店（福田會展中心崗廈地鐵站店）？",
+      "answer": "距離米漾酒店（福田會展中心崗廈地鐵站店）最近的機場為深圳寶安國際機場，行車距離33.0公里（約1小時 8分鐘）。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）提供早餐嗎？",
+      "answer": "是，米漾酒店（福田會展中心崗廈地鐵站店）可為您提供的早餐選項有：西式料理, 中式。Trip.com 為您提供更平價的包早餐客房。 "
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）有哪些餐飲選擇？館內是否設有餐廳？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）可為您提供當地菜式，方便您就近用餐。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）附近有哪些熱門景點？去主要景點方便嗎？",
+      "answer": "鄰近米漾酒店（福田會展中心崗廈地鐵站店）的熱門景點有深圳高空跳傘基地，距離您的搜尋地點步行610米，周邊觀光出行十分便利。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）是否提供機場接駁服務？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）為顧客提供接機服務，送機服務，建議事先致電以確認詳細資料。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）的房價是多少？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）的住宿價格會因入住日期、房型及促銷政策等因素而有所變動。請在 Trip.com 輸入您的出行日期以查看即時房價。"
+    },
+    {
+      "question": "在 Trip.com 預訂米漾酒店（福田會展中心崗廈地鐵站店）後如何獲取收據或發票？",
+      "answer": "收據開立方式會根據您的付款方式而定：如果您選擇「預付款」，可以從預訂詳情頁面獲取電子收據；如果您選擇當場付款，請在退房時告知前台人員以索取收據。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）附近有火車站嗎？離最近的車站有多遠？",
+      "answer": "距離酒店最近的火車站是福田站，行車距離1.7公里（約9分鐘）。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）具體位於哪裡？詳細地址是什麼？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）的詳細地址為福田街道崗廈社區彩田路3002號。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）是否提供泊車／停車位？收費情況如何？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）不提供泊車服務。"
+    },
+    {
+      "question": "米漾酒店（福田會展中心崗廈地鐵站店）的取消政策是什麼？不同房型會不會有所不同？",
+      "answer": "米漾酒店（福田會展中心崗廈地鐵站店）的取消與退款政策會視乎您選擇的房型、入住日期及預訂方案而有所不同。具體條款請在預訂時查閱該房型的取消規則。"
+    }
+  ],
+  "travel_type_stats": [
+    {
+      "id": null,
+      "name": "所有旅客類型",
+      "comment_count": -1
+    },
+    {
+      "id": 10,
+      "name": "商務旅客",
+      "comment_count": 1675
+    },
+    {
+      "id": 30,
+      "name": "家庭旅遊",
+      "comment_count": 2694
+    },
+    {
+      "id": 50,
+      "name": "獨自旅遊",
+      "comment_count": 833
+    },
+    {
+      "id": 60,
+      "name": "為他人預訂",
+      "comment_count": 31
+    },
+    {
+      "id": 70,
+      "name": "情侶",
+      "comment_count": 2634
+    },
+    {
+      "id": 40,
+      "name": "與好友旅遊",
+      "comment_count": 1851
+    },
+    {
+      "id": 0,
+      "name": "其他",
+      "comment_count": 1423
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": 504688536,
+      "name": "園林大床房A（綠景+新風系統+Minibar+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "窗面向走廊",
+      "smoking": "禁煙",
+      "area": "22平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "22平方米 | 3樓",
+        "窗面向走廊",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4q12000oh5t89l2519.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5d12000ofajc2x151E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4512000ofakvmkC1E2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5z12000ofajn5u15D0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3612000ofajfl0C473.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6i12000ofakxv0284F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg"
+      ]
+    },
+    {
+      "room_id": 504688899,
+      "name": "園林大床房B（綠景+新風系統+Minibar+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "窗面向走廊",
+      "smoking": "禁煙",
+      "area": "26平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "26平方米 | 3樓",
+        "窗面向走廊",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc2h12000ofal4l72EBD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4512000ofakvmkC1E2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2v12000ofakiy0C767.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6i12000ofakxv0284F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1512000tpkdq9u4F51.jpg"
+      ]
+    },
+    {
+      "room_id": 504689344,
+      "name": "輕享影音房（綠景+新風系統+Minibar+超清投影儀）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": null,
+      "smoking": "禁煙",
+      "area": "26平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "26平方米 | 3樓",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0j12000ofa6brc70DB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0n12000ofahwwrC49E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5u12000ofa6dqmEF43.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4q12000oh5t89l2519.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6i12000ofakxv0284F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3m12000g58vgqq1C3A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0h12000g58vswwA6A8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4b12000tpkiyq2955A.jpg"
+      ]
+    },
+    {
+      "room_id": 504690520,
+      "name": "陽光大床房（活力城景+Minibar+投屏電視+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "28平方米 | 3樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0o12000of9y33l1B1A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3m12000of9y75o57B5.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0112000of9y74zD490.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0p12000of9xysn9353.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3312000tpkijw2FBB9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4r12000oextgh23D1C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4c12000tpkjt6jB643.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5j12000tpke8l4F2B2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkeu2e70BB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1112000g4c5y0xD306.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4512000g3q5z2yA21A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0r12000tpkdj6o4013.jpg"
+      ]
+    },
+    {
+      "room_id": 504690613,
+      "name": "陽光雙床房（活力城景+Minibar+投屏電視+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "28平方米 | 3樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc3y12000oextm0622B2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6312000oextr4y4CF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4r12000oextgh23D1C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6l12000oh62ugqBD41.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2612000ogz6s43D3FA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0212000tpkeoua8C9A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4b12000tpkiyq2955A.jpg"
+      ]
+    },
+    {
+      "room_id": 504690736,
+      "name": "豪華大床房（活力城景+Minibar+投屏電視+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "35平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "迷你吧",
+        "每日客房清潔"
+      ],
+      "facilities": [
+        "35平方米 | 3樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5212000oeroube4BAA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3r12000oexmuk0CB0A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4212000oexm80r845C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1b12000oexmrq89E32.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5812000h110pi9A145.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4b12000tpkiyq2955A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2g12000tpkjgofE0BB.jpg"
+      ]
+    },
+    {
+      "room_id": 504690826,
+      "name": "豪華浴缸房（活力城景+深泡浴缸+Minibar+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "40平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "迷你吧",
+        "每日客房清潔"
+      ],
+      "facilities": [
+        "40平方米 | 3樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6n12000oey3fghEAB6.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5d12000oh63ynq2ACB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6y12000oey3ek5060A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0c12000oh6cx064F91.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1d12000oey39ba78D9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6a12000h10zl5yC2F8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0z12000h10zdohE181.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4b12000tpkiyq2955A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0y12000tpkj3xyB7C1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2g12000tpkjgofE0BB.jpg"
+      ]
+    },
+    {
+      "room_id": 525437419,
+      "name": "尊享親子大床（小黃鴨帳篷+Minibar+投屏電視）",
+      "capacity": 2,
+      "children": 2,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "35平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "35平方米 | 3樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc2i12000oesupuiB633.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1412000oexqh2fB27F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5y12000oexqpo8A257.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0w12000kxssnzx72AA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6512000kxssu9948C4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4712000kxsrevzE5DE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2612000kxss3ke5D06.jpg",
+        "https://aw-d.tripcdn.com/images/1mc7412000kxsskkp3BE4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4y12000tpkfeqn2C06.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4l12000tpkfu9115F0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc7412000tpkgf4vD1A4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4b12000tpkiyq2955A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2g12000tpkjgofE0BB.jpg"
+      ]
+    },
+    {
+      "room_id": 569593765,
+      "name": "棲心雙床房+零壓舒眠+新風系統+Minibar+深睡床墊）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張雙人床",
+      "window": null,
+      "smoking": "禁煙",
+      "area": "27平方米",
+      "floor": "3樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "27平方米 | 3樓",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc2w12000sg29csjA830.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3712000sg5966xD516.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5d12000sg57qsw9164.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5t12000sh5wfze799E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4i12000tpkczjvEEF1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5r12000tpkfufbA087.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5n12000tpkhb3u4172.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6w12000tpkhnws25C7.jpg"
+      ]
+    }
+  ],
+  "scraped_at": "2026-11-29T13:08:05+08:00"
+}

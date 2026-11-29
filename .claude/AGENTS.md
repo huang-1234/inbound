@@ -3,6 +3,7 @@
 > **版本钉死（最先读）**：Java **17** / Spring Boot **3.2.5** / **Maven** / MySQL + Redis + Kafka / **当前无 Spring AI 依赖**。
 > 依据：`servers/pom.xml`（读取于 2026-11-27）。本机 `java -version` 当前返回「Unable to locate a Java Runtime」，自检需在有 JDK 17 的环境执行；不要因为本机缺运行时就把编译失败误判为代码错误。
 > **禁止**把 Boot 4 / Java 21+ / Spring AI 2.x 的写法带进本仓库。
+> **文件命名硬约束（2026-11-29 起）**：新建文件一律用英文/ASCII 文件名（推荐 kebab-case），中文只写在文件内容里，**禁止新建中文文件名**。历史中文文档已统一改为 `inb-docs-20261128/` 下的英文名，引用按新名书写。
 
 ## 规则分层索引（先读）
 
@@ -51,7 +52,7 @@
 
 ## 技术栈与目录
 
-**版本红线**：下列「本项目现状」来自 `servers/pom.xml` 与 `application.yml`（2026-11-28 核实）；「手册推荐」出自内部《Java 后端技术栈参考手册》（版本截至 2026-11，存档于 `20261127/`），是**通用选型，不是本项目现状**。两者冲突时一律以「本项目现状」为准，禁止按推荐值生成代码。
+**版本红线**：下列「本项目现状」来自 `servers/pom.xml` 与 `application.yml`（2026-11-28 核实）；「手册推荐」出自内部《Java 后端技术栈参考手册》（版本截至 2026-11，存档于 `inb-docs-20261128/`），是**通用选型，不是本项目现状**。两者冲突时一律以「本项目现状」为准，禁止按推荐值生成代码。
 
 - 运行 / 框架
   - 本项目现状：Java **17** / Boot **3.2.5** / Maven
@@ -86,7 +87,7 @@
 
 **未引入即禁止私自添加**：上述「手册推荐」列的所有组件当前都不在 POM 里。需要引入时必须先报告、由人决定；不得因为「手册推荐」或「官方示例这么写」就加依赖、改父 POM 或改命名空间。
 
-前端基线（v1 仅 H5）：React 18 + TypeScript + Vite + TanStack Query + React Router + CSS Modules + **Base UI 1.9（`src/ui/` 薄封装）** + 本地翻译 SDK；日期计算统一 dayjs（IANA 时区名）；最低支持版本 `h5.3.0.0`。详见 `20261127/frontend/入境游酒店交易链路_前端技术方案.md`。
+前端基线（v1 仅 H5）：React 18 + TypeScript + Vite + TanStack Query + React Router + CSS Modules + **Base UI 1.9（`src/ui/` 薄封装）** + 本地翻译 SDK；日期计算统一 dayjs（IANA 时区名）；最低支持版本 `h5.3.0.0`。详见 `inb-docs-20261128/frontend/inbound-hotel-booking-frontend-design.md`。
 
 交易页技术栈与编码规范见 `rules/frontend-transaction-standards.md`：其中「参考目标」（React 19 / Vite 8 / Tailwind / RHF+Zod 等）**不是本项目现状**，大版本升级一律走待决项 + ADR，**禁止**在业务需求里顺手升级。
 
@@ -125,13 +126,13 @@ mvn -v                 # ~/.workbuddy/toolchain/maven/bin/mvn（需 JAVA_HOME �
 ~/opt/mysql/stop.sh
 ```
 
-本地启动口径见 `20261127/backend/本地环境搭建与启动.md`（含 env 清单与 H2 兜底方式）。
+本地启动口径见 `inb-docs-20261128/backend/local-environment-setup-and-startup.md`（含 env 清单与 H2 兜底方式）。
 
 ## 生成后自检（最高收益，必须执行）
 
 1. `mvn -q -f servers/pom.xml compile && mvn -q -f servers/pom.xml test` 全绿；失败就自己修，不得把失败原样交付
 2. diff 只含任务相关文件；确认没有重排 import、没有改无关行
-3. 先按端加载**阅读规则**定位该读哪章，再加载对应 L1 + L2 逐条核对；涉及接口字段 / 传参方式变更时，按 `skills/fullstack-boundary-review/SKILL.md` 走契约复审，并同步 `20261127/backend/`、`20261127/frontend/` 下的对应文档
+3. 先按端加载**阅读规则**定位该读哪章，再加载对应 L1 + L2 逐条核对；涉及接口字段 / 传参方式变更时，按 `skills/fullstack-boundary-review/SKILL.md` 走契约复审，并同步 `inb-docs-20261128/backend/`、`inb-docs-20261128/frontend/` 下的对应文档
 
 ## 渐进披露
 
@@ -141,4 +142,4 @@ mvn -v                 # ~/.workbuddy/toolchain/maven/bin/mvn（需 JAVA_HOME �
 - 方案 / 契约评审：`skills/fullstack-boundary-review/SKILL.md`
 - 依赖选型 / 查坐标：`skills/java-backend-dependency-selection/SKILL.md`（通用生态资料，**非引入授权**；先过 `references/selection-workflow.md` 兼容闸门）
 - Spring AI 规则：`rules/spring-ai.mdc`（**仅当引入 Spring AI 依赖时生效**，先看版本闸门）
-- 技术栈通用参考：`20261127/Java后端技术栈参考手册.md`（**通用资料，非本仓库现状**）
+- 技术栈通用参考：`inb-docs-20261128/java-backend-stack-reference.md`（**通用资料，非本仓库现状**）

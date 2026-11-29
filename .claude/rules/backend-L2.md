@@ -43,4 +43,4 @@
 
 ## 涉及契约变更
 
-- 涉及接口字段或传参方式变更时**必须**走 `.claude/skills/fullstack-boundary-review/SKILL.md` 契约复审，并同步 `20261127/backend/` 与 `20261127/frontend/` 下的对应文档，禁止只改代码。
+- 涉及接口字段或传参方式变更时**必须**走 `.claude/skills/fullstack-boundary-review/SKILL.md` 契约复审，并同步 `inb-docs-20261128/backend/` 与 `inb-docs-20261128/frontend/` 下的对应文档，禁止只改代码。

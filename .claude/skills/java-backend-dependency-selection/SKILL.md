@@ -36,7 +36,7 @@ agent_created: true
 3. **禁止**直接把 `references/dependency-catalog.md` 的坐标粘进 POM 就提交；必须先过版本兼容闸门（见 `references/selection-workflow.md`）。
 4. 原文档所列版本与体积来自用户提供的资料（收录于 2026-11-28），**未经 Maven Central / 官方 release notes 逐一验证**；引用具体版本号必须标「待核实」或先联网核对。
 5. 本项目已有等价能力时禁止重复引入：Spring JDBC（无 ORM）、Redis + 自建限流、Kafka + Outbox、Actuator + Micrometer、Flyway、JUnit 5 + Mockito + H2。先查 `servers/pom.xml` 与 `application.yml`。
-6. 服务端组件优先 Docker（原文档口径），但本项目本地环境口径以 `20261127/backend/本地环境搭建与启动.md` 为准。
+6. 服务端组件优先 Docker（原文档口径），但本项目本地环境口径以 `inb-docs-20261128/backend/local-environment-setup-and-startup.md` 为准。
 
 ## 使用流程
 

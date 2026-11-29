@@ -290,5 +290,5 @@ awk '{c[$1]++; s+=$2} END {for (k in c) print k, c[k]; printf "平均 %.1fms\n",
 | `servers/.../service/QuoteService.java` | 限流判断移到三个参数校验之后 |
 | `servers/.../test/.../ApiContractConformanceTest.java` | 配额改为 `@Value` 注入；新增 `invalidQuoteDoesNotConsumeQuota` |
 | `apps/h5/src/pages/CheckoutPage.tsx` | 报价 `useQuery` 加 `staleTime: 60_000`；修 `onClick` 返回 Promise 的 lint warning |
-| `20261127/backend/入境游酒店交易链路_接口契约文档.md` | §2 限频说明改 20 次并注明「校验先于限流」；新增 §8.7 实现记录 |
-| `20261127/backend/入境游酒店交易链路_服务端架构与数据流.md` | 限流行、限流描述、配置表同步为 20 |
+| `20261127/backend/inbound-hotel-booking-api-contract.md` | §2 限频说明改 20 次并注明「校验先于限流」；新增 §8.7 实现记录 |
+| `20261127/backend/inbound-hotel-booking-server-architecture.md` | 限流行、限流描述、配置表同步为 20 |

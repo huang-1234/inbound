@@ -1,0 +1,994 @@
+[
+  {
+    "hotel_id": "423089",
+    "master_hotel_id": "423089",
+    "name": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）",
+    "name_en": "Aoki · Audiovisual | AESTHETICDESIGNER Light Luxury Residence (Shenzhen MixC Store)",
+    "star": 3,
+    "score": "9.4",
+    "score_desc": "非常好",
+    "comment_count": 21275,
+    "ugc_sentence": "現代時尚的裝修設計，營造出高雅大氣的空間感",
+    "price": 276,
+    "currency": "HKD",
+    "display_price": "HK$276",
+    "strike_price": 300,
+    "total_price_note": "總額（連稅及附加費）：HK$292",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "萬象城/京基100",
+    "address": "萬象城/京基100",
+    "position_desc": "鄰近深圳萬象城（羅湖店） | 東門老街",
+    "latitude": 22.55592,
+    "longitude": 114.117492,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc1e12000m78qjhd13DB_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc1e12000m78qjhd13DB_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc1p12000fftcsi9FD94_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc3g12000fd9cv4vC48C_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc3612000dsishsrB0A2_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc1j12000dssky8vE342_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "巨幕投影",
+        "desc": "百寸巨幕搭配高清畫質與震撼音效，營造影院級的沉浸式觀影體驗。"
+      },
+      {
+        "title": "城市夜景",
+        "desc": "可觀賞福田CBD全景夜色，視野開闊。"
+      },
+      {
+        "title": "房間舒適",
+        "desc": "482位住客表示房間舒適寬敞。"
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區62%的住宿。"
+      },
+      {
+        "title": "安靜房間",
+        "desc": "房間隔音效果還可以，讓旅客享受安靜的入住環境。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 1,289位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "洗衣間",
+        "desc": "自助洗衣房驚喜提供洗烘一體機，使用超方便。"
+      },
+      {
+        "title": "乾衣機",
+        "desc": "設有智能新穎的洗衣機和乾衣機，使用起來非常方便。"
+      },
+      {
+        "title": "免費客房Wi-Fi",
+        "desc": "客房WiFi信號穩定、網速飛快，全區域覆蓋。"
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=423089&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "114658239",
+    "master_hotel_id": "114658239",
+    "name": "深圳福田華強北希爾頓歡朋酒店",
+    "name_en": "Hampton by Hilton Shenzhen Futian Huaqiangbei",
+    "star": 4,
+    "score": "9.7",
+    "score_desc": "極好",
+    "comment_count": 13198,
+    "ugc_sentence": "高處城市景觀非常出色，自助早餐豐富多樣",
+    "price": 1063,
+    "currency": "HKD",
+    "display_price": "HK$1,063",
+    "strike_price": 1202,
+    "total_price_note": "總額（連稅及附加費）：HK$1,126",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "華強北商業區",
+    "address": "華強北商業區",
+    "position_desc": "華強北商業區 | 鄰近華強北地鐵站",
+    "latitude": 22.550675,
+    "longitude": 114.097683,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc2h12000cndco9w55DA_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc2h12000cndco9w55DA_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6q12000cxusjukD4C6_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc2o12000cndifjc74B6_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc2v12000cndlnb1C855_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6q12000cndn28bB769_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "高層夜景",
+        "desc": ""
+      },
+      {
+        "title": "日出",
+        "desc": ""
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區84%的住宿。"
+      },
+      {
+        "title": "歐陸早餐",
+        "desc": ""
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 2,794位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "下午茶",
+        "desc": ""
+      },
+      {
+        "title": "景觀餐廳",
+        "desc": ""
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有97%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "酒吧",
+        "desc": ""
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=114658239&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "1212062",
+    "master_hotel_id": "1212062",
+    "name": "深圳回酒店",
+    "name_en": "Hui Hotel",
+    "star": 5,
+    "score": "9.3",
+    "score_desc": "很好",
+    "comment_count": 2852,
+    "ugc_sentence": "自然環境優美，於繁華之處亦能享寧靜時光",
+    "price": 812,
+    "currency": "HKD",
+    "display_price": "HK$812",
+    "strike_price": 0,
+    "total_price_note": "總額（連稅及附加費）：HK$860",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "華強北商業區",
+    "address": "華強北商業區",
+    "position_desc": "華強北商業區 | 鄰近華強北地鐵站",
+    "latitude": 22.554414,
+    "longitude": 114.088515,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc6g12000cxxvmj3B2C2_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc6g12000cxxvmj3B2C2_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0202q120008crlv6x5B48_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0204e120008crlrq361B4_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6o12000rnxqkumE98D_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0586712000shgj85uDEEA_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "設計師酒店",
+        "desc": ""
+      },
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "藝術氛圍",
+        "desc": ""
+      },
+      {
+        "title": "下午茶",
+        "desc": ""
+      },
+      {
+        "title": "中式餐廳",
+        "desc": ""
+      },
+      {
+        "title": "日落",
+        "desc": ""
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 249位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "優美夜景",
+        "desc": "城市夜景一覽無遺，深圳夜色盡收眼底。"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "100位住客喜歡住宿的早餐。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=1212062&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "123833257",
+    "master_hotel_id": "123833257",
+    "name": "洲曼酒店（深圳羅湖東門老街店）",
+    "name_en": "Shenzhen Zhouman Hotel",
+    "star": 4,
+    "score": "9.6",
+    "score_desc": "極好",
+    "comment_count": 7865,
+    "ugc_sentence": "裝修風格現代簡約，令人感到非常舒適",
+    "price": 330,
+    "currency": "HKD",
+    "display_price": "HK$330",
+    "strike_price": 457,
+    "total_price_note": "總額（連稅及附加費）：HK$350",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "東門商業區",
+    "address": "東門商業區",
+    "position_desc": "鄰近深圳羅湖口岸 | 深圳萬象城（羅湖店）",
+    "latitude": 22.561527,
+    "longitude": 114.126789,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc2e12000sxk38xo5999_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc2e12000sxk38xo5999_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc5d12000g68qyhmEBA0_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6v12000g68qyob25FB_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0204t12000g4z58gj645A_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4p12000s2bx3vzD76E_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "巨幕投影",
+        "desc": "百寸巨幕搭配高清畫質與震撼音效，營造影院級的沉浸式觀影體驗。"
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區81%的住宿。"
+      },
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有89%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "絕佳景觀",
+        "desc": "窗外景色美麗，為旅客提供了欣賞的視角。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 668位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=123833257&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "127767647",
+    "master_hotel_id": "127767647",
+    "name": "卓邦酒店（深圳羅湖口岸萬象城店）",
+    "name_en": "ZHUOBANG HOTEL",
+    "star": 3,
+    "score": "9.1",
+    "score_desc": "滿意",
+    "comment_count": 7091,
+    "ugc_sentence": "科技感十足，全面解放雙手",
+    "price": 280,
+    "currency": "HKD",
+    "display_price": "HK$280",
+    "strike_price": 304,
+    "total_price_note": "總額（連稅及附加費）：HK$297",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "羅湖口岸/火車站",
+    "address": "羅湖口岸/火車站",
+    "position_desc": "鄰近深圳羅湖口岸 | 深圳萬象城（羅湖店）",
+    "latitude": 22.546618,
+    "longitude": 114.123238,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/0201j12000jmn4wafA898_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/0201j12000jmn4wafA898_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0202i12000jmn5otn965F_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc2d12000jq5fp3w7ABA_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc1a12000jq4si40945E_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0200u12000jnmtrvqED33_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "免費健身室",
+        "desc": ""
+      },
+      {
+        "title": "復古風",
+        "desc": "在遊戲機廳與唱片中，感受復古的樂趣。"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "225位住客喜歡住宿的早餐。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 1,284位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "茶室",
+        "desc": ""
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "洗衣間",
+        "desc": "自助洗衣房驚喜提供洗烘一體機，使用超方便。"
+      },
+      {
+        "title": "乾衣機",
+        "desc": "設有智能新穎的洗衣機和乾衣機，使用起來非常方便。"
+      },
+      {
+        "title": "免費客房Wi-Fi",
+        "desc": "客房WiFi信號穩定、網速飛快，全區域覆蓋。"
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=127767647&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "78888143",
+    "master_hotel_id": "78888143",
+    "name": "深圳慢可可·MAANCOCO海景度假公館（大鵬古城較場尾沙灘店）",
+    "name_en": "Maan Coco Flagship Seaview Hotel",
+    "star": 4,
+    "score": "9.4",
+    "score_desc": "非常好",
+    "comment_count": 1566,
+    "ugc_sentence": "一線海景，超大落地窗",
+    "price": 514,
+    "currency": "HKD",
+    "display_price": "HK$514",
+    "strike_price": 676,
+    "total_price_note": "總額（連稅及附加費）：HK$544",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "較場尾/大鵬所城",
+    "address": "較場尾/大鵬所城",
+    "position_desc": "鄰近較場尾沙灘海景日出最佳觀賞點 | 較場尾海灘",
+    "latitude": 22.593791,
+    "longitude": 114.516745,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc4x12000hsqbt634223_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc4x12000hsqbt634223_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6a12000hthntcs69C3_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc0h12000u8zqbfeA029_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6912000r9dq4qs5E1F_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6u12000u7buti74C83_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "拍攝旅遊照片",
+        "desc": ""
+      },
+      {
+        "title": "日出景觀",
+        "desc": ""
+      },
+      {
+        "title": "歡迎攜帶寵物",
+        "desc": ""
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區72%的住宿。"
+      },
+      {
+        "title": "公共海灘",
+        "desc": ""
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 240位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "挖沙",
+        "desc": ""
+      },
+      {
+        "title": "日落美景",
+        "desc": ""
+      },
+      {
+        "title": "海景露台",
+        "desc": ""
+      }
+    ],
+    "is_ad": true,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=78888143&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "70797786",
+    "master_hotel_id": "70797786",
+    "name": "深圳東門希爾頓歡朋酒店",
+    "name_en": "Hampton by Hilton Shenzhen Dongmen",
+    "star": 4,
+    "score": "9.4",
+    "score_desc": "非常好",
+    "comment_count": 10225,
+    "ugc_sentence": "大堂裝修氣派，富有文藝氣息",
+    "price": 589,
+    "currency": "HKD",
+    "display_price": "HK$589",
+    "strike_price": 648,
+    "total_price_note": "總額（連稅及附加費）：HK$625",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "羅湖口岸/火車站",
+    "address": "羅湖口岸/火車站",
+    "position_desc": "鄰近深圳羅湖口岸 | 東門步行街",
+    "latitude": 22.549339,
+    "longitude": 114.130155,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/0205o120008clq44e8B8E_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/0205o120008clq44e8B8E_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0203d120008d0hzzv7948_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0201b120008clpvebB63B_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc0412000h5x4tkx6A6D_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0205v120009ip9icg2666_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "優美夜景",
+        "desc": "城市夜景一覽無遺，深圳夜色盡收眼底。"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有93%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 1,511位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=70797786&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "124448336",
+    "master_hotel_id": "124448336",
+    "name": "深圳南山萬象青華酒店（萬象天地店）",
+    "name_en": "Shenzhen Nanshan Auspices Hotel (Wanxiang Tiandi Branch)",
+    "star": 4,
+    "score": "9.6",
+    "score_desc": "極好",
+    "comment_count": 5518,
+    "ugc_sentence": "科技感十足，地理位置優越",
+    "price": 798,
+    "currency": "HKD",
+    "display_price": "HK$798",
+    "strike_price": 973,
+    "total_price_note": "總額（連稅及附加費）：HK$845",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "科技園",
+    "address": "科技園",
+    "position_desc": "鄰近華潤萬象天地（深圳店） | 深圳人才公園",
+    "latitude": 22.541379,
+    "longitude": 113.959687,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc6u12000q7eh9zx194A_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc6u12000q7eh9zx194A_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6z12000h7ktylnD42F_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6912000h8ayps681FB_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc3r12000rynsud75A57_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4i12000qn1c2xm57F5_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "備受好評的餐飲選擇",
+        "desc": ""
+      },
+      {
+        "title": "城市夜景",
+        "desc": "可觀賞福田CBD全景夜色，視野開闊。"
+      },
+      {
+        "title": "下午茶",
+        "desc": ""
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區78%的住宿。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 783位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有90%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=124448336&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "136050271",
+    "master_hotel_id": "136050271",
+    "name": "全季酒店（深圳水貝天河城店）",
+    "name_en": "JI Hotel (Shenzhen Shuibei Tianhe City)",
+    "star": 4,
+    "score": "9.2",
+    "score_desc": "很好",
+    "comment_count": 91,
+    "ugc_sentence": "",
+    "price": 561,
+    "currency": "HKD",
+    "display_price": "HK$561",
+    "strike_price": 574,
+    "total_price_note": "總額（連稅及附加費）：HK$594",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "田貝/水貝珠寶城",
+    "address": "田貝/水貝珠寶城",
+    "position_desc": "鄰近水貝地鐵站 | 田貝/水貝珠寶城",
+    "latitude": 22.581845,
+    "longitude": 114.141339,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/0200z12000twx1fwtC1BC_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/0200z12000twx1fwtC1BC_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc5f12000u0dba5e6CC1_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc2f12000u0d82n11494_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0205a12000tww15btE28E_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0207012000twx3baz7D29_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "新開業",
+        "desc": "此住宿於2026開業"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有100%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 13位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "茶室",
+        "desc": ""
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      },
+      {
+        "title": "全套服務 SPA",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=136050271&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "123803193",
+    "master_hotel_id": "123803193",
+    "name": "米漾酒店（福田會展中心崗廈地鐵站店）",
+    "name_en": "Meyo+ Hotel",
+    "star": 4,
+    "score": "9.5",
+    "score_desc": "非常好",
+    "comment_count": 11140,
+    "ugc_sentence": "房間設施齊全，設備完善，並提供洗衣服務",
+    "price": 799,
+    "currency": "HKD",
+    "display_price": "HK$799",
+    "strike_price": 985,
+    "total_price_note": "總額（連稅及附加費）：HK$847",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "會展中心/CBD",
+    "address": "會展中心/CBD",
+    "position_desc": "鄰近福田站 | 卓悅INTOWN購物中心（福田店）",
+    "latitude": 22.541438,
+    "longitude": 114.074924,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc4c12000t0asjjx4539_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc4c12000t0asjjx4539_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc6i12000ty6u19d8D17_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4512000g3q5z2yA21A_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc1112000g4c5y0xD306_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc2o12000oesqvpl0519_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "原木風",
+        "desc": ""
+      },
+      {
+        "title": "中式下午茶",
+        "desc": ""
+      },
+      {
+        "title": "服務極好",
+        "desc": "此住宿的服務評分高於該地區70%的住宿。"
+      },
+      {
+        "title": "優美夜景",
+        "desc": "城市夜景一覽無遺，深圳夜色盡收眼底。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 2,427位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "Spa",
+        "desc": ""
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有86%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "租車服務",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=123803193&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "135711867",
+    "master_hotel_id": "135711867",
+    "name": "萊卡LAB酒店（深圳羅湖萬象城店）",
+    "name_en": "Laika LAB Hotel (Shenzhen Luohu The MIXC)",
+    "star": 4,
+    "score": "9.4",
+    "score_desc": "非常好",
+    "comment_count": 443,
+    "ugc_sentence": "",
+    "price": 330,
+    "currency": "HKD",
+    "display_price": "HK$330",
+    "strike_price": 503,
+    "total_price_note": "總額（連稅及附加費）：HK$349",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "萬象城/京基100",
+    "address": "萬象城/京基100",
+    "position_desc": "鄰近深圳萬象城（羅湖店） | 東門老街",
+    "latitude": 22.55555,
+    "longitude": 114.11703,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc6c12000tnwe17w9C2B_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc6c12000tnwe17w9C2B_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc5w12000toq6makB72C_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4o12000toq6ry010F8_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0202c12000tkdpgma77C9_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc0912000toq5h6w45D4_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "新開業",
+        "desc": "此住宿於2026開業"
+      },
+      {
+        "title": "冥想室",
+        "desc": ""
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有91%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 59位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      }
+    ],
+    "is_ad": true,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=135711867&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "117124513",
+    "master_hotel_id": "117124513",
+    "name": "美朋•輕奢|AESTHETIC•DESIGNER城景輕居（深圳東門步行街萬象城店）",
+    "name_en": "Meipeng 360° City View Hotel (Luohu Port, MixC, Dongmen Pedestrian Street Branch)",
+    "star": 3,
+    "score": "8.9",
+    "score_desc": "",
+    "comment_count": 2556,
+    "ugc_sentence": "復古的騎樓建築，琳瑯滿目的商鋪",
+    "price": 251,
+    "currency": "HKD",
+    "display_price": "HK$251",
+    "strike_price": 374,
+    "total_price_note": "總額（連稅及附加費）：HK$266",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "萬象城/京基100",
+    "address": "萬象城/京基100",
+    "position_desc": "鄰近深圳萬象城（羅湖店） | 東門老街",
+    "latitude": 22.549928,
+    "longitude": 114.118399,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc2u12000twn89bzEFE1_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc2u12000twn89bzEFE1_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc7012000j8vnoky009B_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc5312000j8vooqf5644_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc3t12000j909to4DB3D_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4b12000uipljn7B15C_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "免費洗衣服務",
+        "desc": ""
+      },
+      {
+        "title": "高層夜景",
+        "desc": ""
+      },
+      {
+        "title": "巨幕投影",
+        "desc": "百寸巨幕搭配高清畫質與震撼音效，營造影院級的沉浸式觀影體驗。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 438位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "管家服務",
+        "desc": ""
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有100%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "充電車位",
+        "desc": ""
+      },
+      {
+        "title": "免費客房Wi-Fi",
+        "desc": "客房WiFi信號穩定、網速飛快，全區域覆蓋。"
+      },
+      {
+        "title": "茶室",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "default",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=117124513&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:28+08:00"
+  },
+  {
+    "hotel_id": "133666062",
+    "master_hotel_id": "133666062",
+    "name": "深圳羅湖東門老街美侖酒店",
+    "name_en": "Shenzhen Luohu Dongmen Old Street Madison Hotel",
+    "star": 4,
+    "score": "9.4",
+    "score_desc": "非常好",
+    "comment_count": 823,
+    "ugc_sentence": "地理位置優越，購物及遊樂便利",
+    "price": 429,
+    "currency": "HKD",
+    "display_price": "HK$429",
+    "strike_price": 631,
+    "total_price_note": "總額（連稅及附加費）：HK$455",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "萬象城/京基100",
+    "address": "萬象城/京基100",
+    "position_desc": "鄰近深圳萬象城（羅湖店） | 東門老街",
+    "latitude": 22.550976,
+    "longitude": 114.117421,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc3s12000sapvxsl3BE6_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc3s12000sapvxsl3BE6_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc0p12000sar67a4A228_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc4r12000sar65l5D5B9_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0202212000rena7nn4040_R_600_600_R5_D.png_.webp",
+      "https://ak-d.tripcdn.com/images/0201m12000rf6k4ccBFF3_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "新開業",
+        "desc": "此住宿於2026開業"
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有91%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 151位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "免費行李寄存",
+        "desc": "行李可免費寄存，為旅程增添便利。"
+      },
+      {
+        "title": "健身課程",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "PriceLowToHigh",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=133666062&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:33+08:00"
+  },
+  {
+    "hotel_id": "71661389",
+    "master_hotel_id": "71661389",
+    "name": "深圳你享酒店（羅湖口岸東門老街店）",
+    "name_en": "Shenzhen U-Enjoy Hotel (Luohu Port Guomao Branch)",
+    "star": 3,
+    "score": "9.3",
+    "score_desc": "很好",
+    "comment_count": 3280,
+    "ugc_sentence": "設施先進，科技感十足，環境安靜舒適",
+    "price": 222,
+    "currency": "HKD",
+    "display_price": "HK$222",
+    "strike_price": 263,
+    "total_price_note": "總額（連稅及附加費）：HK$235",
+    "city_id": 30,
+    "city_name": "深圳",
+    "zone": "羅湖口岸/火車站",
+    "address": "羅湖口岸/火車站",
+    "position_desc": "鄰近深圳羅湖口岸 | 深圳站",
+    "latitude": 22.544305,
+    "longitude": 114.13338,
+    "coord_type": "BD09",
+    "cover_image": "https://ak-d.tripcdn.com/images/1mc2112000tw7zwf69A4D_R_600_600_R5_D.jpg",
+    "images": [
+      "https://ak-d.tripcdn.com/images/1mc2112000tw7zwf69A4D_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0200t120008j2o1mo4534_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0204a120008j2o3p5023A_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/1mc5z12000t7thyob56E4_R_600_600_R5_D.jpg_.webp",
+      "https://ak-d.tripcdn.com/images/0585512000sq0tt9iE6CB_R_600_600_R5_D.jpg_.webp"
+    ],
+    "highlights": [
+      {
+        "title": "適合打卡",
+        "desc": "隨手拍攝的照片都很美。"
+      },
+      {
+        "title": "暖水泳池",
+        "desc": ""
+      },
+      {
+        "title": "免費健身室",
+        "desc": ""
+      },
+      {
+        "title": "送餐機械人",
+        "desc": ""
+      },
+      {
+        "title": "位置理想",
+        "desc": "酒店位於羅湖中心，近口岸與商圈，交通便利，周邊景點與購物選擇眾多。 207位住客對住宿的位置感到滿意。"
+      },
+      {
+        "title": "免費KTV",
+        "desc": ""
+      },
+      {
+        "title": "美味早餐",
+        "desc": "有86%住客對這裡的早餐特別印象深刻。"
+      },
+      {
+        "title": "桌球室",
+        "desc": ""
+      },
+      {
+        "title": "酒吧",
+        "desc": ""
+      }
+    ],
+    "is_ad": false,
+    "source_tag": "PriceLowToHigh",
+    "list_url": "https://hk.trip.com/hotels/detail/?hotelId=71661389&checkIn=2026-12-01&checkOut=2026-12-02",
+    "scraped_at": "2026-11-29T13:05:33+08:00"
+  }
+]

@@ -202,5 +202,5 @@
 - 参考材料：《交易页面前端技术栈参考规则（Vite + React + TS）》，核对日 2026-11-29
 - 用量数据：`api.npmjs.org/downloads/point/last-week`，区间 2026-11-21 ~ 2026-11-27
 - 项目现状：`apps/h5/package.json`、`tsconfig.json`、`src/`（2026-11-29 核实）
-- 上游：`20261127/frontend/入境游酒店交易链路_前端技术方案.md`、`20261127/backend/入境游酒店交易链路_接口契约文档.md`、`frontend-L1.md`、`frontend-L2.md`
+- 上游：`inb-docs-20261128/frontend/inbound-hotel-booking-frontend-design.md`、`inb-docs-20261128/backend/inbound-hotel-booking-api-contract.md`、`frontend-L1.md`、`frontend-L2.md`
 - 参考材料中的版本断言附外部链接，引用前必须重核官方 release；本文件只采纳规则形态，不转抄版本结论

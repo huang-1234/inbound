@@ -1,7 +1,7 @@
 # backend 目录文档审核报告
 
 > 审核模式：`fullstack-boundary-review` 模式 A（判归属 → 盘数据流 → 过清单 → 扫文档与代码 → 分级输出）
-> 审核对象：`入境游酒店交易链路_后端技术方案.md`（v1.1）、`入境游酒店交易链路_接口契约文档.md`（v1.0）
+> 审核对象：`inbound-hotel-booking-backend-design.md`（v1.1）、`inbound-hotel-booking-api-contract.md`（v1.0）
 > 日期：2026-11-27　未做代码级验证（当前 servers 目录为空，无既有实现）
 
 ---

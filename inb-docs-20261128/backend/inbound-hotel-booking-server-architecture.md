@@ -1,8 +1,10 @@
 # 入境游酒店交易链路 · 服务端架构与数据流
 
+> 提炼版索引（为什么这么设计 + 最容易踩的坑）：见 `./inbound-hotel-booking-server-key-points.md`
+
 > 版本：v1.0　日期：2026-11-28　范围：`servers/`（inbound-trade-service）全部代码
 > 读者：接手服务端的人、做联调的前端、做评审的架构
-> 配套：`./入境游酒店交易链路_接口契约文档.md`（对外长什么样）、`./入境游酒店交易链路_后端技术方案.md`（为什么这么设计）、`./接口自测报告.md`（测了什么）、`./本地环境搭建与启动.md`（怎么跑起来）
+> 配套：`./inbound-hotel-booking-api-contract.md`（对外长什么样）、`./inbound-hotel-booking-backend-design.md`（为什么这么设计）、`./api-self-test-report.md`（测了什么）、`./local-environment-setup-and-startup.md`（怎么跑起来）
 
 这篇文档只回答一个问题：**从 HTTP 请求进来到一行数据落库，代码是怎么一层层流动的**。契约文档讲"接口长什么样"，方案文档讲"为什么这么设计"，本文讲"现在代码到底怎么接的"——包括几处实现与理想设计之间的差别，都会如实标出。
 

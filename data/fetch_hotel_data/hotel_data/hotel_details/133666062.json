@@ -1,0 +1,462 @@
+{
+  "hotel_id": "133666062",
+  "detail_url": "https://hk.trip.com/hotels/detail/?hotelId=133666062&checkIn=2026-12-01&checkOut=2026-12-02",
+  "name": "深圳羅湖東門老街美侖酒店",
+  "name_en": "Shenzhen-Luohu-Dongmen-Old-Street-Madison-Hotel",
+  "star": 4,
+  "city_name": "深圳",
+  "city_en_name": "Shenzhen",
+  "about_list": [
+    {
+      "question": "最近的機場",
+      "answer": "深圳機場（寶安機場）",
+      "rank": 1
+    },
+    {
+      "question": "距離機場",
+      "answer": "36.91KM",
+      "rank": 2
+    },
+    {
+      "question": "最近的火車站",
+      "answer": "深圳站",
+      "rank": 3
+    },
+    {
+      "question": "距離火車站",
+      "answer": "2.95KM",
+      "rank": 4
+    },
+    {
+      "question": "最近的地鐵站",
+      "answer": "大劇院",
+      "rank": 5
+    },
+    {
+      "question": "距離地鐵站",
+      "answer": "0.34KM",
+      "rank": 6
+    },
+    {
+      "question": "起始平均價格",
+      "answer": "HKD872",
+      "rank": 7
+    },
+    {
+      "question": "酒店星級",
+      "answer": "4",
+      "rank": 8
+    }
+  ],
+  "faq": [
+    {
+      "question": "深圳羅湖東門老街美侖酒店的入住和退房時間分別是幾點？是否支援延遲退房？",
+      "answer": "深圳羅湖東門老街美侖酒店的入住時間為 14:00 起，退房時間為 12:00 前。如需提早入住或延遲退房，可於預訂時備註提出，實際安排需視乎當天房況而定，且可能產生額外費用。"
+    },
+    {
+      "question": "如何從最近的機場前往深圳羅湖東門老街美侖酒店？",
+      "answer": "距離深圳羅湖東門老街美侖酒店最近的機場為深圳寶安國際機場，行車距離36.9公里（約58分鐘）。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店提供早餐嗎？",
+      "answer": "是，深圳羅湖東門老街美侖酒店可為您提供的早餐選項有：西式料理, 中式。Trip.com 為您提供更平價的包早餐客房。 "
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店附近有哪些熱門景點？去主要景點方便嗎？",
+      "answer": "鄰近深圳羅湖東門老街美侖酒店的熱門景點有地王觀光·深港之窗，距離您的搜尋地點步行260米，周邊觀光出行十分便利。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店是否提供機場接駁服務？",
+      "answer": "深圳羅湖東門老街美侖酒店並無機場接駁服務。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店的房價是多少？",
+      "answer": "深圳羅湖東門老街美侖酒店的住宿價格會因入住日期、房型及促銷政策等因素而有所變動。請在 Trip.com 輸入您的出行日期以查看即時房價。"
+    },
+    {
+      "question": "在 Trip.com 預訂深圳羅湖東門老街美侖酒店後如何獲取收據或發票？",
+      "answer": "收據開立方式會根據您的付款方式而定：如果您選擇「預付款」，可以從預訂詳情頁面獲取電子收據；如果您選擇當場付款，請在退房時告知前台人員以索取收據。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店附近有火車站嗎？離最近的車站有多遠？",
+      "answer": "距離酒店最近的火車站是深圳站，行車距離2.8公里（約12分鐘）。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店具體位於哪裡？詳細地址是什麼？",
+      "answer": "深圳羅湖東門老街美侖酒店的詳細地址為寶安南路2014號振業大廈B座。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店是否提供泊車／停車位？收費情況如何？",
+      "answer": "是的，深圳羅湖東門老街美侖酒店提供收費泊車服務。具體車位情況及收費詳情建議提前聯絡深圳羅湖東門老街美侖酒店確認。"
+    },
+    {
+      "question": "深圳羅湖東門老街美侖酒店的取消政策是什麼？不同房型會不會有所不同？",
+      "answer": "深圳羅湖東門老街美侖酒店的取消與退款政策會視乎您選擇的房型、入住日期及預訂方案而有所不同。具體條款請在預訂時查閱該房型的取消規則。"
+    }
+  ],
+  "travel_type_stats": [
+    {
+      "id": null,
+      "name": "所有旅客類型",
+      "comment_count": -1
+    },
+    {
+      "id": 10,
+      "name": "商務旅客",
+      "comment_count": 212
+    },
+    {
+      "id": 30,
+      "name": "家庭旅遊",
+      "comment_count": 197
+    },
+    {
+      "id": 50,
+      "name": "獨自旅遊",
+      "comment_count": 87
+    },
+    {
+      "id": 60,
+      "name": "為他人預訂",
+      "comment_count": 1
+    },
+    {
+      "id": 70,
+      "name": "情侶",
+      "comment_count": 163
+    },
+    {
+      "id": 40,
+      "name": "與好友旅遊",
+      "comment_count": 114
+    },
+    {
+      "id": 0,
+      "name": "其他",
+      "comment_count": 49
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": 561807598,
+      "name": "豪華套房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "45平方米",
+      "floor": "7-13樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "浴缸",
+        "雪櫃",
+        "淋浴",
+        "私人洗手間"
+      ],
+      "facilities": [
+        "45平方米 | 7-13樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0v12000sar7tp76E18.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4m12000sar6r9t9E8F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6k12000sar77rd128A.jpg"
+      ]
+    },
+    {
+      "room_id": 561807807,
+      "name": "商務大床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28-30平方米",
+      "floor": "7-13樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "雪櫃",
+        "淋浴",
+        "私人洗手間",
+        "遮光窗簾"
+      ],
+      "facilities": [
+        "28-30平方米 | 7-13樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0l12000sarlokh7BEC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1h12000sarlljfB543.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6h12000sarliqmDE48.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5812000sarlxq38BB2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4w12000sarm4wh6BBD.jpg"
+      ]
+    },
+    {
+      "room_id": 561807988,
+      "name": "行政大床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "30-32平方米",
+      "floor": "9-13樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "雪櫃",
+        "淋浴",
+        "私人洗手間",
+        "遮光窗簾"
+      ],
+      "facilities": [
+        "30-32平方米 | 9-13樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4m12000sarnkjqC1D2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3312000sarmp07B6C5.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2g12000sarml1f2D28.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5812000sarmrrj9331.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4w12000sarmp0h850E.jpg"
+      ]
+    },
+    {
+      "room_id": 561808302,
+      "name": "行政套房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "47平方米",
+      "floor": "7-13樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "浴缸",
+        "雪櫃",
+        "淋浴",
+        "私人洗手間"
+      ],
+      "facilities": [
+        "47平方米 | 7-13樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5u12000sarh6ah7811.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0712000sarfttkF041.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5y12000sarg6se383F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5s12000sargmh115F2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4y12000sarge530A3F.jpg"
+      ]
+    },
+    {
+      "room_id": 561808604,
+      "name": "家庭套房",
+      "capacity": 4,
+      "children": 3,
+      "bed": "2張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "50平方米",
+      "floor": "7-13樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "浴缸",
+        "雪櫃",
+        "淋浴",
+        "私人洗手間"
+      ],
+      "facilities": [
+        "50平方米 | 7-13樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0p12000sar67a4A228.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1n12000sar5rk2D2ED.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4r12000sar65l5D5B9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4312000sar69g1E1EC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1c12000sar5uwi3C4E.jpg"
+      ]
+    },
+    {
+      "room_id": 561953078,
+      "name": "商務雙床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "32平方米",
+      "floor": "7-12樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "私人洗手間",
+        "遮光窗簾",
+        "手動窗簾",
+        "自動窗簾"
+      ],
+      "facilities": [
+        "32平方米 | 7-12樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4712000saripa59080.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3312000sarj7s27E63.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1p12000sarii6lAF55.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4h12000sarj5cl35B8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4y12000sarj7kq2EC7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2d12000sarinqh639F.jpg"
+      ]
+    },
+    {
+      "room_id": 562580540,
+      "name": "高級大床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "22平方米",
+      "floor": "11樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "私人洗手間",
+        "遮光窗簾",
+        "手動窗簾",
+        "自動窗簾"
+      ],
+      "facilities": [
+        "22平方米 | 11樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc1l12000sarjw0k9673.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1h12000sarjo2n9D49.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0m12000sark4tq8210.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4l12000sark3og9D04.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2y12000sarj7q050D5.jpg"
+      ]
+    },
+    {
+      "room_id": 568183114,
+      "name": "雙床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28平方米",
+      "floor": "9-10樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "私人洗手間",
+        "遮光窗簾",
+        "手動窗簾",
+        "自動窗簾"
+      ],
+      "facilities": [
+        "28平方米 | 9-10樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc3312000sbixlmoCB13.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6z12000sbiy5c70542.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4p12000sbiy4t7B778.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3s12000sbixsyq52BC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc7312000sbiy1qq4547.jpg"
+      ]
+    },
+    {
+      "room_id": 568183134,
+      "name": "大床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "22平方米",
+      "floor": "9-10樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "私人洗手間",
+        "遮光窗簾",
+        "手動窗簾",
+        "自動窗簾"
+      ],
+      "facilities": [
+        "22平方米 | 9-10樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4m12000sbix1uc842F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3912000sbix4kqE408.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2d12000sbix5mbAAFD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0612000sbix4of1B27.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0512000sbix9ndD2E0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0512000sbix86p4E1B.jpg"
+      ]
+    },
+    {
+      "room_id": 590132113,
+      "name": "行政雙床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28-34平方米",
+      "floor": "9-11樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "私人浴室",
+        "私人洗手間",
+        "遮光窗簾",
+        "手動窗簾",
+        "自動窗簾"
+      ],
+      "facilities": [
+        "28-34平方米 | 9-11樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0j12000tngqywg9132.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5a12000tngqh1x7064.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0412000tngqlyw23FD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3812000tngr03u9689.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4812000tngqzim4779.jpg"
+      ]
+    }
+  ],
+  "scraped_at": "2026-11-29T13:08:17+08:00"
+}

@@ -5,7 +5,7 @@
 > 删除 `displayCurrency` 入参、`amounts.display` / `refundDisplay` / `fxMode` / 汇率快照字段与 `FX_RATE_UNAVAILABLE` 错误码；
 > 数据库删除 `fx_rates` 表与全部多币种列（见 §8.9）。历史版本（v1.x 多币种设计）见 git 历史。
 > 服务：order-trade-service（提单 / 详情 / 取消）
-> 配套文档：`./入境游酒店交易链路_后端技术方案.md`、`../frontend/入境游酒店交易链路_前端技术方案.md`、`./入境游酒店交易链路_服务端架构与数据流.md`（代码落地现状）
+> 配套文档：`./inbound-hotel-booking-backend-design.md`、`../frontend/inbound-hotel-booking-frontend-design.md`、`./inbound-hotel-booking-server-architecture.md`（代码落地现状）、`./inbound-hotel-booking-server-key-points.md`（技术要点与踩坑索引）
 
 ---
 
@@ -881,7 +881,7 @@ export const zh = {
 | 缺参与类型错误 | 缺 query 参数、路径参数类型不匹配一律 400 + `params.field`，不落 500 |
 | 支付回调入参 | 缺 `payNo/orderNo/payAmount/currency/paidAt/sign` 任一字段返回 400 + `params.field` |
 
-全量用例与未覆盖分支见同目录 `接口自测报告.md`。
+全量用例与未覆盖分支见同目录 `api-self-test-report.md`。
 
 ### 8.2 未覆盖分支补齐（v1.3）
 
@@ -955,7 +955,7 @@ export const zh = {
 | 覆盖用例 | `ApiContractConformanceTest#quoteIsRateLimitedPerUser`（循环次数改为读配置，不再写死 3）、`#invalidQuoteDoesNotConsumeQuota`（连发 25 次非法请求后仍能正常询价） |
 | 实测 | 连续 23 次合法询价：前 20 次 200，第 21 次起 429；连发 25 次日期倒置全 400 且随后一次合法询价 200 |
 
-> 完整排查过程、五种负载下的压测数据与遗留问题，见 `./询价限流429问题修复与压测报告.md`。
+> 完整排查过程、五种负载下的压测数据与遗留问题，见 `./pricing-rate-limit-429-fix-and-load-test.md`。
 
 ### 8.8 酒店列表第二批数据（v1.12）
 

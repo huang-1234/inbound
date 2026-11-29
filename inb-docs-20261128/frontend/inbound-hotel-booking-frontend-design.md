@@ -3,7 +3,7 @@
 > 版本：v1.0　日期：2026-11-27　状态：设计稿（待评审）
 > 场景：移动端 H5，海外游客在中国内地旅游，供给为内地酒店。
 > 核心口径：**中文是唯一内容源，翻译发生在渲染层**。服务端只下发 code + 结构化参数，条款接口除外。
-> 配套文档：`../backend/入境游酒店交易链路_后端技术方案.md`、`../backend/入境游酒店交易链路_接口契约文档.md`
+> 配套文档：`../backend/inbound-hotel-booking-backend-design.md`、`../backend/inbound-hotel-booking-api-contract.md`
 
 ---
 

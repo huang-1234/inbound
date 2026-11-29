@@ -1,0 +1,30 @@
+{
+  "run_at": "2026-11-29T13:08:25+08:00",
+  "args": {
+    "city": "30",
+    "checkin": "2026-12-01",
+    "checkout": "2026-12-02",
+    "adult": 2,
+    "children": 0,
+    "rooms": 1,
+    "currency": "HKD",
+    "list_rounds": 4,
+    "keywords": [
+      "羅湖",
+      "福田",
+      "南山"
+    ],
+    "max_detail": 0,
+    "delay": 3.0,
+    "outdir": "/Users/huangshuiqing/code/mac-mini-m6/java-code/java-code/data/fetch_hotel_data/hotel_data"
+  },
+  "list_items": 14,
+  "detail_ok": 14,
+  "detail_failed": [],
+  "outputs": {
+    "list_json": "hotels_list.json",
+    "list_csv": "hotels_summary.csv",
+    "details_dir": "hotel_details/",
+    "details_all": "hotel_details_all.json"
+  }
+}

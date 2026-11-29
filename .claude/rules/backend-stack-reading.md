@@ -65,11 +65,11 @@
 路径均相对仓库根。
 
 - 改接口字段 / 参数位置 / 必填
-  - 精读：`20261127/backend/入境游酒店交易链路_接口契约文档.md` §1 §2 §5 §7
-  - 对照读：`20261127/frontend/入境游酒店交易链路_前端技术方案.md` §3 §4
+  - 精读：`inb-docs-20261128/backend/inbound-hotel-booking-api-contract.md` §1 §2 §5 §7
+  - 对照读：`inb-docs-20261128/frontend/inbound-hotel-booking-frontend-design.md` §3 §4
   - 查表读：同文档 §3 枚举、§4 错误码
 - 改幂等 / 状态机 / 并发
-  - 精读：`20261127/backend/入境游酒店交易链路_后端技术方案.md` §5 + `service/IdempotencyService.java`、`domain/OrderStateMachine.java`
+  - 精读：`inb-docs-20261128/backend/inbound-hotel-booking-backend-design.md` §5 + `service/IdempotencyService.java`、`domain/OrderStateMachine.java`
   - 对照读：接口契约 §5 幂等字段
 - 改金额 / 汇率 / 退款
   - 精读：后端方案 §7
@@ -88,7 +88,7 @@
   - 精读：后端方案 §4
   - 对照读：前端方案 §4 对应页面
 - URL 拼参 / token 生命周期
-  - 精读：`20261127/URL拼参与取参风控整改报告.md` §四 §五
+  - 精读：`inb-docs-20261128/url-query-params-risk-fix-report.md` §四 §五
   - 对照读：接口契约 §2 + 前端方案 §3.5 §7
   - 查表读：风控报告 §七 验收用例
 - 容量 / 限流 / 压测阈值
@@ -111,7 +111,7 @@
   - 对照读：`references/document-review-checklists.md` 后端与契约部分
   - 查表读：`references/boundary-checklist.md` 按编号
 - 新项目选型 / 学通用知识
-  - 精读：`20261127/Java后端技术栈参考手册.md`（**通用资料，非本仓库现状**）
+  - 精读：`inb-docs-20261128/java-backend-stack-reference.md`（**通用资料，非本仓库现状**）
 - 缺依赖 / 查组件坐标 / 必要性分级
   - 精读：`skills/java-backend-dependency-selection/SKILL.md`（查表用，**不授权引入**）
   - 对照读：`skills/java-backend-dependency-selection/references/selection-workflow.md`（兼容闸门）

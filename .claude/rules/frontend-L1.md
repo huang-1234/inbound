@@ -1,6 +1,6 @@
 # 前端编码规范 · L1（强制底线，阻断合并）
 
-> **定位**：本仓库前端**写法层**单一真源。选型看 `frontend-transaction-standards.md`，页面行为看 `20261127/frontend/入境游酒店交易链路_前端技术方案.md`。
+> **定位**：本仓库前端**写法层**单一真源。选型看 `frontend-transaction-standards.md`，页面行为看 `inb-docs-20261128/frontend/inbound-hotel-booking-frontend-design.md`。
 > **分级**：L1 = 阻断合并，违反即不合格；确需偏离必须 ADR + 负责人签字 + 补检查。L2 = 推荐默认，偏离在 PR 写一行理由。
 > **技术栈口径**：按五维（用量最大 / 社区反馈最多 / 解法最多 / 包体最小 / 迭代最快）裁决。时间统一 **dayjs**，金额整数分 + `AmountLine`，HTTP 用原生 `fetch`，路由 `react-router-dom` 6，URL 参数 `qs`。
 > **执行现状**：ESLint 9 flat 已接入（2026-11-29，`eslint.config.mjs` + husky pre-commit 跑 `pnpm run lint`，失败自动 `pnpm run fix`）。`no-floating-promises`、dayjs 引入限制（FE-L1-08）、`toFixed`/`toLocaleString` 提示（FE-L1-05）已由 ESLint 承担；其余仍以 `tsc --noEmit` + Vitest + grep 脚本 + CR 清单执行。标「欠账」的条目**不得新增违例**，触碰对应文件时必须补齐。
@@ -91,6 +91,7 @@
 
 - **FE-L1-35 组件库唯一出口**：交互与表单原语**必须**走 `@base-ui/react`，且**只能**在 `src/ui/**` 内 import；业务文件（`pages` / `components`）**禁止**直接 import `@base-ui/react/*`，只从 `src/ui` 导入。细则见 `frontend-ui-baseui.md`。检查：`grep -rn "@base-ui/react" apps/h5/src | grep -v '^apps/h5/src/ui/'` 应为空。
 - **FE-L1-36 全局样式白名单**：`styles/global.css` **只允许**中性 reset、`#root { isolation: isolate }`、`body { position: relative }`；**禁止** `button {}` / `input {}` 这类带视觉决策的元素选择器。检查：`grep -n` 元素选择器 + CR。
+- **FE-L1-37 双语文案同步**：`zh-CN.ts` 新增 / 修改词条**必须**同步补 `en-US.ts`（`Record<TranslationKey, string>` 编译期强制全覆盖）；英文占位符 `{xxx}` 集合必须与中文一致（`test/i18n-en.test.ts` 双重校验）。翻译走 SDK 词条级链路（`translateKey`），**禁止**在组件里手写 `lang === 'en' ? ... : ...` 分支；展示语言经 localStorage 持久化（`display.lang`）。检查：`pnpm test` + CR。
 
 ## K. 与上游规则的关系
 

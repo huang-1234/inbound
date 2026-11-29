@@ -1,7 +1,7 @@
 # 入境游酒店提单 / 订单详情 / 取消链路 后端技术方案
 
 > 版本：v1.1　日期：2026-11-27　状态：设计稿（待评审）
-> 代码落地现状：见 `./入境游酒店交易链路_服务端架构与数据流.md`（分层、数据流、并发、日志、鉴权的实际实现与差异）
+> 代码落地现状：见 `./inbound-hotel-booking-server-architecture.md`（分层、数据流、并发、日志、鉴权的实际实现与差异）
 > 场景：移动端 H5，海外游客在中国内地旅游，供给为内地酒店。
 > 核心口径：**中文是唯一内容源，但后端不下发任何中文展示文案**；前端只接收 code + 结构化参数，翻译发生在渲染层。法律条款是唯一例外，由服务端下发法务定稿的多语言版本。
 > 审核：已按 `fullstack-boundary-review` 模式 A（判归属 → 盘数据流 → 过清单 → 扫文档与代码 → 分级输出）复核，修订记录见 §16。**未做代码级验证**（工作区无业务源码）。
@@ -23,7 +23,7 @@
 
 ### 0.3 非目标
 
-- 不做前端翻译 SDK 选型与 DOM 注入实现（见 `../frontend/入境游酒店交易链路_前端技术方案.md`）。
+- 不做前端翻译 SDK 选型与 DOM 注入实现（见 `../frontend/inbound-hotel-booking-frontend-design.md`）。
 - 不做酒店列表 / 房型列表的检索与排序（只消费其供给属性与报价）。
 - 不做通用评价、营销活动、会员体系。
 - 不做人民币以外的结算币种；报价与结算币种固定为 CNY。
@@ -682,7 +682,7 @@ Outbox 带来的最终一致窗口目标 ≤ 5 秒；窗口内前端只展示服
 >
 > **v1.4 追加（2026-11-28）**：按 §10 补齐上线依赖——引入 `spring-boot-starter-actuator` + `micrometer-registry-prometheus`（指标口径见 §10.1），引入 `flyway-core` / `flyway-mysql` 接管 DDL：`db/schema.sql` → `db/migration/V1__init_schema.sql`，种子数据 → `db/seed/V900__dev_fixture.sql`（仅 test/dev 加载，约定 V900+ 保留给种子、生产迁移用 V2–V899）。`/actuator/**` 已在 `RequestContextFilter` 放行。H2 冒烟：`/actuator/health=UP`、readiness=UP、prometheus 抓取到全部自定义指标。
 >
-> **v1.5 追加（2026-11-28）**：本地补齐真实运行环境（Temurin JDK 17.0.21.1 + MySQL 8.0.44，手工 tar 安装，无 brew/docker），并在真实 MySQL 上跑通询价→下单→支付回调→取消全链路（明细见 `本地环境搭建与启动.md`）。期间修掉一个 H2 掩盖的移植性缺陷：`CREATE INDEX IF NOT EXISTS` 不被 MySQL 8 支持，已改为两端通用 DDL；存量库纳管改用 `baseline-on-migrate + baseline-version=1` 跳过 V1。口径：**DDL 只允许 MySQL 8 与 H2 的交集，H2 通过不等于 MySQL 通过**。
+> **v1.5 追加（2026-11-28）**：本地补齐真实运行环境（Temurin JDK 17.0.21.1 + MySQL 8.0.44，手工 tar 安装，无 brew/docker），并在真实 MySQL 上跑通询价→下单→支付回调→取消全链路（明细见 `local-environment-setup-and-startup.md`）。期间修掉一个 H2 掩盖的移植性缺陷：`CREATE INDEX IF NOT EXISTS` 不被 MySQL 8 支持，已改为两端通用 DDL；存量库纳管改用 `baseline-on-migrate + baseline-version=1` 跳过 V1。口径：**DDL 只允许 MySQL 8 与 H2 的交集，H2 通过不等于 MySQL 通过**。
 >
 > **v1.6 追加（2026-11-28）**：本地调试页接入 `springdoc-openapi-starter-webmvc-ui:2.6.0`（Boot 3.2.5 实测兼容），`/swagger-ui/index.html` 可交互调试，`/v3/api-docs` 出规范；公共头通过 `OperationCustomizer` 补到每个接口，`RequestContextFilter` 放行 `/swagger-ui`、`/v3/api-docs` 等文档路径。生产可 `springdoc.api-docs.enabled=false` 关闭。
 >

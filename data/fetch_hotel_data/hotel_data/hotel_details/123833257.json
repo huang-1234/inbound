@@ -1,0 +1,543 @@
+{
+  "hotel_id": "123833257",
+  "detail_url": "https://hk.trip.com/hotels/detail/?hotelId=123833257&checkIn=2026-12-01&checkOut=2026-12-02",
+  "name": "洲曼酒店（深圳羅湖東門老街店）",
+  "name_en": "Shenzhen-Zhouman-Hotel",
+  "star": 4,
+  "city_name": "深圳",
+  "city_en_name": "Shenzhen",
+  "about_list": [
+    {
+      "question": "最近的機場",
+      "answer": "深圳機場（寶安機場）",
+      "rank": 1
+    },
+    {
+      "question": "距離機場",
+      "answer": "40.89KM",
+      "rank": 2
+    },
+    {
+      "question": "最近的火車站",
+      "answer": "深圳站",
+      "rank": 3
+    },
+    {
+      "question": "距離火車站",
+      "answer": "3.58KM",
+      "rank": 4
+    },
+    {
+      "question": "最近的地鐵站",
+      "answer": "曬布",
+      "rank": 5
+    },
+    {
+      "question": "距離地鐵站",
+      "answer": "0.78KM",
+      "rank": 6
+    },
+    {
+      "question": "起始平均價格",
+      "answer": "HKD653",
+      "rank": 7
+    },
+    {
+      "question": "酒店星級",
+      "answer": "4",
+      "rank": 8
+    }
+  ],
+  "faq": [
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）的入住和退房時間分別是幾點？是否支援延遲退房？",
+      "answer": "洲曼酒店（深圳羅湖東門老街店）的入住時間為 12:00 起，退房時間為 14:00 前。如需提早入住或延遲退房，可於預訂時備註提出，實際安排需視乎當天房況而定，且可能產生額外費用。"
+    },
+    {
+      "question": "如何從最近的機場前往洲曼酒店（深圳羅湖東門老街店）？",
+      "answer": "距離洲曼酒店（深圳羅湖東門老街店）最近的機場為深圳寶安國際機場，行車距離38.4公里（約1小時 4分鐘）。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）提供早餐嗎？",
+      "answer": "是，洲曼酒店（深圳羅湖東門老街店）可為您提供的早餐選項有：中式。Trip.com 為您提供更平價的包早餐客房。 "
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）附近有哪些熱門景點？去主要景點方便嗎？",
+      "answer": "鄰近洲曼酒店（深圳羅湖東門老街店）的熱門景點有洪湖公園，距離您的搜尋地點步行110米，周邊觀光出行十分便利。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）是否提供機場接駁服務？",
+      "answer": "洲曼酒店（深圳羅湖東門老街店）並無機場接駁服務。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）的房價是多少？",
+      "answer": "洲曼酒店（深圳羅湖東門老街店）的住宿價格會因入住日期、房型及促銷政策等因素而有所變動。請在 Trip.com 輸入您的出行日期以查看即時房價。"
+    },
+    {
+      "question": "在 Trip.com 預訂洲曼酒店（深圳羅湖東門老街店）後如何獲取收據或發票？",
+      "answer": "收據開立方式會根據您的付款方式而定：如果您選擇「預付款」，可以從預訂詳情頁面獲取電子收據；如果您選擇當場付款，請在退房時告知前台人員以索取收據。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）附近有火車站嗎？離最近的車站有多遠？",
+      "answer": "距離酒店最近的火車站是深圳站，行車距離3.4公里（約22分鐘）。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）具體位於哪裡？詳細地址是什麼？",
+      "answer": "洲曼酒店（深圳羅湖東門老街店）的詳細地址為東門街道立新社區人民北路3129號洪湖大廈。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）是否提供泊車／停車位？收費情況如何？",
+      "answer": "是的，洲曼酒店（深圳羅湖東門老街店）提供收費泊車服務。具體車位情況及收費詳情建議提前聯絡洲曼酒店（深圳羅湖東門老街店）確認。"
+    },
+    {
+      "question": "洲曼酒店（深圳羅湖東門老街店）的取消政策是什麼？不同房型會不會有所不同？",
+      "answer": "洲曼酒店（深圳羅湖東門老街店）的取消與退款政策會視乎您選擇的房型、入住日期及預訂方案而有所不同。具體條款請在預訂時查閱該房型的取消規則。"
+    }
+  ],
+  "travel_type_stats": [
+    {
+      "id": null,
+      "name": "所有旅客類型",
+      "comment_count": -1
+    },
+    {
+      "id": 10,
+      "name": "商務旅客",
+      "comment_count": 1800
+    },
+    {
+      "id": 30,
+      "name": "家庭旅遊",
+      "comment_count": 1366
+    },
+    {
+      "id": 50,
+      "name": "獨自旅遊",
+      "comment_count": 755
+    },
+    {
+      "id": 60,
+      "name": "為他人預訂",
+      "comment_count": 40
+    },
+    {
+      "id": 70,
+      "name": "情侶",
+      "comment_count": 1918
+    },
+    {
+      "id": 40,
+      "name": "與好友旅遊",
+      "comment_count": 1021
+    },
+    {
+      "id": 0,
+      "name": "其他",
+      "comment_count": 965
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": 504978345,
+      "name": "豪華雙床房（深度記憶枕|零壓床墊+全屋智能+小冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "26-28平方米",
+      "floor": "6-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "26-28平方米 | 6-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6e12000s29zqrp7FAD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4212000s29zmtb84B8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4612000s2a00biD971.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5912000s2a0hz11916.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0912000g69aaxo2C41.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4y12000s2a05yp3D49.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3d12000g68evf49560.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6c12000g68fanq468E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6312000s2a1wm780F4.jpg"
+      ]
+    },
+    {
+      "room_id": 504978505,
+      "name": "輕奢雙床房（深度記憶枕零壓床墊+全屋智能+冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "27-29平方米",
+      "floor": "6-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "27-29平方米 | 6-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6t12000s2a7e4j8691.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0m12000g69ft567BAA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3n12000g7icddiCE18.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4p12000s2a6zgd5A7C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2b12000s2a7873982D.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5812000s2a7wgs334B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6312000s2a1wm780F4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0412000s2a7e0k9790.jpg"
+      ]
+    },
+    {
+      "room_id": 504978631,
+      "name": "高級大床房（深度記憶枕|零壓床墊+全屋智能聲控）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "20-23平方米",
+      "floor": "6-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "每日客房清潔",
+        "管家服務",
+        "浴巾"
+      ],
+      "facilities": [
+        "20-23平方米 | 6-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0y12000s29t6qsC40A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6i12000s29tdqw96F7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1512000s29t8vsFEA9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2c12000g68gbmuD50C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0x12000g68eoon6F42.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1r12000g68eiuh66F0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3d12000g68evf49560.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5512000g68fa4d8F47.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6c12000g68fanq468E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2212000g68fzuyD3B3.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6x12000s29rwexB080.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3k12000s29sbatFDF8.jpg"
+      ]
+    },
+    {
+      "room_id": 504978686,
+      "name": "豪華大床房（深度記憶枕|零壓床墊+全屋智能+小冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "22-25平方米",
+      "floor": "6-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "22-25平方米 | 6-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4w12000s29vqz3A231.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4312000s29w7297FC8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0c12000s29vxcpE7A4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1b12000s29v4b295B4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5d12000g68qyhmEBA0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6v12000g68qyob25FB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6b12000g68kpb031FA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3d12000g68evf49560.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1r12000g68eiuh66F0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0v12000g68fal28BFE.jpg"
+      ]
+    },
+    {
+      "room_id": 504978821,
+      "name": "行政套房（客廳觀影+零壓床墊+智能聲控+獨享冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "40-50平方米",
+      "floor": "7-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "40-50平方米 | 7-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc4u12000s2b5x4n129B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5m12000s2at8l15984.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5u12000s2at8rt2C84.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5012000s2at8s8AB37.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5012000s2a46ej2B22.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4r12000s2asu18434B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0c12000s2asu1bBFD0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1v12000g69ls0m5066.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3112000s2b7pq38EE8.jpg"
+      ]
+    },
+    {
+      "room_id": 504978845,
+      "name": "親子家庭套房（歡樂親子+全屋智能聲控+獨享冰箱）",
+      "capacity": 2,
+      "children": 2,
+      "bed": "1張加大雙人床 和 1張梳化床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "35-40平方米",
+      "floor": "7-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "35-40平方米 | 7-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc1i12000s2apva7D420.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3m12000s2aqrybD4A0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3912000g69pzu798D1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6l12000s2aq84h1688.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1n12000s2apzeaEB5F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5j12000s2aqhc6C397.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1h12000s2apv9z1D97.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6912000s2aq8zh1568.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2q12000g69oskp3952.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5j12000g69p0xh6175.jpg"
+      ]
+    },
+    {
+      "room_id": 504990642,
+      "name": "荷里活影音大床房（巨幕投影+智能聲控+獨享冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "22-25平方米",
+      "floor": "7-8樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "22-25平方米 | 7-8樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc1b12000s29yt1x2573.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4k12000g7ia69g6A95.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4l12000g693rmvEFCB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1r12000g68eiuh66F0.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1512000s29ye4yE754.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1312000s29ypafE7EC.jpg"
+      ]
+    },
+    {
+      "room_id": 504990656,
+      "name": "輕奢影音大床房（巨幕投影+智能聲控+獨享冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28-33平方米",
+      "floor": "7-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "28-33平方米 | 7-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6e12000s2a9jls9453.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4412000g695nglF70C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0f12000s2a9k1i3AD8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4f12000s2a9f1t0C7E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4p12000s2a9im0B5F3.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4k12000s2a9f2yA565.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2612000s2a9c558ABB.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2q12000s2a3lkdCEE2.jpg"
+      ]
+    },
+    {
+      "room_id": 506255888,
+      "name": "尊享超級大床房（深度記憶枕零壓床墊+全屋智能+冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "26-28平方米",
+      "floor": "6-9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "26-28平方米 | 6-9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0s12000s2a3zqhD541.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1p12000g694g145833.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0b12000g694cun5FE5.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3f12000s2a423dA7DC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3d12000g68evf49560.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2q12000s2a3lkdCEE2.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2312000s2a46qo3864.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5012000s2a46ej2B22.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6312000s2a1wm780F4.jpg"
+      ]
+    },
+    {
+      "room_id": 506256081,
+      "name": "荷里活影音超級大床房（巨幕投影+智能聲控+獨享冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張特大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "26-28平方米",
+      "floor": "7-8樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "26-28平方米 | 7-8樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc1u12000s2a64tjF53B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2412000gii5whhEDDA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5x12000gii71nbA9C1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4c12000s2a62af4416.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4h12000s2a5wm6F43A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5y12000grjrcpzAADC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6312000s2a1wm780F4.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0412000s2a7e0k9790.jpg"
+      ]
+    },
+    {
+      "room_id": 549171285,
+      "name": "商務套房（客廳巨幕投影+零壓床墊+中式茶桌+冰箱）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "睡房1:1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "40-50平方米",
+      "floor": "7樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "雪櫃",
+        "每日客房清潔",
+        "管家服務"
+      ],
+      "facilities": [
+        "40-50平方米 | 7樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0h12000s2b8y67BFEF.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2o12000s2b8sj17593.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3o12000s2b8mq1877B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4z12000s2b8cj7EFCC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0v12000s2b817zF419.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3n12000s2b97x23F5E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2c12000q9y22d3E36A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2012000q9y1s1z829A.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4212000q9y1ginCB70.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1v12000g69ls0m5066.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0612000q9y1vgnB5D7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5412000g68ew7u23CC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1c12000g68dc86268C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6c12000g68fanq468E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5v12000s2b8d99806C.jpg"
+      ]
+    }
+  ],
+  "scraped_at": "2026-11-29T13:07:42+08:00"
+}

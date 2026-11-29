@@ -55,7 +55,7 @@
 | 项 | 原因 |
 |---|---|
 | 真实支付/退款/公安网关 | 仍为 Dev stub，验签与状态机逻辑已真实 |
-| 生产库方言差异 | 已在真实 MySQL 8.0.44 上跑过完整链路并修掉 `CREATE INDEX IF NOT EXISTS` 兼容问题（见 `本地环境搭建与启动.md`）；仍未覆盖 MySQL 主从/事务隔离下的并发场景 |
+| 生产库方言差异 | 已在真实 MySQL 8.0.44 上跑过完整链路并修掉 `CREATE INDEX IF NOT EXISTS` 兼容问题（见 `local-environment-setup-and-startup.md`）；仍未覆盖 MySQL 主从/事务隔离下的并发场景 |
 | Grafana 看板 / 告警规则 | 指标已通过 `/actuator/prometheus` 暴露（方案 §10.1），可视化与告警属部署侧，未做 |
 
 ## 五、复现命令

@@ -20,7 +20,7 @@
 ### 边界声明
 
 - 通用《Java 后端技术栈参考手册》明确**不覆盖前端与移动端**
-- 前端技术栈的权威来源只有 `20261127/frontend/入境游酒店交易链路_前端技术方案.md` 与接口契约文档
+- 前端技术栈的权威来源只有 `inb-docs-20261128/frontend/inbound-hotel-booking-frontend-design.md` 与接口契约文档
 - **禁止**拿后端手册给前端选型
 
 ### 场景对照
@@ -38,8 +38,8 @@
   - 本项目用：CSS Modules + 逻辑属性
   - 关键约束：`margin-inline-start` 等，禁止物理方向硬编码
 - 多语言
-  - 本项目用：本地翻译 SDK + React 适配层 + `zh-CN.ts`
-  - 关键约束：中文是唯一内容源；翻译只发生在渲染层
+  - 本项目用：本地翻译 SDK + React 适配层 + `zh-CN.ts`（中文单源）+ `en-US.ts`（英文语言包，已落地 2026-11-29）
+  - 关键约束：中文是唯一内容源；翻译只发生在渲染层；SDK 按 i18n key 查语言包同步直出（零 FOUC），缺词降级中文；`setTranslationSdk(createLocalTranslationSdk({ 'en-US': en }))` 在 `main.tsx` 注入
 - 金额展示
   - 本项目用：`AmountLine`
   - 关键约束：固定「符号 + 小数位 + 空格 + 货币代码」，禁止 `toLocaleString`
@@ -74,7 +74,7 @@
   - 对照读：接口契约 §6 文案映射约定 + 后端方案 §8（条款例外）
 - 改 header 注入 / 请求封装 / 幂等 key
   - 精读：前端方案 §3
-  - 对照读：接口契约 §2 §5 + `20261127/URL拼参与取参风控整改报告.md` §四
+  - 对照读：接口契约 §2 §5 + `inb-docs-20261128/url-query-params-risk-fix-report.md` §四
 - 改取值来源 / 缓存 / 账号切换
   - 精读：前端方案 §3.5
   - 对照读：风控报告 §三 §五
