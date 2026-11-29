@@ -154,6 +154,10 @@
 
 .book { align-self: stretch; min-width: 0; }
 
+/* 卡片底部按钮行：查看详情（次）+ 预订（主） */
+.bookRow { display: flex; gap: 8px; }
+.bookRow .book { flex: 1 1 0; }
+
 .empty { padding: 32px 0; text-align: center; color: #7a869c; font-size: 14px; }
 
 /* ---------- 筛选面板 ---------- */

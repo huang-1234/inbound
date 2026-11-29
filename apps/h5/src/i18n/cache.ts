@@ -45,6 +45,17 @@ export function getPretranslated(text: string, lang: string): string | undefined
   return readStore()[key]
 }
 
+// 词条级预翻译：hash(i18n key + lang + 版本)。构建期注入格式与文本级一致（window[lang][hash]）。
+export function pretranslationKeyById(key: string, lang: string): string {
+  return hash(`${key}\u0000${lang}\u0000${COPY_VERSION}`)
+}
+
+export function getPretranslatedKey(key: string, lang: string): string | undefined {
+  const runtime = window.__PRETRANSLATED__?.[lang]?.[pretranslationKeyById(key, lang)]
+  if (runtime) return runtime
+  return undefined
+}
+
 // 关键 CTA 在翻译完成前直接用预翻译结果渲染，避免「先中文后替换」。
 export function criticalText(key: TranslationKey, lang: string, params?: InterpolationParams): string {
   const source = zhText(key, params)

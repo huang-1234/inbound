@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { T } from '../i18n/translateAdapter'
+import { T, useTranslation } from '../i18n/translateAdapter'
 import { usePageQuery } from '../pageQuery'
 import { useDisplay } from '../api/display'
 import { useHotels, type HotelListFilters } from '../api/hotels'
@@ -30,6 +30,8 @@ function toggleValue<T>(list: T[], value: T): T[] {
 export function HotelListPage() {
   const { query, navigateWithQuery } = usePageQuery()
   const { tz, lang } = useDisplay()
+  // 透传文本（供应侧繁体原文）展示层归一：zh 繁转简、en 短语词典
+  const { normalizeDataText } = useTranslation()
 
   const [sort, setSort] = useState<SortKey>('recommended')
   const [zones, setZones] = useState<string[]>([])
@@ -67,18 +69,20 @@ export function HotelListPage() {
 
   // 触底加载：哨兵进入视口即拉下一页；hasMore / isFetchingNextPage 由 react-query 给，
   // 不自己维护分页游标，避免和 queryKey 里的筛选条件打架。
+  // 解构出这三个字段做依赖：useHotels 每次渲染都返回新对象，直接依赖 list 会让 effect 每帧重跑。
+  const { hasMore, isFetchingNextPage, fetchNextPage } = list
   const sentinelRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
     const node = sentinelRef.current
-    if (!node || !list.hasMore) return
+    if (!node || !hasMore) return
     const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting) && !list.isFetchingNextPage) {
-        void list.fetchNextPage()
+      if (entries.some((entry) => entry.isIntersecting) && !isFetchingNextPage) {
+        void fetchNextPage()
       }
     }, { rootMargin: '200px' })
     observer.observe(node)
     return () => observer.disconnect()
-  }, [list.hasMore, list.isFetchingNextPage, list.fetchNextPage])
+  }, [hasMore, isFetchingNextPage, fetchNextPage])
 
   const clearFilters = () => {
     setZones([])
@@ -237,7 +241,7 @@ export function HotelListPage() {
                         : <span className={styles.thumbFallback}>{hotel.nameOriginal.slice(0, 1)}</span>}
                     </div>
                     <div className={styles.info}>
-                      <h2 className={styles.name} translate="no" data-notranslate>{hotel.nameOriginal}</h2>
+                      <h2 className={styles.name} translate="no" data-notranslate>{normalizeDataText(hotel.nameOriginal)}</h2>
                       {hotel.nameEn && (
                         <span className={styles.nameEn} translate="no" data-notranslate>{hotel.nameEn}</span>
                       )}
@@ -249,7 +253,7 @@ export function HotelListPage() {
                             </span>
                           )}
                           {hotel.scoreLabel && (
-                            <span className={styles.scoreLabel} translate="no" data-notranslate>{hotel.scoreLabel}</span>
+                            <span className={styles.scoreLabel} translate="no" data-notranslate>{normalizeDataText(hotel.scoreLabel)}</span>
                           )}
                           {hotel.reviewCount != null && (
                             <span className={styles.reviews} translate="no" data-notranslate>
@@ -264,7 +268,7 @@ export function HotelListPage() {
                         </div>
                       )}
                       <span className={styles.position} translate="no" data-notranslate>
-                        {hotel.positionDesc ?? hotel.addressOriginal}
+                        {normalizeDataText(hotel.positionDesc ?? hotel.addressOriginal)}
                       </span>
                       <div className={styles.tags}>
                         {hotel.zoneName && (
@@ -290,19 +294,34 @@ export function HotelListPage() {
                     <AmountLine inline labelKey="LABEL_TOTAL_INCL_TAX" money={hotel.total} />
                   </div>
 
-                  <Button
-                    type="button"
-                    className={styles.book}
-                    onClick={() => navigateWithQuery('/checkout', {
-                      hotelId: hotel.hotelId,
-                      roomTypeId: hotel.defaultRoomTypeId,
-                      checkInAt,
-                      checkOutAt,
-                      guestCount,
-                    })}
-                  >
-                    <T id="BTN_BOOK_HOTEL" />
-                  </Button>
+                  <div className={styles.bookRow}>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className={styles.book}
+                      onClick={() => navigateWithQuery('/hotel-detail', {
+                        hotelId: hotel.hotelId,
+                        checkInAt,
+                        checkOutAt,
+                        guestCount,
+                      })}
+                    >
+                      <T id="BTN_VIEW_DETAIL" />
+                    </Button>
+                    <Button
+                      type="button"
+                      className={styles.book}
+                      onClick={() => navigateWithQuery('/checkout', {
+                        hotelId: hotel.hotelId,
+                        roomTypeId: hotel.defaultRoomTypeId,
+                        checkInAt,
+                        checkOutAt,
+                        guestCount,
+                      })}
+                    >
+                      <T id="BTN_BOOK_HOTEL" />
+                    </Button>
+                  </div>
                 </article>
               ))}
               {/* 触底哨兵：进入视口即加载下一页；加载中与到底都给出明确反馈 */}

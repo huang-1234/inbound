@@ -3,21 +3,24 @@ import {
   type ReactNode, type RefObject,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { getPretranslated } from './cache'
+import { getPretranslatedKey } from './cache'
 import { PSEUDO_LANGS, pseudoTranslate } from './pseudoLocale'
 import { getTranslationSdk } from './sdk'
-import { zhText, type InterpolationParams, type TranslationKey } from './zh-CN'
+import { ensureT2S, subscribeT2S } from './t2s'
+import { interpolate, zhText, type InterpolationParams, type TranslationKey } from './zh-CN'
 import { track } from '../telemetry/events'
 
 interface TranslationContextValue {
   lang: string
   rootRef: RefObject<HTMLDivElement>
   translateNode: (node: Element, force?: boolean) => boolean
+  /** 后端下发透传文本的展示层归一：zh→字级繁转简（懒加载）；其他语言→短语词典；未命中保持原文。 */
+  normalizeDataText: (text: string) => string
 }
 
 const TranslationContext = createContext<TranslationContextValue | null>(null)
 
-function useTranslation(): TranslationContextValue {
+export function useTranslation(): TranslationContextValue {
   const value = useContext(TranslationContext)
   if (!value) throw new Error('Translation components require TranslationProvider')
   return value
@@ -26,6 +29,47 @@ function useTranslation(): TranslationContextValue {
 function eligible(node: Element): boolean {
   return node.hasAttribute('data-translate')
     && !node.closest('[translate="no"], .notranslate')
+}
+
+function isZh(lang: string): boolean {
+  return lang.toLowerCase().startsWith('zh')
+}
+
+/**
+ * 词条级译文：T / CriticalText 的同步渲染链。
+ * zh 与伪翻译直接变换；其余语言查 SDK 语言包（key 级），未命中返回 null 由调用方降级中文。
+ */
+function translatedText(key: TranslationKey, params: InterpolationParams | undefined, lang: string, source: string): string | null {
+  if (isZh(lang)) return source
+  if (PSEUDO_LANGS.includes(lang as typeof PSEUDO_LANGS[number])) return pseudoTranslate(source, lang)
+  const sdk = getTranslationSdk()
+  if (!sdk?.translateKey) return null
+  const hit = sdk.translateKey(key, lang)
+  if (!hit) return null
+  return interpolate(hit, params)
+}
+
+function translateNodeWith(lang: string, sdk: NonNullable<ReturnType<typeof getTranslationSdk>>, node: Element, source: string): string | null {
+  // key 级优先（T 组件节点带 data-i18n-key），语言包未覆盖时走文本级兜底。
+  const key = node.getAttribute('data-i18n-key')
+  if (key) {
+    const hit = sdk.translateKey?.(key, lang)
+    if (hit) {
+      let params: InterpolationParams | undefined
+      const rawParams = node.getAttribute('data-i18n-params')
+      if (rawParams) {
+        try { params = JSON.parse(rawParams) as InterpolationParams } catch { params = undefined }
+      }
+      return interpolate(hit, params)
+    }
+  }
+  if (PSEUDO_LANGS.includes(lang as typeof PSEUDO_LANGS[number])) return pseudoTranslate(source, lang)
+  // 文本级兜底：新接口 translateText 优先，旧接口 translate（返回原文语义）次之。
+  const viaNew = sdk.translateText?.(source, lang)
+  if (viaNew != null) return viaNew
+  const viaLegacy = sdk.translate?.(source, lang)
+  if (viaLegacy != null && viaLegacy !== source) return viaLegacy
+  return null
 }
 
 export function TranslationProvider({ lang, children }: { lang: string; children: ReactNode }) {
@@ -38,11 +82,9 @@ export function TranslationProvider({ lang, children }: { lang: string; children
     const source = node.getAttribute('data-zh') ?? node.textContent ?? ''
     if (!source) return false
     let result: string
+    const sdk = getTranslationSdk()
     try {
-      const sdk = getTranslationSdk()
-      result = PSEUDO_LANGS.includes(lang as typeof PSEUDO_LANGS[number])
-        ? pseudoTranslate(source, lang)
-        : sdk?.translate(source, lang) ?? source
+      result = sdk ? translateNodeWith(lang, sdk, node, source) ?? source : source
     } catch {
       track('translate_error', { lang, sdkVersion: getTranslationSdk()?.version ?? 'none' })
       return false
@@ -100,32 +142,66 @@ export function TranslationProvider({ lang, children }: { lang: string; children
     }
   }, [lang, translateNode])
 
+  // 后端下发透传文本归一：zh 用户触发字级繁转简懒加载，就绪/失败通知全树重渲。
+  // normalizeDataText 同步读当前状态：未就绪返回原文，就绪后重渲显示简体。
+  const [, setT2SVersion] = useState(0)
+  useEffect(() => {
+    if (!lang.toLowerCase().startsWith('zh')) return
+    void ensureT2S().catch(() => { /* 失败保持繁体原文，静默降级 */ })
+    return subscribeT2S(() => setT2SVersion((v) => v + 1))
+  }, [lang])
+
+  const normalizeDataText = useCallback((text: string): string => {
+    const sdk = getTranslationSdk()
+    if (!sdk?.translatePhrase) return text
+    const result = sdk.translatePhrase(text, lang)
+    return result ?? text
+  }, [lang])
+
   return (
-    <TranslationContext.Provider value={{ lang, rootRef, translateNode }}>
+    <TranslationContext.Provider value={{ lang, rootRef, translateNode, normalizeDataText }}>
       <div ref={rootRef} className="translation-root">{children}</div>
     </TranslationContext.Provider>
   )
 }
 
 // 每条可翻译文案独立叶子节点：节点内不含子元素与条件分支。
+// lang 有语言包时同步直出译文（key 级，零 FOUC）；未命中时渲染中文原文，
+// 节点保留 data-translate/data-i18n-key 交给 DOM 替换链兜底（如宿主文本级 SDK）。
 export function T({ id, params, className }: { id: TranslationKey; params?: InterpolationParams; className?: string }) {
-  const { translateNode } = useTranslation()
+  const { lang, translateNode } = useTranslation()
   const ref = useRef<HTMLSpanElement>(null)
-  const text = zhText(id, params)
+  const source = zhText(id, params)
+  const translated = translatedText(id, params, lang, source)
+  const text = translated ?? source
   useLayoutEffect(() => {
-    if (ref.current) translateNode(ref.current, true)
-  }, [text, translateNode])
+    if (ref.current && translated == null) translateNode(ref.current, true)
+  }, [text, translated, translateNode])
   return (
-    <span ref={ref} data-translate data-i18n-key={id} data-zh={text} className={className}>{text}</span>
+    <span
+      ref={ref}
+      data-translate
+      data-i18n-key={id}
+      data-i18n-params={params ? JSON.stringify(params) : undefined}
+      data-zh={source}
+      translate={translated == null ? undefined : 'no'}
+      className={className}
+    >
+      {text}
+    </span>
   )
 }
 
-// 关键 CTA：翻译完成前直接渲染构建期预翻译结果，不参与运行时翻译。
+// 关键 CTA：同步直出最终文案（key 级语言包 → 预翻译缓存 → 中文），任何语言下都不参与运行时替换。
 export function CriticalText({ id, params }: { id: TranslationKey; params?: InterpolationParams }) {
   const { lang } = useTranslation()
   const source = zhText(id, params)
-  const hit = getPretranslated(source, lang)
-  if (hit) return <span translate="no" className="notranslate">{hit}</span>
+  const translated = translatedText(id, params, lang, source)
+  if (translated != null && translated !== source) {
+    return <span translate="no" className="notranslate" data-i18n-key={id}>{translated}</span>
+  }
+  const cached = getPretranslatedKey(id, lang)
+  if (cached) return <span translate="no" className="notranslate" data-i18n-key={id}>{interpolate(cached, params)}</span>
   return <T id={id} params={params} />
 }
 

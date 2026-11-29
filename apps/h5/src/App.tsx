@@ -23,15 +23,17 @@ setAccountChangeHandler(() => {
   clearEtags()
 })
 
-// 路由级懒加载：四个页面各成一个 chunk，首屏只下当前页所需代码。
+// 路由级懒加载：页面各成一个 chunk，首屏只下当前页所需代码。
 // FE-L1-25：重依赖必须按需 import()，首屏 gzip ≤ 200KB。
 const HotelListPage = lazy(() => import('./pages/HotelListPage').then((m) => ({ default: m.HotelListPage })))
+const HotelDetailPage = lazy(() => import('./pages/HotelDetailPage').then((m) => ({ default: m.HotelDetailPage })))
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })))
 const OrderDetailPage = lazy(() => import('./pages/OrderDetailPage').then((m) => ({ default: m.OrderDetailPage })))
 const CancelPage = lazy(() => import('./pages/CancelPage').then((m) => ({ default: m.CancelPage })))
 
 const ROUTE_ELEMENTS: Record<string, ReactNode> = {
   '/hotels': <HotelListPage />,
+  '/hotel-detail': <HotelDetailPage />,
   '/checkout': <CheckoutPage />,
   '/orders': <OrderDetailPage />,
   '/orders/cancel': <CancelPage />,
