@@ -1,0 +1,10 @@
+.deadline { display: block; margin-block-end: 6px; }
+.rule { display: block; padding-block: 4px; }
+.ruleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+.ruleFee { white-space: nowrap; font-variant-numeric: tabular-nums; }

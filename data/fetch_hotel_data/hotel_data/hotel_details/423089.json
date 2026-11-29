@@ -1,0 +1,458 @@
+{
+  "hotel_id": "423089",
+  "detail_url": "https://hk.trip.com/hotels/detail/?hotelId=423089&checkIn=2026-12-01&checkOut=2026-12-02",
+  "name": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）",
+  "name_en": "Aoki--Audiovisual--AESTHETICDESIGNER-Light-Luxury-Residence-Shenzhen-MixC-Store",
+  "star": 3,
+  "city_name": "深圳",
+  "city_en_name": "Shenzhen",
+  "about_list": [
+    {
+      "question": "最近的機場",
+      "answer": "深圳機場（寶安機場）",
+      "rank": 1
+    },
+    {
+      "question": "距離機場",
+      "answer": "37.35KM",
+      "rank": 2
+    },
+    {
+      "question": "最近的火車站",
+      "answer": "深圳站",
+      "rank": 3
+    },
+    {
+      "question": "距離火車站",
+      "answer": "2.97KM",
+      "rank": 4
+    },
+    {
+      "question": "最近的地鐵站",
+      "answer": "紅嶺",
+      "rank": 5
+    },
+    {
+      "question": "距離地鐵站",
+      "answer": "0.91KM",
+      "rank": 6
+    },
+    {
+      "question": "起始平均價格",
+      "answer": "HKD390",
+      "rank": 7
+    },
+    {
+      "question": "酒店星級",
+      "answer": "3",
+      "rank": 8
+    }
+  ],
+  "faq": [
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的入住和退房時間分別是幾點？是否支援延遲退房？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的入住時間為 14:00 起，退房時間為 12:00 前。如需提早入住或延遲退房，可於預訂時備註提出，實際安排需視乎當天房況而定，且可能產生額外費用。"
+    },
+    {
+      "question": "如何從最近的機場前往青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）？",
+      "answer": "距離青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）最近的機場為深圳寶安國際機場，行車距離37.2公里（約1小時 18分鐘）。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）提供早餐嗎？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）不提供早餐。 "
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）有哪些餐飲選擇？館內是否設有餐廳？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）內並無餐廳。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）附近有哪些熱門景點？去主要景點方便嗎？",
+      "answer": "鄰近青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的熱門景點有荔枝公園，距離您的搜尋地點駕車1.0公里，周邊觀光出行十分便利。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）是否提供機場接駁服務？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）並無機場接駁服務。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的房價是多少？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的住宿價格會因入住日期、房型及促銷政策等因素而有所變動。請在 Trip.com 輸入您的出行日期以查看即時房價。"
+    },
+    {
+      "question": "在 Trip.com 預訂青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）後如何獲取收據或發票？",
+      "answer": "收據開立方式會根據您的付款方式而定：如果您選擇「預付款」，可以從預訂詳情頁面獲取電子收據；如果您選擇當場付款，請在退房時告知前台人員以索取收據。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）附近有火車站嗎？離最近的車站有多遠？",
+      "answer": "距離酒店最近的火車站是深圳站，行車距離2.8公里（約9分鐘）。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）具體位於哪裡？詳細地址是什麼？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的詳細地址為桂園北路6號天勤國際2樓。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）是否提供泊車／停車位？收費情況如何？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）不提供泊車服務。"
+    },
+    {
+      "question": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的取消政策是什麼？不同房型會不會有所不同？",
+      "answer": "青木·影音｜AESTHETIC·DESIGNER拾光輕奢逸居（深圳萬象城店）的取消與退款政策會視乎您選擇的房型、入住日期及預訂方案而有所不同。具體條款請在預訂時查閱該房型的取消規則。"
+    }
+  ],
+  "travel_type_stats": [
+    {
+      "id": null,
+      "name": "所有旅客類型",
+      "comment_count": -1
+    },
+    {
+      "id": 10,
+      "name": "商務旅客",
+      "comment_count": 3014
+    },
+    {
+      "id": 30,
+      "name": "家庭旅遊",
+      "comment_count": 2375
+    },
+    {
+      "id": 50,
+      "name": "獨自旅遊",
+      "comment_count": 3100
+    },
+    {
+      "id": 60,
+      "name": "為他人預訂",
+      "comment_count": 109
+    },
+    {
+      "id": 70,
+      "name": "情侶",
+      "comment_count": 4596
+    },
+    {
+      "id": 40,
+      "name": "與好友旅遊",
+      "comment_count": 3896
+    },
+    {
+      "id": 0,
+      "name": "其他",
+      "comment_count": 4185
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": 678322,
+      "name": "觀影大床房",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28平方米",
+      "floor": "9-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "28平方米 | 9-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5z12000u6pfp3x1B16.png",
+        "https://aw-d.tripcdn.com/images/1mc5712000dsimvmu6089.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5s12000dsin86q02D8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5i12000dssc06s8407.jpg"
+      ]
+    },
+    {
+      "room_id": 678323,
+      "name": "影院雙床房（極光TV會員｜小度智能音響｜百寸巨幕）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "2張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "33-36平方米",
+      "floor": "8-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "33-36平方米 | 8-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc1p12000fftcsi9FD94.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2s12000fftcrtaB0E9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3i12000fftci2n9100.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2m12000fftc2x749E7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4p12000fd9d4vj1789.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5l12000fio0ac9F4FE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1412000finz8zq8408.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000fio0dly7994.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6812000fio0awnC3E8.jpg"
+      ]
+    },
+    {
+      "room_id": 135366087,
+      "name": "豪華百寸巨幕影院房（暢享極光TV會員｜小度智能音響）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "33-36平方米",
+      "floor": "3-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "33-36平方米 | 3-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc0812000fftp0kiBF49.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6912000fftor8mF371.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6l12000ffto8g33EBA.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6r12000fd9aexi2026.jpg",
+        "https://aw-d.tripcdn.com/images/0586912000so3l4uv3C87.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6y12000fio0q9651A1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5l12000fio0ac9F4FE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1412000finz8zq8408.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3k12000fio0awh71AD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2s12000fd9atqf04AD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000fio0dly7994.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2a12000finzs788A84.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0z12000fftly8m7C2B.jpg"
+      ]
+    },
+    {
+      "room_id": 135366162,
+      "name": "投影大床房（暢享極光TV會員｜私享獨立洗烘一體機）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "33-36平方米",
+      "floor": "9-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "33-36平方米 | 9-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6912000fftor8mF371.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0812000fftp0kiBF49.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4x12000fio4c3yD09F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1t12000fio67sfA1E7.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6l12000ffto8g33EBA.jpg",
+        "https://aw-d.tripcdn.com/images/0586912000so3l4uv3C87.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6y12000fio0q9651A1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5l12000fio0ac9F4FE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1412000finz8zq8408.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3k12000fio0awh71AD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000fio0dly7994.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2a12000finzs788A84.jpg"
+      ]
+    },
+    {
+      "room_id": 493170411,
+      "name": "家庭豪華巨幕觀影三床房（暢享極光TV會員｜零壓床墊）",
+      "capacity": 3,
+      "children": 2,
+      "bed": "3張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "35-38平方米",
+      "floor": "9-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "35-38平方米 | 9-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5s12000ffthx7cE064.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4u12000ffthh1e54A6.jpg",
+        "https://aw-d.tripcdn.com/images/1mc0312000ffthcfoE760.jpg",
+        "https://aw-d.tripcdn.com/images/0586912000so3l4uv3C87.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6y12000fio0q9651A1.jpg",
+        "https://aw-d.tripcdn.com/images/1mc1412000finz8zq8408.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3k12000fio0awh71AD.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000fio0dly7994.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2a12000finzs788A84.jpg"
+      ]
+    },
+    {
+      "room_id": 534225914,
+      "name": "家庭親子影音套房「暢享極光TV會員｜百寸巨幕｜衣帽間」",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張雙人床 和 1張雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "55平方米",
+      "floor": "9樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "55平方米 | 9樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5312000rz4n7o149CE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6q12000rz51r7q881B.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3912000rz5006u94FF.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4912000mhzvb5m64F9.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3012000dssbklb99FC.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4812000mhzvc4dF4E4.jpg"
+      ]
+    },
+    {
+      "room_id": 537980969,
+      "name": "舒適百寸巨幕影院房（暢享極光TV會員｜小度智能音響）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "25-28平方米",
+      "floor": "9-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "25-28平方米 | 9-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5012000dsimunw387F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4w12000dsin6jk286E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000dsimvmu6089.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5i12000dssc06s8407.jpg"
+      ]
+    },
+    {
+      "room_id": 545607150,
+      "name": "高級投影房（暢享極光TV會員）",
+      "capacity": 2,
+      "children": 1,
+      "bed": "1張加大雙人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "28-30平方米",
+      "floor": "9-18樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "茶包",
+        "牙刷",
+        "智能房間控制系統"
+      ],
+      "facilities": [
+        "28-30平方米 | 9-18樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc5012000dsimunw387F.jpg",
+        "https://aw-d.tripcdn.com/images/1mc4w12000dsin6jk286E.jpg",
+        "https://aw-d.tripcdn.com/images/1mc2n12000dsinreiE8FE.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5712000dsimvmu6089.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5s12000dsin86q02D8.jpg",
+        "https://aw-d.tripcdn.com/images/1mc5i12000dssc06s8407.jpg"
+      ]
+    },
+    {
+      "room_id": 559889279,
+      "name": "家庭豪華巨幕觀影四床房「暢享極光TV會員｜百寸巨幕」",
+      "capacity": 4,
+      "children": 1,
+      "bed": "4張單人床",
+      "window": "有窗",
+      "smoking": "禁煙",
+      "area": "55平方米",
+      "floor": "19樓",
+      "wifi": "免費 Wi-Fi",
+      "base_facilities": [
+        "空調",
+        "私人浴室",
+        "牙刷",
+        "智能房間控制系統",
+        "私人洗手間"
+      ],
+      "facilities": [
+        "55平方米 | 19樓",
+        "有窗",
+        "禁煙",
+        "免費 Wi-Fi"
+      ],
+      "pictures": [
+        "https://aw-d.tripcdn.com/images/1mc6y12000rz49hps6800.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3g12000fd9cv4vC48C.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3912000fd9c9dl0C12.jpg",
+        "https://aw-d.tripcdn.com/images/1mc6y12000fio0q9651A1.jpg",
+        "https://aw-d.tripcdn.com/images/0586912000so3l4uv3C87.jpg",
+        "https://aw-d.tripcdn.com/images/1mc3k12000fio0awh71AD.jpg"
+      ]
+    }
+  ],
+  "scraped_at": "2026-11-29T13:07:30+08:00"
+}

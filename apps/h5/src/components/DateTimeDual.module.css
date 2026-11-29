@@ -1,0 +1,5 @@
+.wrap { padding-block: 8px; }
+.label { display: block; font-weight: 600; margin-block-end: 4px; }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-block: 2px; }
+.tag { color: #6b7280; font-size: 12px; }
+.numbers { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }

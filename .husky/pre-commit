@@ -1,0 +1,45 @@
+#!/usr/bin/env sh
+# 提交前钩子：先跑 pnpm run lint；有错则跑 pnpm run fix 自动修复，再复检一次。
+# 仍无法自动修复的错误会阻断本次提交。跳过：git commit --no-verify
+
+set -u
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "✗ 未找到 pnpm，无法执行 lint。请先按 .nvmrc 安装 Node 并启用 corepack。" >&2
+  exit 1
+fi
+
+# 记录本次已暂存的文件（相对仓库根）。fix 之后只回填这些文件，
+# 避免把开发者尚未暂存的改动悄悄带进这次提交。
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+echo "▸ pnpm run lint"
+if pnpm run lint; then
+  echo "✓ lint 通过"
+  exit 0
+fi
+
+echo ""
+echo "✗ lint 未通过，执行 pnpm run fix 尝试自动修复…"
+# pnpm run fix 退出码非 0 通常是「仍有无法自动修复的错误」，不是命令本身失败，
+# 所以这里不立即中止，统一交给下面的复检判定。
+pnpm run fix || true
+
+if [ -n "$STAGED_FILES" ]; then
+  printf '%s\n' "$STAGED_FILES" | while IFS= read -r f; do
+    if [ -f "$f" ]; then
+      git add -- "$f"
+    fi
+  done
+fi
+
+echo ""
+echo "▸ 复检 pnpm run lint"
+if pnpm run lint; then
+  echo "✓ 自动修复后 lint 通过，修复结果已加入本次提交"
+  exit 0
+fi
+
+echo "" >&2
+echo "✗ 仍存在无法自动修复的 lint 错误，提交已中止。请手动修改后重新提交。" >&2
+exit 1

@@ -1,16 +1,14 @@
-# Compiled class file
-*.class
-
-# Log file
+node_modules/
+dist/
+target/
 *.log
+.DS_Store
 
-# BlueJ files
-*.ctxt
+# husky 运行时目录，由 `husky` 命令（package.json 的 prepare）自动生成
+.husky/_
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
+# Java / JVM artifacts（来自 GitHub 初始模板）
+*.class
 *.jar
 *.war
 *.nar
@@ -18,7 +16,7 @@
 *.zip
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+*.ctxt
+.mtj.tmp/
 hs_err_pid*
 replay_pid*

@@ -1,0 +1,9 @@
+.field { display: block; margin-block-end: 10px; }
+.field input, .field select { margin-block-start: 4px; }
+.error { display: block; color: #d93025; font-size: 12px; }
+.hotelName { display: block; font-size: 17px; font-weight: 600; }
+.hotelEn { display: block; color: #606670; font-size: 12px; margin-block-start: 4px; }
+.metaLabel { display: block; color: #606670; }
+.metaValue { font-variant-numeric: tabular-nums; }
+.termsCheck { display: flex; gap: 8px; align-items: flex-start; margin-block: 12px; }
+.termsCheck input { width: 20px; min-height: 20px; flex: 0 0 auto; margin-block-start: 2px; }

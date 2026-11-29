@@ -1,0 +1,9 @@
+{
+  "name": "inbound-trade-server",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "mvn -q -f pom.xml compile",
+    "test": "mvn -q -f pom.xml test"
+  }
+}

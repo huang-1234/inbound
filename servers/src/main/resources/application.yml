@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: inbound-trade-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/inbound_trade?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:inbound}
+    password: ${DB_PASSWORD:inbound}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  sql:
+    init:
+      # 建表已交给 Flyway；这里只保留存量开关位，禁止再用 schema.sql 建表。
+      mode: ${SQL_INIT_MODE:never}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    # 生产只跑 migration；本地联调可加 classpath:db/seed 拿到种子数据。
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
+    # 存量库（有表无历史）baseline 到 1 → 跳过 V1；空库照常执行 V1。
+    baseline-on-migrate: true
+    baseline-version: 1
+    # 种子数据占用了 V900+ 版本段，之后新增表结构迁移（如 V2）版本号必然低于已应用的 V900。
+    # 不开乱序会报 "Detected resolved migration not applied to database: 2" 并中断启动。
+    out-of-order: ${FLYWAY_OUT_OF_ORDER:true}
+    validate-on-migrate: true
+    clean-disabled: true
+  jackson:
+    # 契约要求 paidAt=null 表示未支付、refund=null 表示无退款，null 必须原样下发，不能裁掉。
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 800ms
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    max-http-form-post-size: 64KB
+    max-swallow-size: 64KB
+
+# 观测：健康探针 + Prometheus 抓取（方案 §10）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true          # /actuator/health/{liveness,readiness}
+      show-details: never
+  metrics:
+    tags:
+      application: inbound-trade-service
+  health:
+    # 两个下游默认不参与健康判定：MQ / Redis 限流默认关闭，误判会让探针把实例判死。
+    kafka:
+      enabled: ${MQ_ENABLED:false}
+    redis:
+      enabled: ${REDIS_LIMITER:false}
+
+# 交互式接口文档（本地调试用；生产可设 springdoc.api-docs.enabled=false 关掉）
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha
+  override-with-generic-response: false
+
+app:
+  auth:
+    secret: ${AUTH_SECRET:dev-secret}
+  pay-sign-secret: ${PAY_SIGN_SECRET:dev-pay-secret}
+  doc-cipher-key: ${DOC_CIPHER_KEY:ZGV2LW9ubHktZG9jLWNpcGhlci1rZXktMzJieXRlcyE=}
+  hold-ttl-minutes: 15
+  pay-timeout-minutes: 15
+  # 每用户每分钟询价上限。3 次只能容纳「进页面 + 改一次日期」，正常浏览会误伤：
+  # 提单页改日期/人数/币种、刷新、来回切酒店，一分钟 10 次很常见。20 次既挡脚本刷单，也不影响人工操作。
+  quote-limit-per-minute: ${QUOTE_LIMIT_PER_MINUTE:20}
+  idempotency-ttl-days: 7
+  idempotency-processing-timeout-seconds: 30
+  refund-eta-code: "7_15"
+  hotel-timezone: Asia/Shanghai
+  mq:
+    enabled: ${MQ_ENABLED:false}
+    topic: ${MQ_TOPIC:inbound.trade.outbox}
+  redis-limiter:
+    enabled: ${REDIS_LIMITER:false}

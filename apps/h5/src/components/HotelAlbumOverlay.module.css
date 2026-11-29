@@ -1,0 +1,115 @@
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 4px;
+  background: #fff;
+}
+
+.title { margin: 0; font-size: 17px; font-weight: 600; }
+
+.close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dfe3e8;
+  border-radius: 999px;
+  background: #f5f6f8;
+  color: #333a45;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.groupTabs { display: flex; gap: 8px; }
+
+.groupTab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  background: #fff;
+  color: #333a45;
+  font-size: 14px;
+}
+
+.groupTabActive {
+  border-color: #2f6fed;
+  background: #eef4ff;
+  color: #2f6fed;
+  font-weight: 600;
+}
+
+.groupTotal { font-size: 12px; color: #8a9099; }
+.groupTabActive .groupTotal { color: #2f6fed; }
+
+.catChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-block: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 999px;
+  background: #fff;
+  color: #333a45;
+  font-size: 13px;
+}
+
+.chipActive { border-color: #2f6fed; background: #eef4ff; color: #2f6fed; font-weight: 600; }
+.chipCount { font-size: 11px; color: #8a9099; }
+.chipActive .chipCount { color: #2f6fed; }
+
+.grid {
+  display: grid;
+  /* minmax(0, 1fr)：图片固有宽度会把 auto 最小宽度撑爆，导致横向溢出 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cell { margin: 0; }
+
+.img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eceef1;
+}
+
+.imgTitle {
+  margin-block-start: 3px;
+  font-size: 11px;
+  color: #606670;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty { padding: 40px 0; text-align: center; color: #7a869c; font-size: 14px; }

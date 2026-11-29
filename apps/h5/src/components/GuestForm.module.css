@@ -1,0 +1,6 @@
+.guest { padding-block: 10px; border-block-end: 1px solid #eef0f2; }
+.guestTitle { display: block; font-weight: 600; margin-block-end: 8px; }
+.field { display: block; margin-block-end: 8px; }
+.field > input, .field > select { margin-block-start: 4px; }
+.error { display: block; color: #d93025; font-size: 12px; }
+.hint { display: block; color: #8a9099; font-size: 12px; margin-block-start: 8px; }
