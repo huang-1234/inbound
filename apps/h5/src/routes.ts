@@ -3,6 +3,7 @@
 const EXAMPLE_ORDER_ID = 'INB20261128220153513027'
 
 export const PAGE_ROUTES = [
+  { name: 'HotelListPage', path: '/hotels', example: '/hotels?checkInAt=1796886048000&checkOutAt=1797058848000&guestCount=1&displayCurrency=CNY' },
   { name: 'CheckoutPage', path: '/checkout', example: '/checkout' },
   { name: 'OrderDetailPage', path: '/orders', example: `/orders?orderId=${EXAMPLE_ORDER_ID}` },
   { name: 'CancelPage', path: '/orders/cancel', example: `/orders/cancel?orderId=${EXAMPLE_ORDER_ID}` },

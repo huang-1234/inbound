@@ -19,14 +19,16 @@ export function formatMoney(money: Money): string {
   return `${negative ? '-' : ''}${SYMBOLS[money.currency] ?? ''}${number}`
 }
 
-export function AmountLine({ labelKey, labelParams, money, note }: {
+export function AmountLine({ labelKey, labelParams, money, note, inline }: {
   labelKey: TranslationKey
   labelParams?: Record<string, string | number>
   money: Money
   note?: string
+  /** inline：标签与金额同一行、两端对齐，用于列表卡片等窄区域。 */
+  inline?: boolean
 }) {
   return (
-    <div className={styles.line}>
+    <div className={inline ? `${styles.line} ${styles.lineInline}` : styles.line}>
       <T id={labelKey} params={labelParams} className={styles.label} />
       <div className={styles.amountRow}>
         <span className={styles.value} translate="no" data-notranslate>{formatMoney(money)}</span>

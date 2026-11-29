@@ -229,3 +229,67 @@ export interface TermsDetail {
   approvedBy: string
   sections: TermsSection[]
 }
+
+export interface HotelSummary {
+  hotelId: string
+  nameOriginal: string
+  nameEn?: string
+  addressOriginal: string
+  phoneIntl?: string
+  timezone: string
+  acceptsForeignGuest: boolean
+  allowedDocTypes: string[]
+  nightly: Money
+  taxPerNight: Money
+  total: Money
+  defaultRoomTypeId: string
+  // 列表卡片展示位：服务端为 null 时前端不渲染对应区块，禁止用占位假数据填充。
+  positionDesc?: string | null
+  star?: number | null
+  score?: number | null
+  scoreLabel?: string | null
+  reviewCount?: number | null
+  imageUrl?: string | null
+  deleteTotal?: Money | null
+  cityCode?: string | null
+  cityName?: string | null
+  cityNameEn?: string | null
+  zoneCode?: string | null
+  zoneName?: string | null
+}
+
+// 筛选项由服务端下发：文案与阈值同源，前端只回传 optionCode，不自造价格/评分区间。
+export interface HotelFilterOption {
+  optionCode: string
+  optionName: string
+  optionNameEn?: string | null
+  /** facet 计数：选中其他维度后，本项还能命中多少家 */
+  count: number
+  selected: boolean
+}
+
+export interface HotelFilterGroup {
+  groupCode: 'ZONE' | 'STAR' | 'PRICE' | 'SCORE' | string
+  groupName: string
+  groupNameEn?: string | null
+  filterType: 'ENUM' | 'RANGE' | string
+  multiSelect: boolean
+  options: HotelFilterOption[]
+}
+
+export interface HotelList {
+  currency: string
+  nights: number
+  items: HotelSummary[]
+  totalCount?: number
+  filters?: HotelFilterGroup[]
+  appliedFilters?: {
+    zone: string[]
+    star: number[]
+    price: string | null
+    score: string | null
+    keyword: string | null
+    sort: string
+  }
+  serverTime: number
+}

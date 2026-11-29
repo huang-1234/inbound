@@ -1,0 +1,3975 @@
+{
+  "data": {
+    "currentPosition": {
+      "positionId": 30,
+      "positionType": "CityCenter",
+      "positionName": "",
+      "radius": 0,
+      "coordinates": [{
+        "coordinateType": 2,
+        "latitude": "22.543099",
+        "longitude": "114.057868"
+      }]
+    },
+    "hotelList": [{
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "134113418",
+            "masterHotelId": "134113418",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳羅湖戴斯精選溫德姆酒店（筍崗地鐵站店）",
+            "enName": "Days Inn by Wyndham Shenzhen Luohu  (Sungang Metro Station)",
+            "names": [
+              "深圳羅湖戴斯精選溫德姆酒店（筍崗地鐵站店）"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/0203r12000s0g1atbF803_R_300_600_R5_Q50_D.jpg?proc=crop/w_692,h_1038,x_502,y_0,4F4B",
+            "ubts": {
+              "pictureId": "1815596713"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.2",
+            "commentDescription": "很好",
+            "commenterNumber": "1,440則評價",
+            "subScore": [{
+                "number": "9.4",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.1",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.2",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.2",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "房間設施實用，服務貼心。",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "前台熱情好客|交通便利",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-NqZuFikmCS-sPMsXL1l2dsQowGFrciHJcU2HJdTy9z8GQAAYUqhwCeQjBzQ4FDI-Phrxox_YcyHGYwdl38ab-CkXEj48MqkXXuB30ddjAynWBcwbyA6eCln_anWFg5rptJsFxi-cwUXa2UnVqpZGWio1SSWZKTqmSl9HTRvKcNe56vaFXSUUpJLU4GCgFZibn5pXklQLaRuZ6FMVCgJLHCMwWsMTkxJ7k0J7EkNaSyAGiAmY5SZrFzSVFmQVBqbmZJSSpQVVpiTnEqSDwotRgokwwWVPIDGlMEFcjMz4NoN0QRC0vMKU2FuABooVsq1A7DWh1Mhz-b0_u0e-aLTbuxO9zESM_QDOFwc2o73IAYhxvXxj5iYYqO_cTC8IuFjWPfZ0YJliZWhi5WhkmszBzvmHexsoW4mfi7-F5gfcAqpWhoYGBgZGpqZK5rkGiRmmRmaqZrYmlhYWqha2xgaGBobKYx9-qy2YtMjCwVGLUE40M8Q4ONUg1ys1Iy8gqLqwoNGLsYmTy8TzFKGZpbmpoD1RuYGBib6BmkWaR5uISnB1lEeHgwBrE5uzmauplE2XAxO_tFCoJTFMMHeylmD28XxVYOixYt09f2WiA5Q5hcYN2xVmbFyAP2kTD5JNaqDF0P74zTYgVAW0UFGD0YIxgrGBsYGV8wMn5gZPzFyOi2ipFhAyPrDsb_MMD4ihFkCQByktGs7wIAAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDPMG2b3aQdNDdODQUU2KBhtKhMf67MTFxOMt5YcrVz3YEq4NWX61ADdGvdYgLWDWdaTupTUOGBNzk3dMmMEjSUZFU+OVlq/8lCIxhXeZhv5bgPFiTFnBbKT65HYxzf4JAyTna9Mjg2/39AcIlKCQ=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近筍崗地鐵站 | 萬象食家（梅園路店）",
+            "positionDescs": [
+              "鄰近筍崗地鐵站",
+              "萬象食家（梅園路店）"
+            ],
+            "zoneNames": [
+              "筍崗/八卦嶺"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.570048",
+                "longitude": "114.117875",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.56641970643278",
+                "longitude": "114.10631424557208",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.563739",
+                "longitude": "114.111432",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "筍崗/八卦嶺",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1826428329",
+            "productCode": "",
+            "saleRoomName": "精選大床房【全景落地窗+潔凈】",
+            "physicsName": "精選大床房【全景落地窗+潔凈】",
+            "shadowId": "0",
+            "encryptedRoomId": "TF4ODM",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 424,
+            "currency": "HKD",
+            "displayPrice": "HK$424",
+            "displayPriceDetail": {
+              "price": "424",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$494",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$494{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$494"
+              ]
+            },
+            "deletePrice": 736,
+            "deleteDisplayPrice": "HK$736",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$735.67"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$69.99"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$311.66",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$120.85"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$174.69"
+                  },
+                  {
+                    "title": "早鳥優惠",
+                    "content": "-HK$16.12"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$494.00"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 316 Trip Coins （約 HK$24.74）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+              "tagTitle": "免費取消",
+              "tagId": 10580,
+              "tagTemplateId": 10001,
+              "tagPosition": 2
+            }],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "首次預訂優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-39%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "5,005人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "tripCoinsTag": {
+              "tagTitle": "賺取 HK$24.74 Trip Coins",
+              "highlight": [
+                "HK$24.74"
+              ]
+            },
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "1347929",
+            "masterHotelId": "1347929",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "藍圖雲端酒店（深圳龍城廣場地鐵站店）",
+            "enName": "Blueprint Cloud Hotel (Shenzhen Longcheng Plaza subway station store)",
+            "names": [
+              "藍圖雲端酒店（深圳龍城廣場地鐵站店）"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc6912000se76ya26297_R_300_600_R5_Q50_D.jpg?proc=crop/w_2222,h_3333,x_1297,y_0,AD09",
+            "ubts": {
+              "pictureId": "1833289207"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 3,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "adTraceid": "H4sIAAAAAAAA/+O4e3HZ7EUmAowG3B6MAYxRLIZWxgYJTAWsHYwaExgZZzAyLWBkAQCQpzmYJQAAAA==",
+            "isAdHotel": true,
+            "isAdSolt": true
+          },
+          "hotelTags": {
+            "hotelNameTags": [{
+              "tagId": 12216,
+              "tagTitle": "廣告",
+              "tagTemplateId": 10037,
+              "tagPosition": 354
+            }],
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.5",
+            "commentDescription": "非常好",
+            "commenterNumber": "3,467則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.2",
+                "scoreType": 3
+              },
+              {
+                "number": "9.5",
+                "content": "設施",
+                "scoreAvg": "9",
+                "scoreType": 5
+              },
+              {
+                "number": "9.5",
+                "content": "位置",
+                "scoreAvg": "9.2",
+                "scoreType": 2
+              },
+              {
+                "number": "9.6",
+                "content": "服務",
+                "scoreAvg": "9.2",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "設施齊全且舒適，房間整潔寬敞。",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "交通便利|環境優雅",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6wcTFJMEkdZCJY0JbVz-LEKOBY9AOudbXlqkOngwg0JDmEMBTCGY6pDo0Mn7TiOk_tDXRYQbjzUVBKxgZNzI-rBJZ556o4rCDkekE4ynGBUy3FgWdYmHlWMcpwXKJZRdjdLVSdmqlkpWJjlJJZklOqpKV0tNF85427Hm-olVJRykltTgZKARkJebml-aVANmGhnqWFkCBksQKzxSwxuTEnOTSnMSS1JDKAqABZjpKmcXOJUWZBUGpuZklJalAVWmJOcWpIPGg1GKgTDJYUMkPaEwRVCAzPw-i3RBFLCwxpzQV4gKghW6pUDsMa2MfsTBFx35iYfjFwsZxehajBEsTK0MXK8MkVjaOpuVA7i5WNk9v50gX4wusE5ilFA0NDAyMTE2NzHUNEi1Sk8xMzXRNLC0sTC10jQ0MDQyNzTTmXV02e5GJkaUCo5ZgfIhnaLBRqkFuVkpGXmFxVaEBYxcjk4f3KUYpQ3NLU3OgegMTA2MTPYM0izQPl_D0IIsIDw_GIDYnIwMjS8coGy5mZ79IQXDMMHywl2L28HZRbOWwaNEyfW2vBZIzhMkF1h1rZVaMPGAfCZNPYq3K0PXwzjgtVgC0VVSA0YMxgrGCsYGR8QUj4wdGxl-MjG6rGBk2MLLuYPwPA4yvGEGWAABMLbt6NAIAAA",
+            "token": "eJxFy7EOwiAUBdB/uTMDPIvImx0kDrobh4ZiSizQUDo0xn83JiauJzkvjKWFyQ1gteuMJSvQYgpL69MMVsbqg5WdNqRJwI/BP10GgyTtFUmFH17W9leCwBCXeeq3a40+gEl+91pryH4D43Q+QqCWklx+FPDt/v4AjeInxw==",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近龍城廣場地鐵站 | 龍崗中心區/大運新城",
+            "positionDescs": [
+              "鄰近龍城廣場地鐵站",
+              "龍崗中心區/大運新城"
+            ],
+            "zoneNames": [
+              "龍崗中心區/大運新城"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.72288",
+                "longitude": "114.263233",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.719491007757707",
+                "longitude": "114.25192510633832",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.716657",
+                "longitude": "114.256758",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "龍崗中心區/大運新城",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1105363728",
+            "productCode": "",
+            "saleRoomName": "高級大床房+智能音控+全景落地窗+乾濕分離",
+            "physicsName": "高級大床房+智能音控+全景落地窗+乾濕分離",
+            "shadowId": "0",
+            "encryptedRoomId": "IKCYD3",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 202,
+            "currency": "HKD",
+            "displayPrice": "HK$202",
+            "displayPriceDetail": {
+              "price": "202",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$214",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$214{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$214"
+              ]
+            },
+            "deletePrice": 400,
+            "deleteDisplayPrice": "HK$400",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$399.67"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$11.98"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$197.87",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$102.92"
+                  },
+                  {
+                    "title": "內地旅遊優惠",
+                    "content": "-HK$82.34"
+                  },
+                  {
+                    "title": "首次入住優惠",
+                    "content": "-HK$4.12"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$8.49"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$213.78"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 14 Trip Coins （約 HK$1.09）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+              "tagTitle": "免費取消",
+              "tagId": 10580,
+              "tagTemplateId": 310005,
+              "tagPosition": 2
+            }],
+            "highlightTags": [],
+            "promotionTags": [{
+                "tagTitle": "內地旅遊優惠",
+                "tagId": 1160011,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              },
+              {
+                "tagTitle": "首次預訂優惠",
+                "tagId": 11600,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              }
+            ],
+            "discountTags": [{
+              "tagTitle": "-48%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "1.4萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "371252",
+            "masterHotelId": "371252",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "豪派特華美達廣場酒店(深圳北站紅山地鐵站店)",
+            "enName": "Ramada Plaza by Wyndham Shenzhen North",
+            "names": [
+              "豪派特華美達廣場酒店(深圳北站紅山地鐵站店)"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc7012000s5jc3gyDDCC_R_300_600_R5_Q50_D.jpg?proc=crop/w_2648,h_3972,x_1524,y_0,1D5B",
+            "ubts": {
+              "pictureId": "1820146745"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.1",
+            "commentDescription": "滿意",
+            "commenterNumber": "4,611則評價",
+            "subScore": [{
+                "number": "9.2",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.0",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.2",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.3",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "房間設施舒適溫馨，寬敞明亮",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "前台熱情好客|房間很大",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6zsTFJMEkdYCJ417vxh-sQowGjmkgsC3bwZMBBBJyHQJ4CsFMhlCHRkb51teBO-yCHGYwbrkitoKRcSPjrJkgoOWwg5HpBGMb0wKm5qcyp1hYOebySLBcYtnFGF2tlJ1aqWRloqNUklmSk6pkpfR00bynDXuer2hV0lFKSS1OBgoBWYm5-aV5JUC2oamemSlQoCSxwjMFrDE5MSe5NCexJDWksgBogJmOUmaxc0lRZkFQam5mSUkqUFVaYk5xKkg8KLUYKJMMFlTyAxpTBBXIzM-DaDdEEQtLzClNhbgAaKFbKtQOw9rYRyxM0bGfWBh-AX0zx0eCpYmVoYuVYRIrG8fnG4wSLLtY2QKNTPxcXS-wvmCSUjQ0MDAwMjU1Mtc1SLRITTIzNdM1sbSwMLXQNTYwNDA0NtOYd3XZ7EUmRpYKjFqC8SGeocFGqQa5WSkZeYXFVYUGjF2MTB7epxilDM0tTc2B6g1MDIxN9AzSLNI8XMLTgywiPDwYg9jMnYzMnVyibLiYnf0iBSER88FeitnD20WxlcOiRcv0tb0WSM4QJhdYd6yVWTHygH0kTD6JtSpD18M747RYAdBWUQFGD8YIxgrGBkbGF4yMHxgZfzEyuq1iZNjAyLqD8T8MML5iBFkCAKUGHyQzAgAA",
+            "token": "eJxFy7EOwiAURuF3+WcGuEqxd3aQdNDdODQUU2KBhtKhMb670Zi4fifniTFXP9kBvDOKNAnUEP1S+ziDlWn1oZV7bb7Fjd49bAKDJDWKpMIPz2v9K0FgCMs89dulBOfB1HzutRSf3AbGqTtCoOQcbbpn8PX2egNr7SeO",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近深圳北站 | 民治地鐵站",
+            "positionDescs": [
+              "鄰近深圳北站",
+              "民治地鐵站"
+            ],
+            "zoneNames": [
+              "深圳北站地區"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.626424",
+                "longitude": "114.040407",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.62326754764258",
+                "longitude": "114.02882460164736",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.620494",
+                "longitude": "114.033894",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "深圳北站地區",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1594640094",
+            "productCode": "",
+            "saleRoomName": "標準大床房丨落地窗丨好眠床品",
+            "physicsName": "標準大床房丨落地窗丨好眠床品",
+            "shadowId": "0",
+            "encryptedRoomId": "Q24NEE",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 262,
+            "currency": "HKD",
+            "displayPrice": "HK$262",
+            "displayPriceDetail": {
+              "price": "262",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$278",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$278{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$278"
+              ]
+            },
+            "deletePrice": 360,
+            "deleteDisplayPrice": "HK$360",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$359.54"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$15.65"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$97.56",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$75.04"
+                  },
+                  {
+                    "title": "首次入住優惠",
+                    "content": "-HK$7.51"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$15.01"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$277.63"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 18 Trip Coins （約 HK$1.40）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張特大雙人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張特大雙人床（2米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+              "tagTitle": "免費取消",
+              "tagId": 10580,
+              "tagTemplateId": 10001,
+              "tagPosition": 2
+            }],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "首次預訂優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-26%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "3萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "135938191",
+            "masterHotelId": "135938191",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳羅湖口岸智選假日酒店",
+            "enName": "Holiday Inn Express Shenzhen Luohu Port By IHG",
+            "names": [
+              "深圳羅湖口岸智選假日酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc3p12000ty0o6pa51BC_R_300_600_R5_Q50_D.jpg?proc=crop/w_3147,h_4720,x_2750,y_482,247E",
+            "ubts": {
+              "pictureId": "1979658851"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.2",
+            "commentDescription": "很好",
+            "commenterNumber": "194則評價",
+            "subScore": [{
+                "number": "9.3",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.2",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.2",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.3",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "位置很好|前台熱情好客",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6ycTFJMEkdYiJ403HosMcQowGBg2iFovjHQ9_1Yjp96tz8GQAAYEGhwCeQjCzwc9hBmN_40uHFYyMGxmvLy6w5RK3ddjByHSAkekE426WBUyH5nxwOMXCynFPSoLlEssuxuhqpezUSiUrEx2lksySnFQlK6Wni-Y9bdjzfEWrko5SSmpxMlAIyErMzS_NKwGyjU30jIyAAiWJFZ4pYI3JiTnJpTmJJakhlQVAA8x0lDKLnUuKMguCUnMzS0pSgarSEnOKU0HiQanFQJlksKCSH9CYIqhAZn4eRLshilhYYk5pKsQFQAvdUqF2GNbGPmJhio79xMLwC-ib6-YSLE2sDF2sDJNY2Tiu3WCWYNnFyu7kFGIR5et3gbWJVUrR0MDAwMjU1Mhc1yDRIjXJzNRM18TSwsLUQtfYwNDA0NhMY97VZbMXmRhZKjBqCcaHeIYGG6Ua5GalZOQVFlcVGjB2MTJ5eJ9ilDI0tzQ1B6o3MDEABoVBmkWah0t4epBFhIcHYxCbibmLiZFplA0Xs7NfpCA4Uhg-2Esxe3i7KLZyWLRomb621wLJGcLkAuuOtTIrRh6wj4TJJ7FWZeh6eGecFisA2ioqwOjBGMFYwdjAyPiCkfEDI-MvRka3VYwMGxhZdzD-hwHGV4wgSwB9TUEjNQIAAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDj4qUNztIHHQ3Dg3FlFigoXRojP/uYuIZzxtTaWF2I5g6bbueLAm0mMLahrSAyVjdW3nQRmkl4KfgXy6DoaQ6kpKEX1639l8FgTGuyzzstxp9AGtDAn6rNWS/g3G+nCBQS0kuPwv4/vh8Acl0KDU=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近深圳羅湖口岸 | 深圳站",
+            "positionDescs": [
+              "鄰近深圳羅湖口岸",
+              "深圳站"
+            ],
+            "zoneNames": [
+              "羅湖口岸/火車站"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.542355",
+                "longitude": "114.124526",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.538704215331613",
+                "longitude": "114.11300434218204",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.536018",
+                "longitude": "114.118112",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "羅湖口岸/火車站",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "2288551020",
+            "productCode": "",
+            "saleRoomName": "高級房·大床（榻榻米床+迷你冰箱+智能客控）",
+            "physicsName": "高級房·大床（榻榻米床+迷你冰箱+智能客控）",
+            "shadowId": "0",
+            "encryptedRoomId": "BBT8ZMN",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 571,
+            "currency": "HKD",
+            "displayPrice": "HK$571",
+            "displayPriceDetail": {
+              "price": "571",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$605",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$605{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$605"
+              ]
+            },
+            "deletePrice": 642,
+            "deleteDisplayPrice": "HK$642",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$642.07"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$34.22"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$71.27",
+                "items": [{
+                  "title": "特別優惠",
+                  "content": "-HK$71.27"
+                }]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$605.02"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 39 Trip Coins （約 HK$3.05）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張榻榻米"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張榻榻米（1.5米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "包早餐",
+                "tagId": 12367,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "特別優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-11%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "1,875人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "114873572",
+            "masterHotelId": "114873572",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳福田CBD市民中心亞朵酒店",
+            "enName": "Atour Hotel Shenzhen Futian CBD Civic Center",
+            "names": [
+              "深圳福田CBD市民中心亞朵酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/0205212000coxvyn63D74_R_300_600_R5_Q50_D.jpg?proc=crop/w_1792,h_2606,x_1157,y_0,833C",
+            "ubts": {
+              "pictureId": "1006694417"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.7",
+            "commentDescription": "極好",
+            "commenterNumber": "3,742則評價",
+            "subScore": [{
+                "number": "9.7",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.7",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.7",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.7",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "衛生情況非常良好，環境整潔，距離地鐵站出口僅需步行數分鐘。",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "交通便利|前台熱情好客",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-O6zMTFJMEkdYaJY92Ftbs5hBgNDHaJWNyKcIzpP_RV40WbgycDCHh0OATwFIKZB6IdGhnlW18H7rjn5DCD8cnKx2YrGBk3MtpyXV9c8NfVYQcj0wFGxhOM99kWMD0HSp5iYeXYqiHBcollF2N0tVJ2aqWSlYmOUklmSU6qkpXS00Xznjbseb6iVUlHKSW1OBkoBGQl5uaX5pUA2aaGeubGQIGSxArPFLDG5MSc5NKcxJLUkMoCoAFmOkqZxc4lRZkFQam5mSUlqUBVaYk5xakg8aDUYqBMMlhQyQ9oTBFUIDM_D6LdEEUsLDGnNBXiAqCFbqlQOwxrYx-xMEXHfmJh-AX0zdJUCZYmVoYuVoZJrGwcV0-xSrDsYmV3cvLyMzQ2ucD6kF1K0dDAwMDI1NTIXNcg0SI1yczUTNfE0sLC1ELX2MDQwNDYTGP-1WWzF5kYWSowagnGh3iGBhulGuRmpWTkFRZXFRowdjEyeXifYpQyNLc0NQeqNzAxMDbRM0izSPNwCU8Psojw8GAMYjM0M7awNI6y4WJ29osUBEcPwwd7KWYPbxfFVg6LFi3T1_ZaIDlDmFxg3bFWZsXIA_aRMPkk1qoMXQ_vjNNiBUBbRQUYPRgjGCsYGxgZXzAyfmBk_MXI6LaKkWEDI-sOxv8wwPiKEWQJAK1wNSo_AgAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDvJZC3+wgcdDdODQUU2ILDaVDY/x3FxPPeN6Ycg2zG8FKtdY02pBAjUvY6rCsYGV6bXvZakOaBPwU/MslMEhSp0gq/PK61/8SBMa4rfNw3Er0AWy7RsDvpYTkDzDOlxMESs6LS88Mvj8+X8j5KDc=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近蓮花村地鐵站 | 深圳市民中心",
+            "positionDescs": [
+              "鄰近蓮花村地鐵站",
+              "深圳市民中心"
+            ],
+            "zoneNames": [
+              "會展中心/CBD"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.553055",
+                "longitude": "114.073878",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.550083469908326",
+                "longitude": "114.06220891842557",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.547374",
+                "longitude": "114.067328",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "會展中心/CBD",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "2271963182",
+            "productCode": "",
+            "saleRoomName": "高級大床房（65寸超大可投屏電視+裸棉床品）",
+            "physicsName": "高級大床房（65寸超大可投屏電視+裸棉床品）",
+            "shadowId": "0",
+            "encryptedRoomId": "BBJN134",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 863,
+            "currency": "HKD",
+            "displayPrice": "HK$863",
+            "displayPriceDetail": {
+              "price": "863",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$915",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$915{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$915"
+              ]
+            },
+            "deletePrice": 993,
+            "deleteDisplayPrice": "HK$993",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$992.69"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$51.73"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$129.65",
+                "items": [{
+                  "title": "特別優惠",
+                  "content": "-HK$129.65"
+                }]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$914.77"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 585 Trip Coins （約 HK$45.80）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "包早餐",
+                "tagId": 12367,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "提前入住",
+                "tagId": 11550,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "特別優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-12%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "此價格只剩1間",
+              "tagId": 12213,
+              "tagTemplateId": 10009,
+              "tagPosition": 288
+            }],
+            "tripCoinsTag": {
+              "tagTitle": "賺取 HK$45.80 Trip Coins",
+              "highlight": [
+                "HK$45.80"
+              ]
+            },
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "108607471",
+            "masterHotelId": "108607471",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳憬居酒店",
+            "enName": "JINGJU HOTEL SHENZHEN",
+            "names": [
+              "深圳憬居酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc5s12000br3pzao79D8_R_300_600_R5_Q50_D.jpg?proc=crop/w_1329,h_1994,x_722,y_0,446C",
+            "ubts": {
+              "pictureId": "907861991"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.6",
+            "commentDescription": "極好",
+            "commenterNumber": "5,716則評價",
+            "subScore": [{
+                "number": "9.6",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.5",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.6",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.6",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "環境優雅寧靜，樓下有不少小朋友",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "適合與小孩同行|交通便利",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-O6xMTFJMEkdZqJ4-_z-_dZhRgNDKYKW9yKcLy-uMCW63GVgycDCDTUOATwFIKZDDEOjYwPq0TWuSf6O8xgfP_-ifEKRsaNjP2HvmrEnLd02MHIdICR8QTjH-YFTB-BkqdYWDnuiEuwXGLZxRhdrZSdWqlkZaKjVJJZkpOqZKX0dNG8pw17nq9oVdJRSkktTgYKAVmJufmleSVAtrGBnrEZUKAkscIzBawxOTEnuTQnsSQ1pLIAaICZjlJmsXNJUWZBUGpuZklJKlBVWmJOcSpIPCi1GCiTDBZU8gMaUwQVyMzPg2g3RBELS8wpTYW4AGihWyrUDsPa2EcsTNGxn1gYfgF9syZVgqWJlaGLlWESKxvHySXMEiy7WNn8PR0NvKMusP5jkVI0NDAwMDI1NTLXNUi0SE0yMzXTNbG0sDC10DU2MDQwNDbTmH912exFJkaWCoxagvEhnqHBRqkGuVkpGXmFxVWFBoxdjEwe3qcYpQzNLU3NgeoNTAyMTfQM0izSPFzC04MsIjw8GIPYHE2MXY3domy4mJ39IgUhsfPBXorZw9tFsZXDokXL9LW9FkjOECYXWHeslVkx8oB9JEw-ibUqQ9fDO-O0WAHQVlEBRg_GCMYKxgZGxheMjB8YGX8xMrqtYmTYwMi6g_E_DDC-YgRZAgDJcRncPgIAAA",
+            "token": "eJxFyLEOwiAUBdB/uTPD46UUyuwgcdDdODQUU2KBhtKhMf67i4lnPG/MpYXFTbCSTE+601KgxRS2NqYVVupBmYE6pVmxgJ+Df7kMCybuJZPEL697+y9DYIrbuozHrUYfYBUZAb/XGrI/YHG+nCBQS0kuPwvs/fH5AsZ6KC8=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近景田地鐵站 | 蓮花山公園",
+            "positionDescs": [
+              "鄰近景田地鐵站",
+              "蓮花山公園"
+            ],
+            "zoneNames": [
+              "會展中心/CBD"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.558504",
+                "longitude": "114.050832",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.555493605043775",
+                "longitude": "114.03920693789769",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.552738",
+                "longitude": "114.044293",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "會展中心/CBD",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1542976509",
+            "productCode": "",
+            "saleRoomName": "尊享觀景雙床房（蓮花山景·靜音樓層·深睡床品）",
+            "physicsName": "尊享觀景雙床房（蓮花山景·靜音樓層·深睡床品）",
+            "shadowId": "0",
+            "encryptedRoomId": "OIA0KZ",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 508,
+            "currency": "HKD",
+            "displayPrice": "HK$508",
+            "displayPriceDetail": {
+              "price": "508",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$538",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$538{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$538"
+              ]
+            },
+            "deletePrice": 638,
+            "deleteDisplayPrice": "HK$638",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$637.69"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$30.36"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$129.72",
+                "items": [{
+                    "title": "內地旅遊優惠",
+                    "content": "-HK$66.81"
+                  },
+                  {
+                    "title": "首次入住優惠",
+                    "content": "-HK$20.05"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$42.86"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$538.33"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 35 Trip Coins （約 HK$2.74）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_twobeds"
+            ],
+            "contentList": [
+              "2張單人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "2張單人床（1.2米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "包早餐",
+                "tagId": 12367,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "內地旅遊優惠",
+              "tagId": 1160011,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-19%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "深圳精選4星級酒店第13名",
+              "tagId": 20005,
+              "tagTemplateId": 10015,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "1596951",
+            "masterHotelId": "1596951",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "蓬客精品酒店（寶能中心筍崗地鐵站店）",
+            "enName": "Peng Ke Boutique Hotel (Shenzhen Baoneng Center Sungang Subway Station Branch)",
+            "names": [
+              "蓬客精品酒店（寶能中心筍崗地鐵站店）"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc3112000ue76grq37B9_R_300_600_R5_Q50_D.jpg?proc=crop/w_766,h_1149,x_237,y_52,F7EA",
+            "ubts": {
+              "pictureId": "2019140693"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 3,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "adTraceid": "H4sIAAAAAAAA/+O4e3HZ7EUmAowG3B6MAYxRLIZWxgYJTAWsHYwaExgZZzAyLWBkAQCQpzmYJQAAAA==",
+            "isAdHotel": true,
+            "isAdSolt": true
+          },
+          "hotelTags": {
+            "hotelNameTags": [{
+              "tagId": 12216,
+              "tagTitle": "廣告",
+              "tagTemplateId": 10037,
+              "tagPosition": 354
+            }],
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.1",
+            "commentDescription": "滿意",
+            "commenterNumber": "2,970則評價",
+            "subScore": [{
+                "number": "9.1",
+                "content": "清潔度",
+                "scoreAvg": "9.2",
+                "scoreType": 3
+              },
+              {
+                "number": "8.9",
+                "content": "設施",
+                "scoreAvg": "9",
+                "scoreType": 5
+              },
+              {
+                "number": "9.2",
+                "content": "位置",
+                "scoreAvg": "9.2",
+                "scoreType": 2
+              },
+              {
+                "number": "9.2",
+                "content": "服務",
+                "scoreAvg": "9.2",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "周邊環境非常優越，周圍美食選擇眾多",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "前台熱情好客|交通便利",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6wcTFJMEkdZCJY-OS-Z9ZhBgNHBlAwCHfwRPMmFDgEMBTCGY-SHNoZCy05bq-2CDVYQbj9D2JKxgZNzKC5Rj0HHYwMp1gXMG0gGnensRTLKwcT3glWC6x7GKMrlbKTq1UsjLRUSrJLMlJVbJSerpo3tOGPc9XtCrpKKWkFicDhYCsxNz80rwSINvQXM_MBChQkljhmQLWmJyYk1yak1iSGlJZADTATEcps9i5pCizICg1N7OkJBWoKi0xpzgVJB6UWgyUSQYLKvkBjSmCCmTm50G0G6KIhSXmlKZCXAC00C0VaodhbewjFqbo2E8sDL9Y2DheL2OUYGliZehiZZjEysbx8guQu4uVLSrI1TTU9ALrX2YpRUMDAwMjU1Mjc12DRIvUJDNTM10TSwsLUwtdYwNDA0NjM435V5fNXmRiZKnAqCUYH-IZGmyUapCblZKRV1hcVWjA2MXI5OF9ilHK0NzS1Byo3sDEwNhEzyDNIs3DJTw9yCLCw4MxiM3ZzcjZ2TTKhovZ2S9SEBL6H-ylmD28XRRbOSxatExf22uB5AxhcoF1x1qZFSMP2EfC5JNYqzJ0PbwzTosVAG0VFWD0YIxgrGBsYGR8wcj4gZHxFyOj2ypGhg2MrDsY_8MA4ytGkCUAOX2ZCTQCAAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDvAiVNztIHHRvHBqKKbFAQ+nQmP67i4lnPB9MpYXZjWClrbFaCbSYwtqGtIBVZ/XZypPuSJOAn4J/uwwGSTKKpMIv71v7L0FgjOsyD/ujRh/AZI2A32oN2e9gXG8XCNRSksuvAu6fxxeQLyfV",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近深圳羅湖口岸 | 深圳萬象城（羅湖店）",
+            "positionDescs": [
+              "鄰近深圳羅湖口岸",
+              "深圳萬象城（羅湖店）"
+            ],
+            "zoneNames": [
+              "筍崗/八卦嶺"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.569744",
+                "longitude": "114.118268",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.56611287873714",
+                "longitude": "114.1067087001692",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.563432",
+                "longitude": "114.111826",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "筍崗/八卦嶺",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1315426865",
+            "productCode": "",
+            "saleRoomName": "臻享大床房（零壓床墊+深睡羽絨枕+智能客控）",
+            "physicsName": "臻享大床房（零壓床墊+深睡羽絨枕+智能客控）",
+            "shadowId": "0",
+            "encryptedRoomId": "ZRE5U5",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 296,
+            "currency": "HKD",
+            "displayPrice": "HK$296",
+            "displayPriceDetail": {
+              "price": "296",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$313",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$313{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$313"
+              ]
+            },
+            "deletePrice": 509,
+            "deleteDisplayPrice": "HK$509",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$509.28"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$17.64"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$213.55",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$131.73"
+                  },
+                  {
+                    "title": "內地旅遊優惠",
+                    "content": "-HK$52.70"
+                  },
+                  {
+                    "title": "首次入住優惠",
+                    "content": "-HK$15.81"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$13.31"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$313.37"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 201 Trip Coins （約 HK$15.73）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "延遲退房",
+                "tagId": 11550,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+                "tagTitle": "內地旅遊優惠",
+                "tagId": 1160011,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              },
+              {
+                "tagTitle": "首次預訂優惠",
+                "tagId": 11600,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              }
+            ],
+            "discountTags": [{
+              "tagTitle": "-41%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "1.7萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "tripCoinsTag": {
+              "tagTitle": "賺取 HK$15.73 Trip Coins",
+              "highlight": [
+                "HK$15.73"
+              ]
+            },
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "127890496",
+            "masterHotelId": "127890496",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳濱河時代薩和酒店",
+            "enName": "SAVHE Hotel Binhe Times Shenzhen",
+            "names": [
+              "深圳濱河時代薩和酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/0203o12000jrpsp582A11_R_300_600_R5_Q50_D.jpg?proc=crop/w_1706,h_2964,x_368,y_0,1F8D",
+            "ubts": {
+              "pictureId": "1349191655"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 5,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.4",
+            "commentDescription": "非常好",
+            "commenterNumber": "4,626則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.4",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.5",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.4",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "環境安靜清幽，鬧中取靜",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "早餐一流|富有設計感",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-PawMTFJMEktZKJ4-aGXZfYhBgNLPp0HatF1rk_rJrg4MkAAhUTHQJ4ZjAeePHXZgUj40bGJQW2XNcX-zvsYGQ6wXiTcwHTtqZ7dqdYWDkmW0mwXGLZxRhdrZSdWqlkZaKjVJJZkpOqZKX0dNG8pw17nq9oVdJRSkktTgYKAVmJufmleSVAtrmJnokxUKAkscIzBawxOTEnuTQnsSQ1pLIAaICZjlJmsXNJUWZBUGpuZklJKlBVWmJOcSpIPCi1GCiTDBZU8gMaUwQVyMzPg2g3RBELS8wpTYW4AGihWyrUDsPa2EcsTNGxn1gYfrEwNLEydLEyTGJl41jWzCHBsouVLdg91CDCXUrR0MDAwMjU1Mhc1yDRIjXJzNRM18TSwsLUQtfYwNDA0NhMY_7VZbMXmRhZKjBqCcaHeIYGG6Ua5GalZOQVFlcVGjB2MTJ5eJ9ilDI0tzQ1B6o3MDEwNtEzSLNI83AJTw-yiPDwYAxiczI2M3J1i7LhYnb2ixQExwTDB3spZg9vF8VWDosWLdPX9logOUOYXGDdsVZmxcgD9pEw-STWqgxdD--M02IFQFtFBRg9GCMYKxgbGBlfMDJ-YGT8xcjotoqRYQMj6w7G_zDA-IoRZAkAn-fAgRwCAAA",
+            "token": "eJxFzLEKwyAUBdB/ubODPmKMzh0qGdq9dAjGEmnUYMwQSv+9BApZz3A+mHL1sx1hBKlO80a3DDVEv9YhLjBCaXmwVCSJwU3evW2CAXFqBXGBP962eiqBYQzrMg/7vQTnj70RDG4rxSe3w+DaX8BQco42vTLM4/n9Ae+rKGY=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近深圳會展中心 | KK ONE購物中心",
+            "positionDescs": [
+              "鄰近深圳會展中心",
+              "KK ONE購物中心"
+            ],
+            "zoneNames": [
+              "皇崗口岸/福田口岸"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.534655",
+                "longitude": "114.033055",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.531401057823242",
+                "longitude": "114.02153995819359",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.528597",
+                "longitude": "114.026587",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "皇崗口岸/福田口岸",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1783535705",
+            "productCode": "",
+            "saleRoomName": "豪華大床房（深睡產品+薩和香氛）",
+            "physicsName": "豪華大床房（深睡產品+薩和香氛）",
+            "shadowId": "0",
+            "encryptedRoomId": "SGU0XG",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 1241,
+            "currency": "HKD",
+            "displayPrice": "HK$1,241",
+            "displayPriceDetail": {
+              "price": "1,241",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$1,315",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$1,315{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$1,315"
+              ]
+            },
+            "deletePrice": 0,
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$1,240.51"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$74.43"
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$1,314.94"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 84 Trip Coins （約 HK$6.57）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+              "tagTitle": "30分鐘取消時限",
+              "tagId": 10580,
+              "tagTemplateId": 10001,
+              "tagPosition": 2
+            }],
+            "highlightTags": [],
+            "promotionTags": [],
+            "discountTags": [],
+            "encourageTags": [{
+              "tagTitle": "深圳豪華酒店第14名",
+              "tagId": 20005,
+              "tagTemplateId": 10015,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "115996086",
+            "masterHotelId": "115996086",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "朗華影音·高空雲端城景｜City·View逸居（深圳福田會展中心店）",
+            "enName": "Langhua Audio-Video · High-Altitude Skyline Cityscape | City·View Residence",
+            "names": [
+              "朗華影音·高空雲端城景｜City·View逸居（深圳福田會展中心店）"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc3f12000cjhoqfi0445_R_300_600_R5_Q50_D.jpg?proc=crop/w_1707,h_2560,x_246,y_0,D0F2",
+            "ubts": {
+              "pictureId": "1033870407"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 3,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.6",
+            "commentDescription": "極好",
+            "commenterNumber": "26,672則評價",
+            "subScore": [{
+                "number": "9.6",
+                "content": "清潔度",
+                "scoreAvg": "9.2",
+                "scoreType": 3
+              },
+              {
+                "number": "9.5",
+                "content": "設施",
+                "scoreAvg": "9",
+                "scoreType": 5
+              },
+              {
+                "number": "9.6",
+                "content": "位置",
+                "scoreAvg": "9.2",
+                "scoreType": 2
+              },
+              {
+                "number": "9.6",
+                "content": "服務",
+                "scoreAvg": "9.2",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "獨立陽台，視野開闊",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "環境優雅|前台熱情好客",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6xMTFJMEktZuJ4-vnm59ZhRgNLG5FOB7-qhHTr1ft4MkAAhdqHAJ4CsFMBmeHGYzbXi83X8HIuJHx-uICWy5xK4cdjEwnGBtYFjCtfLPc_BQLK8dfcQmWSyy7GKOrlbJTK5WsTHSUSjJLclKVrJSeLpr3tGHP8xWtSjpKKanFyUAhICsxN780rwTINjbQM7MECpQkVnimgDUmJ-Ykl-YklqSGVBYADTDTUcosdi4pyiwISs3NLClJBapKS8wpTgWJB6UWA2WSwYJKfkBjiqACmfl5EO2GKGJhiTmlqRAXAC10S4XaYVgb-4iFKTr2EwvDL6BvPilJsDSxMnSxMkxiZeO4sJxZgmUXK1ugm5evYfAF1jUsUoqGBgYGRqamRua6BokWqUlmpma6JpYWFqYWusYGhgaGxmYaC64um73IxMhSgVFLMD7EMzTYKNUgNyslI6-wuKrQgLGLkcnD-xSjlKG5pak5UL2BiYGxiZ5BmkWah0t4epBFhIcHYxCbuYupoaFplA0Xs7NfpCAkQj7YSzF7eLsotnJYtGiZvrbXAskZwuQC6461MitGHrCPhMknsVZl6Hp4Z5wWKwDaKirA6MEYwVjB2MDI-IKR8QMj4y9GRrdVjAwbGFl3MP6HAcZXjCBLAPgt7oguAgAA",
+            "token": "eJxFy7EKwjAUBdB/uXOGvIdJm8wOBgfdxaGkkQabpKTpUMR/F0FwPXBemEoLsxthiZQxWvZaoMUU1jakBZY6o3ojD6pjxQJ+Cv7pMixYsiaWhB9etvZXhsAY12Ue9muNPsAq+u6t1pD9DovT+QiBWkpy+VFgb/f3B8snKDU=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近福田站 | 深圳會展中心",
+            "positionDescs": [
+              "鄰近福田站",
+              "深圳會展中心"
+            ],
+            "zoneNames": [
+              "會展中心/CBD"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.540132",
+                "longitude": "114.072709",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.537172231873935",
+                "longitude": "114.06104692952157",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.53446",
+                "longitude": "114.066164",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "會展中心/CBD",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1584822773",
+            "productCode": "",
+            "saleRoomName": "大床房",
+            "physicsName": "大床房",
+            "shadowId": "0",
+            "encryptedRoomId": "QFJM1S",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 512,
+            "currency": "HKD",
+            "displayPrice": "HK$512",
+            "displayPriceDetail": {
+              "price": "512",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$542",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$542{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$542"
+              ]
+            },
+            "deletePrice": 556,
+            "deleteDisplayPrice": "HK$556",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$556.21"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$30.69"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$44.66",
+                "items": [{
+                  "title": "特別優惠",
+                  "content": "-HK$44.66"
+                }]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$542.24"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 35 Trip Coins （約 HK$2.74）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張大床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張大床（1.8米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+              "tagTitle": "免費取消",
+              "tagId": 10580,
+              "tagTemplateId": 10001,
+              "tagPosition": 2
+            }],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "特別優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-8%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "6.5萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "428358",
+            "masterHotelId": "428358",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳五洲賓館",
+            "enName": "Wuzhou Guest House",
+            "names": [
+              "深圳五洲賓館"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc0q12000o60mcll4E47_R_300_600_R5_Q50_D.jpg?proc=crop/w_2369,h_3554,x_2309,y_532,27AD",
+            "ubts": {
+              "pictureId": "1619794737"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 5,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.4",
+            "commentDescription": "非常好",
+            "commenterNumber": "2,131則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.1",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.5",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.4",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "戶外那個超大花園非常賞心悅目",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "環境優雅|前台熱情好客",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6wcTFJMEkdZCJY8X534fYhBgNHIN2yLW-Zm528GQAAY0WhwCeQjDzQYZDIyPX9cUFtpOSHGYwHpsktYKRcSPjwyqRde6OTg47GJlOMJ5lXcB0fJLUKRZWjmOKEiyXWHYxRlcrZadWKlmZ6CiVZJbkpCpZKT1dNO9pw57nK1qVdJRSUouTgUJAVmJufmleCZBtYqRnaQIUKEms8EwBa0xOzEkuzUksSQ2pLAAaYKajlFnsXFKUWRCUmptZUpIKVJWWmFOcChIPSi0GyiSDBZX8gMYUQQUy8_Mg2g1RxMISc0pTIS4AWuiWCrXDsDb2EQtTdOwnFoZfLGwcL7cySrA0sTJ0sTJMYmXjuHWRRYJlFytbZISFYYTxBdZt7FKKhgYGBkampkbmugaJFqlJZqZmuiaWFhamFrrGBoYGhsZmGguuLpu9yMTIUoFRSzA-xDM02CjVIDcrJSOvsLiq0ICxi5HJw_sUo5ShuaWpOVC9gYmBsYmeQZpFmodLeHqQRYSHB2MQm7EzEJpG2XAxO_tFCoJjhuGDvRSzh7eLYiuHRYuW6Wt7LZCcIUwusO5YK7Ni5AH7SJh8EmtVhq6Hd8ZpsQKgraICjB6MEYwVjA2MjC8YGT8wMv5iZHRbxciwgZF1B-N_GGB8xQiyBABEcFMGNAIAAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDPIvQNztIHHQ3Dg3FlFigoXRojP/uYuIZzxtTaWF2I7gje9BWoMUU1jakBaxMr20vO21Ik4Cfgn+5DAZJOiqSCr+8bu2/BIExrss87LcafQAbZQT8VmvIfgfjfDlBoJaSXH4W8P3x+QJxWSed",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近福田站 | 深圳會展中心",
+            "positionDescs": [
+              "鄰近福田站",
+              "深圳會展中心"
+            ],
+            "zoneNames": [
+              "會展中心/CBD"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.543419",
+                "longitude": "114.053501",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.540438378268952",
+                "longitude": "114.04187702906236",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.537688",
+                "longitude": "114.046967",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "會展中心/CBD",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1751050152",
+            "productCode": "",
+            "saleRoomName": "標準雙床房「天然氧吧」",
+            "physicsName": "標準雙床房「天然氧吧」",
+            "shadowId": "0",
+            "encryptedRoomId": "YX81X3",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 717,
+            "currency": "HKD",
+            "displayPrice": "HK$717",
+            "displayPriceDetail": {
+              "price": "717",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$760",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$760{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$760"
+              ]
+            },
+            "deletePrice": 950,
+            "deleteDisplayPrice": "HK$950",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$949.73"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$42.94"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$232.73",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$198.54"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$34.19"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$759.94"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 49 Trip Coins （約 HK$3.83）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_twobeds"
+            ],
+            "contentList": [
+              "2張單人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "2張單人床（1.2米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "延遲退房",
+                "tagId": 11550,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "首次預訂優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-23%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "8,699人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "135935108",
+            "masterHotelId": "135935108",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "君亭酒店（深圳國際會展中心前海冰雪世界店）",
+            "enName": "SSAW Boutique Hotel Shenzhen World Exhibition & Convention Center Qianhai Snow World",
+            "names": [
+              "君亭酒店（深圳國際會展中心前海冰雪世界店）"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/0205o12000tuwfs5yBCE4_R_300_600_R5_Q50_D.jpg?proc=crop/w_2446,h_3669,x_1463,y_0,2CD8",
+            "ubts": {
+              "pictureId": "1974788827"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.5",
+            "commentDescription": "非常好",
+            "commenterNumber": "390則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.4",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.6",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.4",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "房間不錯|設施很好",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-O6yMTFJMEkdYqJ49byH_s4hBgNDM4JW9yKcLy-uMCWy7_ewZMBBGY0OATwFIKZDKkOjYwx_Ye-apQkOcxgbHn5wmEFI-NGRpBIDL-dww5GphOMZ1kWMB0AypxiYeU4Ly3BcollF2N0tVJ2aqWSlYmOUklmSU6qkpXS00Xznjbseb6iVUlHKSW1OBkoBGQl5uaX5pUA2camesamQIGSxArPFLDG5MSc5NKcxJLUkMoCoAFmOkqZxc4lRZkFQam5mSUlqUBVaYk5xakg8aDUYqBMMlhQyQ9oTBFUIDM_D6LdEEUsLDGnNBXiAqCFbqlQOwxrYx-xMEXHfmJh-MXCxjFlFqMESxMrQxcrwyRWNo6JL5glWHaxsjs5-Zu6OIZcYJ3MJqVoaGBgYGRqamSua5BokZpkZmqma2JpYWFqoWtsYGhgaGymseDqstmLTIwsFRi1BONDPEODjVINcrNSMvIKi6sKDRi7GJk8vE8xShmaW5qaA9UbmBgYm-gZpFmkebiEpwdZRHh4MAaxuViYGBg4RdlwMTv7RQpCIueDvRSzh7eLYiuHRYuW6Wt7LZCcIUwusO5YK7Ni5AH7SJh8EmtVhq6Hd8ZpsQKgraICjB6MEYwVjA2MjC8YGT8wMv5iZHRbxciwgZF1B-N_GGB8xQiyBACfI_oEPQIAAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDUJ+FNztIHHQ3Dg3FlFigoXRojP/uYuIZzxtTaWF2I1h1ZDtS0gi0mMLahrSAVW/JWHmgXpMW8FPwL5fB0FIflZYKv7xu7b8aAmNcl3nYbzX6ACZjBfxWa8h+B+N8OUGglpJcfhbw/fH5AsgvKDk=",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近華發前海冰雪世界 | 深圳國際會展中心",
+            "positionDescs": [
+              "鄰近華發前海冰雪世界",
+              "深圳國際會展中心"
+            ],
+            "zoneNames": [
+              "深圳國際會展中心商圈"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.716447",
+                "longitude": "113.776323",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.712989491602514",
+                "longitude": "113.76470217720446",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.710146",
+                "longitude": "113.769863",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "深圳國際會展中心商圈",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "2279478234",
+            "productCode": "",
+            "saleRoomName": "高級大床房",
+            "physicsName": "高級大床房",
+            "shadowId": "0",
+            "encryptedRoomId": "BBO5DAT",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 589,
+            "currency": "HKD",
+            "displayPrice": "HK$589",
+            "displayPriceDetail": {
+              "price": "589",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$625",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$625{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$625"
+              ]
+            },
+            "deletePrice": 787,
+            "deleteDisplayPrice": "HK$787",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$786.78"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$35.35"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$197.32",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$123.32"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$49.33"
+                  },
+                  {
+                    "title": "早鳥優惠",
+                    "content": "-HK$24.67"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$624.81"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 40 Trip Coins （約 HK$3.13）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_double_bed"
+            ],
+            "contentList": [
+              "1張特大雙人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "1張特大雙人床（1.81米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "延遲退房",
+                "tagId": 11550,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "首次預訂優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-24%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "1,170人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "9186066",
+            "masterHotelId": "9186066",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳光明希爾頓歡朋酒店",
+            "enName": "Hampton by Hilton Shenzhen Guangming",
+            "names": [
+              "深圳光明希爾頓歡朋酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc0h12000jl9x76z80B9_R_300_600_R5_Q50_D.jpg?proc=crop/w_1899,h_2849,x_1226,y_137,2BE5",
+            "ubts": {
+              "pictureId": "1331167381"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 4,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "adTraceid": "H4sIAAAAAAAA/+O4e3HZ7EUmAowG3B6MAYxRLIZWxgYJTAWsHYwaExgZZzAyLWBkAQCQpzmYJQAAAA==",
+            "isAdHotel": true,
+            "isAdSolt": true
+          },
+          "hotelTags": {
+            "hotelNameTags": [{
+              "tagId": 12216,
+              "tagTitle": "廣告",
+              "tagTemplateId": 10037,
+              "tagPosition": 354
+            }],
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.4",
+            "commentDescription": "非常好",
+            "commenterNumber": "3,100則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.4",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.4",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.4",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "早餐種類豐富，中西式美食應有盡有",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "早餐一流|前台熱情好客",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-M6xMTFJMEktZuJo3v_uwlsQowGjtUi69wfelU4eDKAwIFKhwCeQjCTwcthBuOkaxtYVjAybmQM2iHX-jrQ3GEHI9MBRqYTjKeYFzAtmbSR5RQLK8d2UQmWSyy7GKOrlbJTK5WsTHSUSjJLclKVrJSeLpr3tGHP8xWtSjpKKanFyUAhICsxN780rwTINjLXMzEGCpQkVnimgDUmJ-Ykl-YklqSGVBYADTDTUcosdi4pyiwISs3NLClJBapKS8wpTgWJB6UWA2WSwYJKfkBjiqACmfl5EO2GKGJhiTmlqRAXAC10S4XaYVgb-4iFKTr2EwvDL6BvbrNIMDWxMnSxMkxiZeOY_5tJgmUXK1uQW4CxQdAF1jYWKUVDAwMDI1NTI3Ndg0SL1CQzUzNdE0sLC1MLXWMDQwNDYzONBVeXzV5kYmSpwKglGB_iGRpslGqQm5WSkVdYXFVowNjFyOThfYpRytDc0tQcqN7AxMDYRM8gzSLNwyU8PcgiwsODMYjN2cjJwMIkyoaL2dkvUhASJx_spZg9vF0UWzksWrRMX9trgeQMYXKBdcdamRUjD9hHwuSTWKsydD28M06LFQBtFRVg9GCMYKxgbGBkfMHI-IGR8Rcjo9sqRoYNjKw7GP_DAOMrRpAlAKt4nBouAgAA",
+            "token": "eJxFyLEOwiAUBdB/uTMDvBQKb3aQOOhuHBqKKbGUhtKhMf67i4lnPG9MpcXZj2CnrJHGCLSU49aGvIJV77R1stM9aRIIUwwvv4BBkowiqfDL697+SxAY07bOw3GrKURwp61A2GuNSzjAOF9OEKilZL88C/j++HwBkDYn1Q==",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近薯田埔地鐵站 | 深圳松崗汽車站",
+            "positionDescs": [
+              "鄰近薯田埔地鐵站",
+              "深圳松崗汽車站"
+            ],
+            "zoneNames": [
+              "沙井/鬆崗"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.790589",
+                "longitude": "113.868097",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.78735855954771",
+                "longitude": "113.8566955291668",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.784397",
+                "longitude": "113.86165",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "沙井/鬆崗",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1645977483",
+            "productCode": "",
+            "saleRoomName": "舒適雙床房（舒達雙專利床墊+城市景觀+小冰箱）",
+            "physicsName": "舒適雙床房（舒達雙專利床墊+城市景觀+小冰箱）",
+            "shadowId": "0",
+            "encryptedRoomId": "RFP30R",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 458,
+            "currency": "HKD",
+            "displayPrice": "HK$458",
+            "displayPriceDetail": {
+              "price": "458",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$485",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$485{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$485"
+              ]
+            },
+            "deletePrice": 518,
+            "deleteDisplayPrice": "HK$518",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$518.30"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$27.43"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$60.30",
+                "items": [{
+                  "title": "特別優惠",
+                  "content": "-HK$60.30"
+                }]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$485.43"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 31 Trip Coins （約 HK$2.42）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_twobeds"
+            ],
+            "contentList": [
+              "2張單人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "2張單人床（1.2米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "包早餐",
+                "tagId": 12367,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "延遲退房",
+                "tagId": 11550,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+              "tagTitle": "特別優惠",
+              "tagId": 11600,
+              "tagTemplateId": 400030,
+              "tagPosition": 356
+            }],
+            "discountTags": [{
+              "tagTitle": "-11%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "1萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      },
+      {
+        "hotelInfo": {
+          "summary": {
+            "hotelId": "123687989",
+            "masterHotelId": "123687989",
+            "hotelType": "NORMAL",
+            "isUseHomestayDetailPage": false
+          },
+          "statusInfo": {
+            "status": 1,
+            "buttonContent": "查看房間供應",
+            "isCanFold": false,
+            "isCollected": false
+          },
+          "nameInfo": {
+            "name": "深圳大梅沙棲鸞山海度假酒店",
+            "enName": "X.SERENDY RESORT",
+            "names": [
+              "深圳大梅沙棲鸞山海度假酒店"
+            ]
+          },
+          "hotelCategory": {
+            "categoryName": "酒店",
+            "categoryId": 495,
+            "isDisplay": false,
+            "isWowHotel": false,
+            "isAA": false
+          },
+          "decorator": {
+            "isHotelCardHighlight": false
+          },
+          "hotelImages": {
+            "type": 2,
+            "url": "https://ak-d.tripcdn.com/images/1mc4b12000hz68g3j0028_R_300_600_R5_Q50_D.jpg?proc=crop/w_1779,h_2668,x_1349,y_0,254E",
+            "ubts": {
+              "pictureId": "1813323395"
+            },
+            "hasExpLogo": "F"
+          },
+          "hotelStar": {
+            "star": 5,
+            "starType": 0
+          },
+          "advertiseInfo": {
+            "isAdHotel": false,
+            "isAdSolt": false
+          },
+          "hotelTags": {
+            "shaPlusTags": []
+          },
+          "commentInfo": {
+            "commentScore": "9.4",
+            "commentDescription": "非常好",
+            "commenterNumber": "3,014則評價",
+            "subScore": [{
+                "number": "9.5",
+                "content": "清潔度",
+                "scoreAvg": "9.4",
+                "scoreType": 3
+              },
+              {
+                "number": "9.3",
+                "content": "設施",
+                "scoreAvg": "9.2",
+                "scoreType": 5
+              },
+              {
+                "number": "9.5",
+                "content": "位置",
+                "scoreAvg": "9.4",
+                "scoreType": 2
+              },
+              {
+                "number": "9.5",
+                "content": "服務",
+                "scoreAvg": "9.4",
+                "scoreType": 4
+              }
+            ],
+            "taAlt": "",
+            "taUrl": "",
+            "ugcSentence": "裝修風格極具歐洲特色，極為適合拍照。",
+            "fullRating": "10",
+            "oneSentenceComment": [{
+              "tagId": 0,
+              "tagTitle": "泳池乾淨|泳池一流",
+              "tagPosition": 0,
+              "tagTemplateId": 0,
+              "tagIcon": "",
+              "name": "OneSentenceComment"
+            }]
+          },
+          "signInNote": {},
+          "extend": {
+            "hotelUniqueKey": "H4sIAAAAAAAA_-O6wMTFJMEkdZKJY8bT-8_YhBgNDKYKW9yKcFxSYMt1PbrawZMBDGodAngKwayEXIdGRq7riwtsmzIcZjBuXfHXagUj40bGw181YvqdrBx2MDKdYGxhWcB0Z-1fq1MsrBwTJSRYLrHsYoyuVspOrVSyMtFRKsksyUlVslJ6umje04Y9z1e0KukopaQWJwOFgKzE3PzSvBIg29hAz8ISKFCSWOGZAtaYnJiTXJqTWJIaUlkANMBMRymz2LmkKLMgKDU3s6QkFagqLTGnOBUkHpRaDJRJBgsq-QGNKYIKZObnQbQbooiFJeaUpkJcALTQLRVqh2Ft7CMWpujYTywMv1jYOJ5cY5RgaWJl6GJlmMTKxnFwNbMEyy5WthA3N3cDvwus09mkFA0NDAyMTE2NzHUNEi1Sk8xMzXRNLC0sTC10jQ0MDQyNzTQWXl02e5GJkaUCo5ZgfIhnaLBRqkFuVkpGXmFxVaEBYxcjk4f3KUYpQ3NLU3OgegMTA2MTPYM0izQPl_D0IIsIDw_GIDZzQ0NLc8coGy5mZ79IQUg0fbCXYvbwdlFs5bBo0TJ9ba8FkjOEyQXWHWtlVow8YB8Jk09ircrQ9fDOOC1WALRVVIDRgzGCsYKxgZHxBSPjB0bGX4yMbqsYGTYwsu5g_A8DjK8YQZYAAMqgDnE8AgAA",
+            "token": "eJxFyLsOwiAYBtB3+WYG+JXr7CBx0N04NBRTYoGG0qExvruLiWc8b0y1x9mPcIIOymhrLENPOa59yAuc0FYay49SkySGMMXw8gUOxEkJ4gK/vG79vwSGMa3LPOy3lkKEk0IxhK21WMIOh/PlBIZWa/blWeHuj88Xz3AoQQ==",
+            "attachedFilters": [],
+            "extraInfos": {
+              "FullProcessProductId": "F"
+            }
+          },
+          "positionInfo": {
+            "cityId": 30,
+            "cityName": "深圳",
+            "cityNameEn": "Shenzhen",
+            "positionDesc": "鄰近深圳（鹽田）山地馬拉松賽起點 | 大梅沙海濱公園",
+            "positionDescs": [
+              "鄰近深圳（鹽田）山地馬拉松賽起點",
+              "大梅沙海濱公園"
+            ],
+            "zoneNames": [
+              "大梅沙海濱公園/小梅沙海濱樂園"
+            ],
+            "mapCoordinate": [{
+                "coordinateType": 3,
+                "latitude": "22.602186",
+                "longitude": "114.313087",
+                "accuracy": 0,
+                "gcoordType": "BD09"
+              },
+              {
+                "coordinateType": 2,
+                "latitude": "22.59931780888259",
+                "longitude": "114.30165888937461",
+                "accuracy": 0,
+                "gcoordType": "WGS84"
+              },
+              {
+                "coordinateType": 1,
+                "latitude": "22.596505",
+                "longitude": "114.306505",
+                "accuracy": 0,
+                "gcoordType": "GCJ02"
+              }
+            ],
+            "isOversea": false,
+            "provinceId": 23,
+            "countryId": 1,
+            "address": "大梅沙海濱公園/小梅沙海濱樂園",
+            "poiId": 30
+          }
+        },
+        "roomInfo": [{
+          "summary": {
+            "type": "saleRoom",
+            "roomId": "1826091672",
+            "productCode": "",
+            "saleRoomName": "山海·舒適雙床房｜正品戴森｜全屋智能｜親膚浴袍",
+            "physicsName": "山海·舒適雙床房｜正品戴森｜全屋智能｜親膚浴袍",
+            "shadowId": "0",
+            "encryptedRoomId": "TFFG0N",
+            "roomQuantity": 1,
+            "isCombinedRoom": false,
+            "isRanOfHouse": false,
+            "isHourRoom": false,
+            "isCaliforniaRoom": false
+          },
+          "guestInfo": {
+            "childCount": 0,
+            "adultCount": 2
+          },
+          "payInfo": {
+            "payType": 1,
+            "subPayType": 0
+          },
+          "statusInfo": {
+            "checkIn": "20261201",
+            "checkOut": "20261202"
+          },
+          "priceInfo": {
+            "priceType": 0,
+            "price": 516,
+            "currency": "HKD",
+            "displayPrice": "HK$516",
+            "displayPriceDetail": {
+              "price": "516",
+              "unit": "HK$",
+              "isSpaceToConnect": false,
+              "type": 1
+            },
+            "priceExplanation": "總額（連稅及附加費）：HK$547",
+            "priceExplanationHighlight": "總額（連稅及附加費）：{0}HK$547{/0}",
+            "priceExplanationExtend": {
+              "highlight": [
+                "HK$547"
+              ]
+            },
+            "deletePrice": 791,
+            "deleteDisplayPrice": "HK$791",
+            "isHiddenPrice": false
+          },
+          "priceInfoLayer": {
+            "titleInfo": {
+              "title": "價格詳情"
+            },
+            "payInfo": {
+              "roomQuantityDays": {
+                "title": "1間 x 1晚",
+                "content": "HK$791.24"
+              },
+              "payTax": {
+                "title": "稅項及附加費",
+                "content": "HK$30.89"
+              },
+              "promotion": {
+                "title": "優惠",
+                "content": "-HK$274.92",
+                "items": [{
+                    "title": "首次預訂優惠",
+                    "content": "-HK$123.32"
+                  },
+                  {
+                    "title": "內地旅遊優惠",
+                    "content": "-HK$82.22"
+                  },
+                  {
+                    "title": "特別優惠",
+                    "content": "-HK$44.71"
+                  },
+                  {
+                    "title": "早鳥優惠",
+                    "content": "-HK$24.67"
+                  }
+                ]
+              },
+              "total": {
+                "title": "網上預付",
+                "content": "HK$547.21"
+              }
+            },
+            "tripCoins": {
+              "title": "退房後可獲",
+              "content": "賺取 350 Trip Coins （約 HK$27.40）"
+            }
+          },
+          "bedInfo": {
+            "list": [
+              "ic_new_twobeds"
+            ],
+            "contentList": [
+              "2張單人床"
+            ],
+            "cpxBedInfo": {
+              "title": "",
+              "bedDetail": [{
+                "roomName": "睡房1",
+                "detail": [
+                  "2張單人床（1.2米寬）"
+                ]
+              }]
+            }
+          },
+          "roomTags": {
+            "advantageTags": [{
+                "tagTitle": "免費取消",
+                "tagId": 10580,
+                "tagTemplateId": 10001,
+                "tagPosition": 2
+              },
+              {
+                "tagTitle": "包早餐",
+                "tagId": 12367,
+                "tagTemplateId": 310005,
+                "tagPosition": 2
+              }
+            ],
+            "highlightTags": [],
+            "promotionTags": [{
+                "tagTitle": "內地旅遊優惠",
+                "tagId": 1160011,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              },
+              {
+                "tagTitle": "首次預訂優惠",
+                "tagId": 11600,
+                "tagTemplateId": 400030,
+                "tagPosition": 356
+              }
+            ],
+            "discountTags": [{
+              "tagTitle": "-33%",
+              "tagId": 90001,
+              "tagTemplateId": 40006,
+              "tagPosition": 355
+            }],
+            "encourageTags": [{
+              "tagTitle": "2.8萬人已收藏",
+              "tagId": 20009,
+              "tagTemplateId": 10011,
+              "tagPosition": 288
+            }],
+            "tripCoinsTag": {
+              "tagTitle": "賺取 HK$27.40 Trip Coins",
+              "highlight": [
+                "HK$27.40"
+              ]
+            },
+            "noStandardTags": [],
+            "combineTags": []
+          },
+          "hourRoomInfo": {
+            "checkInTime": 0,
+            "checkOutTime": 0,
+            "duringTime": 0,
+            "isFullDay": false
+          }
+        }],
+        "slots": []
+      }
+    ],
+    "hotelListAddtionInfo": {
+      "queryType": "List",
+      "combineFilters": [{
+          "type": "29",
+          "filterId": "29|1",
+          "value": "1|2"
+        },
+        {
+          "filterId": "80|0|0",
+          "type": "80",
+          "value": "0"
+        }
+      ],
+      "subStamp": 1092,
+      "timeOffset": 0,
+      "sessionId": "7beed9b158b7420d8f638272ea9e663f",
+      "dispatchId": "b407fcd2-09dc-4f9e-bf53-21d599142a9e-103",
+      "hotelTotalCount": 8599,
+      "loginType": 1,
+      "isShowIntelligentSort": false,
+      "isLastPage": false,
+      "searchOneResultClueMessage": "",
+      "isSupportWalkDriveSort": false,
+      "hotAreaFilters": [],
+      "extraInfos": {
+        "dispatchIdFilter": "",
+        "queryId": "100025527-0a8eb656-498858-3010136",
+        "displayTotalCount": "",
+        "displayTotalRealCount": ""
+      },
+      "sortScenes": [{
+          "id": 37,
+          "name": "gangaotaiUsers",
+          "score": 1,
+          "sourcetype": 0
+        },
+        {
+          "id": 133,
+          "name": "around",
+          "score": 1,
+          "sourcetype": 0
+        },
+        {
+          "id": 36,
+          "name": "guestHouse",
+          "score": 0.5043895840644836,
+          "sourcetype": 1
+        }
+      ],
+      "orderCount": 0
+    },
+    "bannerInfo": {
+      "pointAlliance": {
+        "title": "預訂顯示獎賞額度的所有住宿，即可獲享額外{0}5% Trip Coins{/0}",
+        "buttonText": "查看詳情",
+        "details": {
+          "title": "賺取方式",
+          "button": {
+            "title": "搜尋優惠住宿",
+            "filterItems": [{
+              "filterId": "83|1837",
+              "type": "83",
+              "value": "{\"prepayDiscount\":\"1837\"}",
+              "title": "5% Trip Coins",
+              "isRoomFilter": true
+            }]
+          },
+          "contents": [{
+              "title": "預訂帶有 Trip Coins 標籤的住宿"
+            },
+            {
+              "title": "退房後，您將賺取價值訂單總額5%的 Trip Coins"
+            },
+            {
+              "title": "網上付款時使用 Trip Coins，即可節省房費"
+            }
+          ]
+        }
+      },
+      "sceneFilter": {
+        "100": {
+          "title": "熱門地點"
+        },
+        "101": {
+          "title": "您或會喜歡"
+        },
+        "104": {
+          "title": ""
+        }
+      },
+      "homestayInfo": {
+        "title": "標註此圖示的住宿已根據我們的民宿及公寓評分系統進行評級",
+        "expireDays": 3,
+        "more": "了解更多",
+        "bgUrl": "https://dimg04.tripcdn.com/images/1p12z12000gs5fh84FDCB.png",
+        "bgUrlDark": "https://dimg04.tripcdn.com/images/1p13512000gs5h6ib6CD3.png",
+        "details": {
+          "title": "質素評級",
+          "contents": [{
+              "title": "民宿及公寓評級",
+              "starType": 2,
+              "content": "我們的民宿及公寓評級反映了對民宿、私人公寓及類似住宿的設施、服務及其他方面的全面評估。與酒店相比，這些住宿通常規模較小，由當地人經營，而且具創意及當地文化特色。"
+            },
+            {
+              "title": "鑽級",
+              "starType": 1,
+              "content": "我們的鑽級評分反映了酒店設施、服務及其他相關方面的綜合評估。請注意，該評級並非官方評級。"
+            },
+            {
+              "title": "星級",
+              "starType": 0,
+              "content": "星級評分由第三方組織或機構提供，為有關酒店設施、服務及其他相關方面提供寶貴的意見。"
+            }
+          ]
+        }
+      },
+      "advertisement": {
+        "type": 2,
+        "url": "https://hk.trip.com/sale/w/2555/hk-5000-consumption-vouchers.html",
+        "imageUrl": "https://ak-d.tripcdn.com/images/0a10e120008y8x0vr99CC.png"
+      }
+    },
+    "ubtTraceInfo": {
+      "hotel_result_show_methodid": "getDstRankForIBU",
+      "traceLogid": "100025527-0a8eb656-498858-3010136",
+      "decoratorCost": 116
+    },
+    "pagingInfo": {
+      "pageIndex": 5,
+      "pageSize": 10,
+      "slotToken": "eyJiYW5uZXJzIjpbeyJ0eXBlIjoiYmFubmVyIiwidmFsdWUiOiJiYW5uZXJJbmZvLmFkdmVydGlzZW1lbnQiLCJncm91cCI6ImZpeGVkTWFya2V0aW5nIiwiaW5kZXgiOjF9XSwicHJldkhvdGVsQ291bnQiOjU3fQ=="
+    },
+    "mapInfo": {
+      "showMiniMap": false
+    }
+  },
+  "ResponseStatus": {
+    "Timestamp": "/Date(1795890457387+0800)/",
+    "Ack": "Success",
+    "Errors": [],
+    "Build": "",
+    "Version": "1.0.0",
+    "Extension": [{
+        "id": "coustomFeat",
+        "value": "444"
+      },
+      {
+        "Id": "CLOGGING_TRACE_ID",
+        "Value": ""
+      },
+      {
+        "Id": "TraceLogId",
+        "Value": "100025527-0a8eb656-498858-3010136"
+      },
+      {
+        "Id": "XRequestId",
+        "Value": "7841b6ab-90b0-9240-a14c-b49648618439"
+      },
+      {
+        "Id": "RootMessageId",
+        "Value": "100025527-0a154b1e-498858-798959"
+      }
+    ]
+  }
+}

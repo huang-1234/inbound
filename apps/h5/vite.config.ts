@@ -26,7 +26,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        // 默认连本地 8080；多实例联调时用 VITE_PROXY_TARGET=http://localhost:8081 覆盖。
+        target: (globalThis as { process?: { env: Record<string, string | undefined> } })
+          .process?.env.VITE_PROXY_TARGET ?? 'http://localhost:8080',
         changeOrigin: true,
       },
     },

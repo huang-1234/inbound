@@ -8,6 +8,8 @@ import {
 import { ApiError, newIdempotencyKey } from '../api/client'
 import { cancelOrder, getOrder, useCancelPreview, useRefund } from '../api/orders'
 import { useDisplay } from '../api/display'
+import { Button } from '../ui/Button/Button'
+import { Input } from '../ui/Input/Input'
 import { ErrorBanner, errorBanner, type Banner } from '../components/ErrorBanner'
 import { AmountLine } from '../components/AmountLine'
 import { DateTimeDual } from '../components/DateTimeDual'
@@ -120,7 +122,7 @@ export function CancelPage() {
     return (
       <main>
         <ErrorBanner value={errorBanner(previewQuery.error as ApiError)} />
-        <button type="button" className="secondary" onClick={() => previewQuery.refetch()}><T id="BTN_REFRESH" /></button>
+        <Button variant="secondary" onClick={() => previewQuery.refetch()}><T id="BTN_REFRESH" /></Button>
       </main>
     )
   }
@@ -169,7 +171,7 @@ export function CancelPage() {
               </label>
             ))}
             {reason === 'OTHER' && (
-              <input
+              <Input
                 className="notranslate"
                 translate="no"
                 value={otherReason}
@@ -189,8 +191,7 @@ export function CancelPage() {
           </label>
 
           <div className="sticky-action">
-            <button
-              type="button"
+            <Button
               disabled={submitting || !accepted}
               onClick={() => {
                 if (!keyRef.current) keyRef.current = newIdempotencyKey()
@@ -198,7 +199,7 @@ export function CancelPage() {
               }}
             >
               <T id="BTN_CANCEL_ORDER" />
-            </button>
+            </Button>
           </div>
         </>
       )}
@@ -213,8 +214,8 @@ export function CancelPage() {
             <T id="LABEL_FX_MODE_RULE" className={styles.metaLabel} />
             <T id={codeKey(fxModeKeys, preview.fxMode, 'FX_MODE_UNKNOWN')} />
             <div className={styles.dialogActions}>
-              <button type="button" className="secondary" onClick={() => setStep('preview')}><T id="BTN_BACK" /></button>
-              <button type="button" disabled={submitting} onClick={() => void submit()}><T id="BTN_CONFIRM_CANCEL" /></button>
+              <Button variant="secondary" onClick={() => setStep('preview')}><T id="BTN_BACK" /></Button>
+              <Button disabled={submitting} onClick={() => void submit()}><T id="BTN_CONFIRM_CANCEL" /></Button>
             </div>
           </div>
         </Overlay>
@@ -240,9 +241,9 @@ export function CancelPage() {
           {stopped && (
             <div className="notice-banner">
               <T id="REFUND_MANUAL_HINT" />
-              <button type="button" className="secondary" onClick={() => refundQuery.refetch()}>
+              <Button variant="secondary" onClick={() => refundQuery.refetch()}>
                 <T id="BTN_MANUAL_REFRESH" />
-              </button>
+              </Button>
             </div>
           )}
         </section>

@@ -1,0 +1,20 @@
+.button {
+  padding: 10px 16px;
+  border: 1px solid #2f6fed;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+}
+
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.button:focus-visible { outline: 2px solid #1b4fc4; outline-offset: 2px; }
+
+.md { min-width: 96px; }
+
+.sm { min-width: 0; padding: 6px 12px; font-size: 13px; }
+
+.secondary { background: #fff; color: #2f6fed; }
+
+.block { width: 100%; }

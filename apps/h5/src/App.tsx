@@ -3,9 +3,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { T, TranslationProvider } from './i18n/translateAdapter'
 import { DisplayProvider, useDisplay } from './api/display'
+import { SelectField } from './ui/Select/Select'
 import { setAccountChangeHandler } from './api/auth'
 import { clearEtags } from './api/client'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { HotelListPage } from './pages/HotelListPage'
 import { OrderDetailPage } from './pages/OrderDetailPage'
 import { CancelPage } from './pages/CancelPage'
 import { PAGE_ROUTES } from './routes'
@@ -27,6 +29,7 @@ setAccountChangeHandler(() => {
 })
 
 const ROUTE_ELEMENTS: Record<string, ReactNode> = {
+  '/hotels': <HotelListPage />,
   '/checkout': <CheckoutPage />,
   '/orders': <OrderDetailPage />,
   '/orders/cancel': <CancelPage />,
@@ -34,23 +37,15 @@ const ROUTE_ELEMENTS: Record<string, ReactNode> = {
 
 const LANGS = ['zh-CN', 'en-US', 'de-DE', 'ru-RU']
 const TIMEZONES = ['Asia/Shanghai', 'America/New_York', 'Europe/London', 'Europe/Berlin', 'Asia/Tokyo']
+const LANG_OPTIONS = LANGS.map((value) => ({ value, label: value }))
+const TZ_OPTIONS = TIMEZONES.map((value) => ({ value, label: value }))
 
 function DisplayBar() {
   const { lang, tz, setLang, setTz } = useDisplay()
   return (
     <div className={styles.bar}>
-      <label>
-        <T id="LABEL_DISPLAY_LANG" />
-        <select value={lang} onChange={(event) => setLang(event.target.value)}>
-          {LANGS.map((item) => <option key={item} value={item}>{item}</option>)}
-        </select>
-      </label>
-      <label>
-        <T id="LABEL_DISPLAY_TZ" />
-        <select value={tz} onChange={(event) => setTz(event.target.value)}>
-          {TIMEZONES.map((item) => <option key={item} value={item}>{item}</option>)}
-        </select>
-      </label>
+      <SelectField label={<T id="LABEL_DISPLAY_LANG" />} value={lang} onValueChange={setLang} options={LANG_OPTIONS} />
+      <SelectField label={<T id="LABEL_DISPLAY_TZ" />} value={tz} onValueChange={setTz} options={TZ_OPTIONS} />
     </div>
   )
 }

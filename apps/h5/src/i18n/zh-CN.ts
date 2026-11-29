@@ -1,5 +1,5 @@
 // 唯一内容源。服务端只下发 code + 结构化参数；条款定稿文本除外。
-export const COPY_VERSION = '2026-11-28.3'
+export const COPY_VERSION = '2026-11-29.2'
 
 export const zh = {
   CHECKOUT_TITLE: '填写订单',
@@ -48,6 +48,28 @@ export const zh = {
   LABEL_IS_PRIMARY: '主要入住人',
   LABEL_GUEST_INDEX: '入住人 {index}',
   LABEL_TOTAL: '订单总额',
+  HOTEL_LIST_TITLE: '可订酒店',
+  HOTEL_LIST_SUMMARY: '入住 {checkIn} · 离店 {checkOut} · 共 {nights} 晚 · {guests} 位客人',
+  HOTEL_LIST_EMPTY: '当前条件下暂无可订酒店',
+  HOTEL_LIST_COUNT: '共 {count} 家住宿符合条件',
+  HOTEL_LIST_SORT: '排序',
+  SORT_RECOMMENDED: '综合',
+  SORT_PRICE_ASC: '价格低到高',
+  SORT_PRICE_DESC: '价格高到低',
+  HOTEL_SCORE: '{score}/10',
+  HOTEL_REVIEWS: '{count} 条评价',
+  HOTEL_STAR: '{star} 星级',
+  HOTEL_FILTER_TITLE: '筛选',
+  HOTEL_FILTER_CLEAR: '清空筛选',
+  HOTEL_FILTER_MULTI: '可多选',
+  HOTEL_FILTER_KEYWORD: '搜索酒店名或商圈',
+  HOTEL_FILTER_RESULT_EMPTY: '没有符合条件的酒店，试试放宽筛选条件',
+  HOTEL_FILTER_OPTION_COUNT: '{count}',
+  LABEL_TOTAL_INCL_TAX: '总额（含税及附加费）',
+  LABEL_ORIGINAL_TOTAL: '原价',
+  HOTEL_TAG_FOREIGN_OK: '可接待外宾',
+  LABEL_NIGHTLY_PRICE: '每晚',
+  BTN_BOOK_HOTEL: '去预订',
   LABEL_DISPLAY_AMOUNT: '展示币种金额',
   LABEL_RATE_LOCKED_AT: '汇率锁定时间',
   LABEL_CHECK_IN: '入住',

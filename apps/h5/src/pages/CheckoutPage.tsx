@@ -13,6 +13,8 @@ import { GuestForm, type GuestErrors } from '../components/GuestForm'
 import { TermsBlock } from '../components/TermsBlock'
 import { track } from '../telemetry/events'
 import type { GuestInput, QuoteRequest } from '../api/types'
+import { Button } from '../ui/Button/Button'
+import { Input } from '../ui/Input/Input'
 import styles from './CheckoutPage.module.css'
 
 function parseAt(value: string | null): number {
@@ -40,6 +42,10 @@ export function CheckoutPage() {
     queryKey: ['quote', quoteInput],
     enabled: canQuote,
     queryFn: ({ signal }) => createQuote(quoteInput, signal),
+    // 报价本身有有效期（quoteExpireAt 通常十几分钟），1 分钟内同参数复用缓存即可。
+    // 不加 staleTime 时，每次重新挂载（切走再回来、dev 下 StrictMode 重跑）都会重新询价，
+    // 白白消耗服务端每用户每分钟的询价配额，很容易撞 429。
+    staleTime: 60_000,
   })
   const quote = quoteQuery.data
 
@@ -160,35 +166,35 @@ export function CheckoutPage() {
         <section className="card">
           <label className={styles.field}>
             <T id="LABEL_QUOTE_HOTEL_ID" />
-            <input value={entry.hotelId} onChange={(event) => setEntry({ ...entry, hotelId: event.target.value })} />
+            <Input value={entry.hotelId} onChange={(event) => setEntry({ ...entry, hotelId: event.target.value })} />
           </label>
           <label className={styles.field}>
             <T id="LABEL_QUOTE_ROOM_TYPE_ID" />
-            <input value={entry.roomTypeId} onChange={(event) => setEntry({ ...entry, roomTypeId: event.target.value })} />
+            <Input value={entry.roomTypeId} onChange={(event) => setEntry({ ...entry, roomTypeId: event.target.value })} />
           </label>
           <label className={styles.field}>
             <T id="LABEL_QUOTE_CHECK_IN" />
-            <input type="date" value={entry.checkIn} onChange={(event) => setEntry({ ...entry, checkIn: event.target.value })} />
+            <Input type="date" value={entry.checkIn} onChange={(event) => setEntry({ ...entry, checkIn: event.target.value })} />
           </label>
           <label className={styles.field}>
             <T id="LABEL_QUOTE_CHECK_OUT" />
-            <input type="date" value={entry.checkOut} onChange={(event) => setEntry({ ...entry, checkOut: event.target.value })} />
+            <Input type="date" value={entry.checkOut} onChange={(event) => setEntry({ ...entry, checkOut: event.target.value })} />
           </label>
           <label className={styles.field}>
             <T id="LABEL_QUOTE_GUEST_COUNT" />
-            <input type="number" value={entry.guestCount} onChange={(event) => setEntry({ ...entry, guestCount: event.target.value })} />
+            <Input type="number" value={entry.guestCount} onChange={(event) => setEntry({ ...entry, guestCount: event.target.value })} />
           </label>
           <label className={styles.field}>
             <T id="LABEL_QUOTE_CURRENCY" />
-            <input value={entry.displayCurrency} onChange={(event) => setEntry({ ...entry, displayCurrency: event.target.value })} />
+            <Input value={entry.displayCurrency} onChange={(event) => setEntry({ ...entry, displayCurrency: event.target.value })} />
           </label>
-          <button type="button" onClick={() => navigateWithQuery('/checkout', {
+          <Button onClick={() => navigateWithQuery('/checkout', {
             hotelId: entry.hotelId, roomTypeId: entry.roomTypeId,
             checkInAt: String(Date.parse(entry.checkIn)), checkOutAt: String(Date.parse(entry.checkOut)),
             guestCount: entry.guestCount, displayCurrency: entry.displayCurrency,
           })}>
             <T id="BTN_GO_QUOTE" />
-          </button>
+          </Button>
         </section>
       </main>
     )
@@ -201,7 +207,7 @@ export function CheckoutPage() {
     return (
       <main>
         <ErrorBanner value={errorBanner(quoteQuery.error as ApiError)} />
-        <button type="button" className="secondary" onClick={() => quoteQuery.refetch()}><T id="BTN_GO_QUOTE" /></button>
+        <Button variant="secondary" onClick={() => { void quoteQuery.refetch() }}><T id="BTN_GO_QUOTE" /></Button>
       </main>
     )
   }
@@ -236,7 +242,7 @@ export function CheckoutPage() {
         <T id="CONTACT_TITLE" className="card-title" />
         <label className={styles.field}>
           <T id="LABEL_CONTACT_EMAIL" />
-          <input
+          <Input
             type="email"
             value={contact.email}
             aria-describedby={errors['contact.email'] ? 'contact-email-error' : undefined}
@@ -248,7 +254,7 @@ export function CheckoutPage() {
         </label>
         <label className={styles.field}>
           <T id="LABEL_CONTACT_PHONE" />
-          <input
+          <Input
             className="notranslate"
             translate="no"
             value={contact.phoneIntl}
@@ -295,15 +301,15 @@ export function CheckoutPage() {
       </label>
 
       <div className="sticky-action">
-        <button type="button" disabled={submitting} onClick={() => void submit(false)}>
+        <Button disabled={submitting} onClick={() => void submit(false)}>
           {submitting
             ? <T id="BTN_SUBMITTING" />
             : retryable ? <T id="BTN_RETRY" /> : <CriticalText id="BTN_SUBMIT_ORDER" />}
-        </button>
+        </Button>
         {keyRef.current && (
-          <button type="button" className="secondary" disabled={submitting} onClick={() => void submit(true)}>
+          <Button variant="secondary" disabled={submitting} onClick={() => void submit(true)}>
             <T id="BTN_CONFIRM_RESULT" />
-          </button>
+          </Button>
         )}
       </div>
     </main>

@@ -2,6 +2,9 @@ import { T } from '../i18n/translateAdapter'
 import { codeText, docTypeKeys, type DocTypeCode } from '../i18n/codeMap'
 import type { InterpolationParams, TranslationKey } from '../i18n/zh-CN'
 import type { GuestInput } from '../api/types'
+import { Button } from '../ui/Button/Button'
+import { Input } from '../ui/Input/Input'
+import { SelectField } from '../ui/Select/Select'
 import styles from './GuestForm.module.css'
 
 export interface FieldIssue {
@@ -12,6 +15,7 @@ export interface FieldIssue {
 export type GuestErrors = Record<string, FieldIssue>
 
 const COUNTRIES = ['CN', 'US', 'GB', 'HK', 'MO', 'TW', 'SG', 'JP', 'DE', 'FR', 'AU', 'CA']
+const COUNTRY_OPTIONS = COUNTRIES.map((country) => ({ value: country, label: country }))
 const MAX_GUESTS = 20
 
 function dateValue(at: number): string {
@@ -27,6 +31,10 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
   const patch = (index: number, change: Partial<GuestInput>) => {
     onGuestsChange(guests.map((guest, current) => (current === index ? { ...guest, ...change } : guest)))
   }
+  const docTypeOptions = allowedDocTypes.map((type) => ({
+    value: type,
+    label: codeText(docTypeKeys, type, 'DOC_TYPE_UNKNOWN'),
+  }))
 
   return (
     <section className="card">
@@ -44,7 +52,7 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
             <T id="LABEL_GUEST_INDEX" params={{ index: index + 1 }} className={styles.guestTitle} />
             <label className={styles.field}>
               <T id="LABEL_GIVEN_NAME" />
-              <input
+              <Input
                 className="notranslate"
                 translate="no"
                 autoCapitalize="off"
@@ -58,7 +66,7 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
             </label>
             <label className={styles.field}>
               <T id="LABEL_SURNAME" />
-              <input
+              <Input
                 className="notranslate"
                 translate="no"
                 autoCapitalize="off"
@@ -70,20 +78,17 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
               />
               <span id={errorId('surname')}>{fieldError('surname')}</span>
             </label>
-            <label className={styles.field}>
-              <T id="LABEL_DOC_TYPE" />
-              <select
+            <div className={styles.field}>
+              <SelectField
+                label={<T id="LABEL_DOC_TYPE" />}
                 value={guest.docType}
-                onChange={(event) => patch(index, { docType: event.target.value as DocTypeCode })}
-              >
-                {allowedDocTypes.map((type) => (
-                  <option key={type} value={type}>{codeText(docTypeKeys, type, 'DOC_TYPE_UNKNOWN')}</option>
-                ))}
-              </select>
-            </label>
+                onValueChange={(next) => patch(index, { docType: next as DocTypeCode })}
+                options={docTypeOptions}
+              />
+            </div>
             <label className={styles.field}>
               <T id="LABEL_DOC_NO" />
-              <input
+              <Input
                 className="notranslate"
                 translate="no"
                 autoCapitalize="off"
@@ -97,7 +102,7 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
             </label>
             <label className={styles.field}>
               <T id="LABEL_DOC_EXPIRE" />
-              <input
+              <Input
                 type="date"
                 className="notranslate"
                 translate="no"
@@ -107,33 +112,35 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
               />
               <span id={errorId('docExpireAt')}>{fieldError('docExpireAt')}</span>
             </label>
-            <label className={styles.field}>
-              <T id="LABEL_NATIONALITY" />
-              <select value={guest.nationality} onChange={(event) => patch(index, { nationality: event.target.value })}>
-                {COUNTRIES.map((country) => <option key={country} value={country}>{country}</option>)}
-              </select>
-            </label>
-            <label className={styles.field}>
-              <T id="LABEL_ISSUING_COUNTRY" />
-              <select value={guest.issuingCountry} onChange={(event) => patch(index, { issuingCountry: event.target.value })}>
-                {COUNTRIES.map((country) => <option key={country} value={country}>{country}</option>)}
-              </select>
-            </label>
+            <div className={styles.field}>
+              <SelectField
+                label={<T id="LABEL_NATIONALITY" />}
+                value={guest.nationality}
+                onValueChange={(next) => patch(index, { nationality: next })}
+                options={COUNTRY_OPTIONS}
+              />
+            </div>
+            <div className={styles.field}>
+              <SelectField
+                label={<T id="LABEL_ISSUING_COUNTRY" />}
+                value={guest.issuingCountry}
+                onValueChange={(next) => patch(index, { issuingCountry: next })}
+                options={COUNTRY_OPTIONS}
+              />
+            </div>
             {guests.length > 1 && (
-              <button
-                type="button"
-                className="secondary"
+              <Button
+                variant="secondary"
                 onClick={() => onGuestsChange(guests.filter((_, current) => current !== index))}
               >
                 <T id="BTN_REMOVE_GUEST" />
-              </button>
+              </Button>
             )}
           </div>
         )
       })}
-      <button
-        type="button"
-        className="secondary"
+      <Button
+        variant="secondary"
         disabled={guests.length >= MAX_GUESTS}
         onClick={() => onGuestsChange([...guests, {
           givenName: '', surname: '', docType: allowedDocTypes[0] ?? 'PASSPORT', docNo: '',
@@ -141,7 +148,7 @@ export function GuestForm({ guests, allowedDocTypes, errors, onGuestsChange }: {
         }])}
       >
         <T id="BTN_ADD_GUEST" />
-      </button>
+      </Button>
       <T id="VALID_GUEST_COUNT" params={{ max: MAX_GUESTS }} className={styles.hint} />
     </section>
   )

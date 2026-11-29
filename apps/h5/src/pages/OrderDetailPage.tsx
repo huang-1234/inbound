@@ -15,6 +15,7 @@ import { DateTimeDual } from '../components/DateTimeDual'
 import { PriceBreakdown } from '../components/PriceBreakdown'
 import { formatStamp } from '../lib/date'
 import { actionsFor, can } from '../domain/order-status'
+import { Button } from '../ui/Button/Button'
 import styles from './OrderDetailPage.module.css'
 
 function dualStamp(at: number, hotelTz: string, displayTz: string): string {
@@ -47,7 +48,7 @@ export function OrderDetailPage() {
     return (
       <main>
         <ErrorBanner value={errorBanner(query.error as ApiError)} />
-        <button type="button" className="secondary" onClick={() => query.refetch()}><T id="BTN_REFRESH" /></button>
+        <Button variant="secondary" onClick={() => query.refetch()}><T id="BTN_REFRESH" /></Button>
       </main>
     )
   }
@@ -85,9 +86,9 @@ export function OrderDetailPage() {
             <T id="HOTEL_PHONE" /> <span translate="no" data-notranslate>{order.hotel.phoneIntl}</span>
           </span>
         )}
-        <button type="button" className={styles.copyButton} onClick={copy}>
+        <Button variant="secondary" size="sm" className={styles.copyButton} onClick={copy}>
           <T id={copied ? 'BTN_COPIED' : 'BTN_COPY_CHINESE_NAME'} />
-        </button>
+        </Button>
       </header>
 
       <section className={styles.card}>
@@ -223,14 +224,14 @@ export function OrderDetailPage() {
 
       <div className="sticky-action">
         {actionsFor(order.orderStatus).includes('refresh') && (
-          <button type="button" className="secondary" onClick={() => query.refetch()}>
+          <Button variant="secondary" onClick={() => query.refetch()}>
             <T id="BTN_REFRESH" />
-          </button>
+          </Button>
         )}
         {can(order.orderStatus, 'cancel') && (
-          <button type="button" onClick={() => navigateWithQuery('/orders/cancel', { orderId })}>
+          <Button onClick={() => navigateWithQuery('/orders/cancel', { orderId })}>
             <T id="BTN_CANCEL_ORDER" />
-          </button>
+          </Button>
         )}
       </div>
     </main>
