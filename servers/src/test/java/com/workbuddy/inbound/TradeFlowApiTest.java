@@ -166,7 +166,6 @@ class TradeFlowApiTest {
                         .header("X-Client-Version", "h5.3.2.1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.penalty.currency").value("CNY"))
-                .andExpect(jsonPath("$.data.fxMode").value("ORIGINAL_AMOUNT"))
                 .andExpect(jsonPath("$.data.refundEtaWorkdays").value("7_15"))
                 .andReturn();
         long penalty = MAPPER.readTree(preview.getResponse().getContentAsString())

@@ -10,6 +10,8 @@ spring:
     locations: classpath:db/migration,classpath:db/seed
     baseline-on-migrate: true
     baseline-version: 1
+    # 种子占用 V900+，新增 DDL（V2）版本号更低，需允许乱序（详见 application.yml 同项注释）
+    out-of-order: true
   kafka:
     bootstrap-servers: localhost:9092
 

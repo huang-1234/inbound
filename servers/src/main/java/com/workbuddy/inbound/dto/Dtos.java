@@ -17,13 +17,11 @@ public final class Dtos {
             @NotBlank String roomTypeId,
             @NotNull Long checkInAt,
             @NotNull Long checkOutAt,
-            @NotNull @Min(1) Integer guestCount,
-            @NotBlank String displayCurrency
+            @NotNull @Min(1) Integer guestCount
     ) {}
 
     public record CreateOrderRequest(
             @NotBlank String quoteId,
-            @NotBlank String displayCurrency,
             @NotEmpty @Size(max = 20) @Valid List<GuestRequest> guests,
             @Valid Contact contact,
             @Valid TermsAccept termsAccepted

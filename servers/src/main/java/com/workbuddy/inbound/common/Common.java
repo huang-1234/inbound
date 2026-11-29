@@ -61,7 +61,6 @@ public final class Common {
         GUEST_DOC_INVALID(HttpStatus.BAD_REQUEST, "GUEST_DOC_INVALID"),
         TERMS_VERSION_EXPIRED(HttpStatus.BAD_REQUEST, "TERMS_VERSION_EXPIRED"),
         TERMS_LANG_UNAVAILABLE(HttpStatus.BAD_REQUEST, "TERMS_LANG_UNAVAILABLE"),
-        FX_RATE_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "FX_RATE_UNAVAILABLE"),
         AMOUNT_MISMATCH(HttpStatus.CONFLICT, "AMOUNT_MISMATCH"),
         IDEMPOTENCY_CONFLICT(HttpStatus.CONFLICT, "IDEMPOTENCY_CONFLICT"),
         IDEMPOTENCY_PROCESSING(HttpStatus.CONFLICT, "IDEMPOTENCY_PROCESSING"),
@@ -69,6 +68,8 @@ public final class Common {
         PAYMENT_FAILED(HttpStatus.BAD_REQUEST, "PAYMENT_FAILED"),
         ORDER_STATUS_CONFLICT(HttpStatus.CONFLICT, "ORDER_STATUS_CONFLICT"),
         ORDER_NOT_FOUND(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND"),
+        /** 路由级 404：请求路径没有对应端点（拼错、接口未注册、服务版本落后）。区别于 ORDER_NOT_FOUND 的资源不存在。 */
+        ROUTE_NOT_FOUND(HttpStatus.NOT_FOUND, "ROUTE_NOT_FOUND"),
         // CANCEL_DEADLINE_PASSED 已收敛移除：免费取消截止已过由试算 isFreeCancel=false 表达（契约 v1.3 §8.2）。
         PENALTY_CHANGED(HttpStatus.CONFLICT, "PENALTY_CHANGED"),
         REFUND_IN_PROGRESS(HttpStatus.CONFLICT, "REFUND_IN_PROGRESS"),
@@ -109,26 +110,18 @@ public final class Common {
         public Map<String, Object> getParams() { return params; }
     }
 
+    /**
+     * 金额工具：本服务只处理人民币（CNY 分），不做任何换汇。
+     *
+     * <p>换汇属于上游报价系统与支付网关的职责；此处若再引入汇率，会与「锁定汇率、
+     * 退款按锁定值反算」的旧逻辑纠缠，故整体移除。
+     */
     public static final class Money {
         private Money() {}
 
-        public static long exchange(long minor, BigDecimal rate) {
-            if (rate == null || rate.compareTo(BigDecimal.ZERO) <= 0) {
-                throw new BizException(ErrorCode.FX_RATE_UNAVAILABLE);
-            }
-            return BigDecimal.valueOf(minor).divide(rate, 0, RoundingMode.HALF_UP).longValueExact();
-        }
-
+        /** 扣罚金后的可退金额，不允许为负（罚金最多把订单吃光，不会倒欠）。 */
         public static long subtractNonNegative(long a, long b) {
             return Math.max(0L, a - b);
-        }
-
-        /**
-         * 方案 §7.3：退款额 = 支付币种实付额 − 折算到支付币种的罚金（HALF_UP）。
-         * 不能用「CNY 退款额再折算」，两者舍入顺序不同会产生尾差。
-         */
-        public static long refundInPayCurrency(long paidMinor, long penaltyCnyMinor, BigDecimal rate) {
-            return subtractNonNegative(paidMinor, exchange(penaltyCnyMinor, rate));
         }
     }
 

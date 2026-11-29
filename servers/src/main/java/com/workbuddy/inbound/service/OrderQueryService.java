@@ -81,12 +81,7 @@ public class OrderQueryService {
         stay.put("hotelTz", o.getHotelTz());
         item.put("stay", stay);
 
-        item.put("total", new Model.MoneyAmount(o.getTotalAmountMinor(), o.getTotalCurrency()));
-        Model.MoneyAmount display = new Model.MoneyAmount(o.getPayAmountMinor(), o.getDisplayCurrency());
-        display.setFxRateId(o.getFxRateId());
-        display.setRate(o.getFxRate());
-        display.setLockedAt(o.getFxLockedAt());
-        item.put("display", display);
+        item.put("total", new Model.MoneyAmount(o.getTotalAmountMinor(), "CNY"));
 
         item.put("createdAt", o.getCreatedAt());
         item.put("updatedAt", o.getUpdatedAt());

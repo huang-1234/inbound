@@ -94,10 +94,7 @@ class CancelServiceTest {
         ArgumentCaptor<Model.Refund> captor = ArgumentCaptor.forClass(Model.Refund.class);
         verify(repo).insertRefund(captor.capture());
         Model.Refund refund = captor.getValue();
-        assertEquals("USD", refund.getPayCurrency());
-        assertEquals(9242L, refund.getPayAmountMinor());
         assertEquals(66656L, refund.getRefundCnyMinor());
-        assertEquals("ORIGINAL_AMOUNT", refund.getFxMode());
         assertEquals("INIT", refund.getStatus());
         verify(repo).insertOutbox(eq("REFUND"), anyString(), eq("REFUND_REQUESTED"), any(), anyLong());
         verify(repo).insertOutbox(eq("ORDER"), anyString(), eq("INVENTORY_RELEASE"), any(), anyLong());
@@ -150,12 +147,6 @@ class CancelServiceTest {
         order.setVersion(version);
         order.setCheckInAt(1764480000000L);
         order.setTotalAmountMinor(123456L);
-        order.setTotalCurrency("CNY");
-        order.setPayAmountMinor(17120L);
-        order.setPayCurrency("USD");
-        order.setDisplayCurrency("USD");
-        order.setFxRate(new BigDecimal("7.21"));
-        order.setFxRateId("fx_001");
         order.setTermsVersion("cn-2026-11-01");
         order.setCancelPolicyVersion(3);
         order.setQuoteId("q-1");

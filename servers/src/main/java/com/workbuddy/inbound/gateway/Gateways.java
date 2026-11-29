@@ -29,20 +29,6 @@ public final class Gateways {
         }
     }
 
-    public interface FxGateway {
-        Model.FxRate getRate(String quoteCurrency, long now);
-    }
-
-    public static class DbFxGateway implements FxGateway {
-        private final TradeRepository repo;
-        public DbFxGateway(TradeRepository repo) { this.repo = repo; }
-        @Override public Model.FxRate getRate(String quoteCurrency, long now) {
-            Model.FxRate rate = repo.findActiveFxRate("CNY", quoteCurrency, now);
-            if (rate == null) throw new BizException(ErrorCode.FX_RATE_UNAVAILABLE);
-            return rate;
-        }
-    }
-
     public interface InventoryGateway {
         String hold(String hotelId, String roomTypeId, int qty, long expireAt);
         boolean isValid(String token, long now);
@@ -99,14 +85,15 @@ public final class Gateways {
         }
     }
 
+    /** 退款网关：本服务只处理 CNY，金额即 CNY 分，不再传币种。 */
     public interface RefundGateway {
-        boolean request(String refundNo, long amountMinor, String currency);
+        boolean request(String refundNo, long amountMinor);
     }
 
     public static class LoggingRefundGateway implements RefundGateway {
         private static final Logger log = LoggerFactory.getLogger(LoggingRefundGateway.class);
-        @Override public boolean request(String refundNo, long amountMinor, String currency) {
-            log.info("refund requested refundNo={} amount={} currency={}", refundNo, amountMinor, currency);
+        @Override public boolean request(String refundNo, long amountMinor) {
+            log.info("refund requested refundNo={} amount={}", refundNo, amountMinor);
             return true;
         }
     }

@@ -25,7 +25,6 @@ import java.util.Map;
 public class QuoteService {
     private final TradeRepository repo;
     private final Gateways.SupplyGateway supply;
-    private final Gateways.FxGateway fx;
     private final Gateways.InventoryGateway inventory;
     private final RateLimiter limiter;
     private final CancelPolicyEngine policyEngine;
@@ -35,7 +34,6 @@ public class QuoteService {
 
     public QuoteService(TradeRepository repo,
                         Gateways.SupplyGateway supply,
-                        Gateways.FxGateway fx,
                         Gateways.InventoryGateway inventory,
                         RateLimiter limiter,
                         CancelPolicyEngine policyEngine,
@@ -44,7 +42,6 @@ public class QuoteService {
                         @Value("${app.quote-limit-per-minute:3}") int quoteLimit) {
         this.repo = repo;
         this.supply = supply;
-        this.fx = fx;
         this.inventory = inventory;
         this.limiter = limiter;
         this.policyEngine = policyEngine;
@@ -55,19 +52,19 @@ public class QuoteService {
 
     public Map<String, Object> quote(Dtos.QuoteRequest req) {
         Common.Context ctx = RequestContext.get();
-        if (!limiter.allow("quote:" + ctx.getUserId(), quoteLimit, 60_000L)) {
-            Map<String, Object> params = new HashMap<>();
-            params.put("retryAfterMs", 60_000L);
-            throw new BizException(ErrorCode.RATE_LIMITED, params);
-        }
+        // 参数校验放在限流之前：明显非法的请求（日期倒置、人数越界）不消耗配额，
+        // 否则用户把参数填错几次就把额度打光，之后的正常询价会被误判为刷单。
         if (req.checkInAt() >= req.checkOutAt()) {
             throw BizException.of(ErrorCode.INVALID_PARAM, "field", "checkOutAt");
         }
         if (req.guestCount() < 1 || req.guestCount() > 20) {
             throw BizException.of(ErrorCode.INVALID_PARAM, "field", "guestCount");
         }
-        if (req.displayCurrency() == null || req.displayCurrency().length() != 3) {
-            throw BizException.of(ErrorCode.INVALID_PARAM, "field", "displayCurrency");
+        // 校验通过后再计额度：询价会落 quotes 快照，属于有写入的真实资源消耗。
+        if (!limiter.allow("quote:" + ctx.getUserId(), quoteLimit, 60_000L)) {
+            Map<String, Object> params = new HashMap<>();
+            params.put("retryAfterMs", 60_000L);
+            throw new BizException(ErrorCode.RATE_LIMITED, params);
         }
 
         long now = System.currentTimeMillis();
@@ -80,8 +77,6 @@ public class QuoteService {
         long taxMinor = hotel.getTaxPerNightMinor() * nights;
         long totalMinor = roomMinor + taxMinor;
 
-        Model.FxRate rate = fx.getRate(req.displayCurrency(), now);
-
         Model.CancelPolicy policy = repo.findPolicy("cp_8821", 3);
         if (policy == null) throw new BizException(ErrorCode.DOWNSTREAM_UNAVAILABLE);
         policy.setRules(policyEngine.parseRules(policy.getRulesJson()));
@@ -92,7 +87,7 @@ public class QuoteService {
 
         long expireAt = now + holdTtlMinutes * 60_000L;
         String holdToken = inventory.hold(req.hotelId(), req.roomTypeId(), req.guestCount(), expireAt);
-        Model.Quote q = buildQuote(req, ctx, totalMinor, rate, policy, termsVersion, holdToken, expireAt, now);
+        Model.Quote q = buildQuote(req, ctx, totalMinor, policy, termsVersion, holdToken, expireAt, now);
         try {
             tx.executeWithoutResult(status -> repo.insertQuote(q));
         } catch (RuntimeException e) {
@@ -114,8 +109,9 @@ public class QuoteService {
         return data;
     }
 
-    private Model.Quote buildQuote(Dtos.QuoteRequest req, Common.Context ctx, long totalMinor, Model.FxRate rate,
-                                   Model.CancelPolicy policy, String termsVersion, String holdToken, long expireAt, long now) {
+    private Model.Quote buildQuote(Dtos.QuoteRequest req, Common.Context ctx, long totalMinor,
+                                   Model.CancelPolicy policy, String termsVersion,
+                                   String holdToken, long expireAt, long now) {
         Model.Quote q = new Model.Quote();
         q.setQuoteId(Ids.uuid("q"));
         q.setUserId(ctx.getUserId());
@@ -124,12 +120,7 @@ public class QuoteService {
         q.setCheckInAt(req.checkInAt());
         q.setCheckOutAt(req.checkOutAt());
         q.setGuestCount(req.guestCount());
-        q.setDisplayCurrency(req.displayCurrency());
         q.setTotalMinor(totalMinor);
-        q.setCurrency("CNY");
-        q.setRateId(rate.getRateId());
-        q.setRate(rate.getRate());
-        q.setLockedAt(rate.getLockedAt());
         q.setExpireAt(expireAt);
         q.setHoldToken(holdToken);
         q.setPolicyId(policy.getPolicyId());
@@ -155,11 +146,6 @@ public class QuoteService {
     private Map<String, Object> amountMap(Model.Quote q, long roomMinor, long taxMinor) {
         Map<String, Object> root = new HashMap<>();
         root.put("total", new Model.MoneyAmount(q.getTotalMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(Money.exchange(q.getTotalMinor(), q.getRate()), q.getDisplayCurrency());
-        display.setFxRateId(q.getRateId());
-        display.setRate(q.getRate());
-        display.setLockedAt(q.getLockedAt());
-        root.put("display", display);
         List<Map<String, Object>> items = new ArrayList<>();
         Map<String, Object> room = new HashMap<>();
         room.put("itemType", "ROOM");

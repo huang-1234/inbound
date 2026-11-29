@@ -49,12 +49,7 @@ public class DetailService {
         stay.put("displayTimezone", o.getDisplayTz());
 
         Map<String, Object> amounts = new HashMap<>();
-        amounts.put("total", new Model.MoneyAmount(o.getTotalAmountMinor(), o.getTotalCurrency()));
-        Model.MoneyAmount display = new Model.MoneyAmount(o.getPayAmountMinor(), o.getDisplayCurrency());
-        display.setFxRateId(o.getFxRateId());
-        display.setRate(o.getFxRate());
-        display.setLockedAt(o.getFxLockedAt());
-        amounts.put("display", display);
+        amounts.put("total", new Model.MoneyAmount(o.getTotalAmountMinor(), "CNY"));
         amounts.put("items", repo.findAmounts(o.getId()));
 
         Map<String, Object> data = new HashMap<>();
@@ -136,10 +131,6 @@ public class DetailService {
         m.put("refundNo", refund.getRefundNo());
         m.put("refundStatus", refund.getStatus());
         m.put("refundCny", new Model.MoneyAmount(refund.getRefundCnyMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(refund.getRefundDisplayMinor(), refund.getDisplayCurrency());
-        display.setFxRateId(refund.getFxRateId());
-        m.put("refundDisplay", display);
-        m.put("fxMode", refund.getFxMode());
         return new RefundBlock(m, false);
     }
 

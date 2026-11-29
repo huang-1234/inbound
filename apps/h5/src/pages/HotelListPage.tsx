@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { T } from '../i18n/translateAdapter'
 import { usePageQuery } from '../pageQuery'
 import { useDisplay } from '../api/display'
@@ -47,7 +47,6 @@ export function HotelListPage() {
   const checkInAt = Number(query.checkInAt) || Date.now() + DAY
   const checkOutAt = Number(query.checkOutAt) || checkInAt + DAY
   const guestCount = Math.max(1, Number(query.guestCount) || 1)
-  const displayCurrency = query.displayCurrency || 'CNY'
 
   const filters = useMemo<HotelListFilters>(
     () => ({ zone: zones, star: stars, price, score, keyword, sort }),
@@ -55,16 +54,31 @@ export function HotelListPage() {
   )
 
   const list = useHotels(checkInAt, checkOutAt, filters)
-  const nights = list.data?.nights ?? Math.max(1, Math.round((checkOutAt - checkInAt) / DAY))
+  const nights = list.nights ?? Math.max(1, Math.round((checkOutAt - checkInAt) / DAY))
   const checkIn = parts(checkInAt, tz).date
   const checkOut = parts(checkOutAt, tz).date
   // 排序、筛选、计数都由服务端完成，前端只负责渲染，不再本地 sort
-  const hotels = list.data?.items ?? []
-  const groups = list.data?.filters ?? []
-  const totalCount = list.data?.totalCount ?? hotels.length
+  const hotels = list.items
+  const groups = list.filters
+  const totalCount = list.totalCount
 
   const summary = { checkIn, checkOut, nights, guests: guestCount }
   const hasFilter = zones.length > 0 || stars.length > 0 || price !== null || score !== null || keyword !== null
+
+  // 触底加载：哨兵进入视口即拉下一页；hasMore / isFetchingNextPage 由 react-query 给，
+  // 不自己维护分页游标，避免和 queryKey 里的筛选条件打架。
+  const sentinelRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    const node = sentinelRef.current
+    if (!node || !list.hasMore) return
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && !list.isFetchingNextPage) {
+        void list.fetchNextPage()
+      }
+    }, { rootMargin: '200px' })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [list.hasMore, list.isFetchingNextPage, list.fetchNextPage])
 
   const clearFilters = () => {
     setZones([])
@@ -285,13 +299,24 @@ export function HotelListPage() {
                       checkInAt,
                       checkOutAt,
                       guestCount,
-                      displayCurrency,
                     })}
                   >
                     <T id="BTN_BOOK_HOTEL" />
                   </Button>
                 </article>
               ))}
+              {/* 触底哨兵：进入视口即加载下一页；加载中与到底都给出明确反馈 */}
+              <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+              {list.isFetchingNextPage && (
+                <p className={styles.loadingMore}>
+                  <T id="HOTEL_LIST_LOADING_MORE" />
+                </p>
+              )}
+              {!list.hasMore && hotels.length > 0 && (
+                <p className={styles.listEnd}>
+                  <T id="HOTEL_LIST_END" />
+                </p>
+              )}
             </section>
           )}
         </>

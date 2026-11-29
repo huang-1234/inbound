@@ -99,8 +99,7 @@ public class OutboxProcessor {
         }
         if (!"PROCESSING".equals(refund.getStatus())) return;
 
-        boolean accepted = refundGateway.request(refund.getRefundNo(), refund.getPayAmountMinor(),
-                refund.getPayCurrency());
+        boolean accepted = refundGateway.request(refund.getRefundNo(), refund.getRefundCnyMinor());
         if (!accepted) {
             if (attempts + 1 >= MAX_ATTEMPTS) {
                 markRefundFailed(refund, at);

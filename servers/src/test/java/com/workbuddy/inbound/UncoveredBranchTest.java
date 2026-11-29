@@ -7,6 +7,7 @@ import com.workbuddy.inbound.common.Common.ErrorCode;
 import com.workbuddy.inbound.common.PaySignature;
 import com.workbuddy.inbound.gateway.Gateways;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +72,20 @@ class UncoveredBranchTest {
 
     @Autowired
     private JdbcTemplate jdbc;
+
+    /**
+     * 每个用例前重建两个 latch。
+     *
+     * <p>{@link CountDownLatch} 一旦归零就不可复位，而 {@code @AfterEach} 会无条件
+     * {@code release.countDown()}。若复用同一实例，后续用例里「首单卡在风控」这个前提不再成立——
+     * 首单会直接跑完，第二个请求读到已完成记录返回 200，用例随机失败。
+     */
+    @BeforeEach
+    void resetRiskLatches() {
+        SlowRiskConfig.armed.set(false);
+        SlowRiskConfig.entered = new CountDownLatch(1);
+        SlowRiskConfig.release = new CountDownLatch(1);
+    }
 
     @AfterEach
     void resetRiskGateway() {
@@ -241,7 +256,6 @@ class UncoveredBranchTest {
         assertEquals("CANCELLING", cancelled.get("orderStatus").asText());
         assertEquals(56_800L, cancelled.get("penalty").get("amount").asLong());
         assertEquals(66_656L, cancelled.get("refundCny").get("amount").asLong());
-        assertEquals(usd(66_656L), cancelled.get("refundDisplay").get("amount").asLong());
     }
 
     // ------------------------------------------------------------ helpers
@@ -250,8 +264,9 @@ class UncoveredBranchTest {
     @TestConfiguration
     static class SlowRiskConfig {
         static final AtomicBoolean armed = new AtomicBoolean(false);
-        static final CountDownLatch entered = new CountDownLatch(1);
-        static final CountDownLatch release = new CountDownLatch(1);
+        // 非 final：每个用例前由 resetRiskLatches() 重建，见该方法注释
+        static volatile CountDownLatch entered = new CountDownLatch(1);
+        static volatile CountDownLatch release = new CountDownLatch(1);
 
         @Bean
         @Primary

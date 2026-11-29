@@ -1,2 +1,13 @@
 .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-block-end: 10px; }
 .bar label { display: flex; flex: 1 1 160px; flex-direction: column; gap: 4px; font-size: 12px; color: #606670; }
+/* 顶栏语言/时区是纯设置项，用原生 select：体积为 0，移动端直接调起系统 picker。 */
+.bar select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d5d9de;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+/* 路由 chunk 加载中的占位：只占高度不闪布局，避免 Suspense 期间页面跳动。 */
+.loading { min-height: 60vh; }

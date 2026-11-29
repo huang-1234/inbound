@@ -63,6 +63,11 @@
 
 .list { display: flex; flex-direction: column; gap: 12px; }
 
+/* 触底哨兵：本身不可见，进入视口即触发加载下一页 */
+.sentinel { height: 1px; }
+.loadingMore { padding: 16px 0; text-align: center; color: #7a869c; font-size: 13px; }
+.listEnd { padding: 16px 0; text-align: center; color: #a0a6ae; font-size: 12px; }
+
 .card {
   display: flex;
   flex-direction: column;

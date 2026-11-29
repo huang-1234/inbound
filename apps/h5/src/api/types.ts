@@ -1,5 +1,5 @@
 import type {
-  AmountItemTypeCode, CancelReasonCode, DescriptionCode, DocTypeCode, FxModeCode,
+  AmountItemTypeCode, CancelReasonCode, DescriptionCode, DocTypeCode,
   OrderStatusCode, PenaltyTypeCode, RefundEtaCode, RefundStatusCode, ServiceHoursCode,
   TimelineEventCode,
 } from '../i18n/codeMap'
@@ -7,12 +7,6 @@ import type {
 export interface Money {
   amount: number
   currency: string
-}
-
-export interface DisplayMoney extends Money {
-  fxRateId?: string
-  rate?: number
-  lockedAt?: number
 }
 
 export interface Envelope<T> {
@@ -66,7 +60,6 @@ export interface QuoteData {
   hotel: HotelInfo
   amounts: {
     total: Money
-    display: DisplayMoney
     items: AmountItem[]
   }
   cancelPolicy: CancelPolicy
@@ -81,7 +74,6 @@ export interface QuoteRequest {
   checkInAt: number
   checkOutAt: number
   guestCount: number
-  displayCurrency: string
 }
 
 export interface GuestInput {
@@ -113,7 +105,6 @@ export interface TermsSnapshot {
 
 export interface CreateOrderRequest {
   quoteId: string
-  displayCurrency: string
   guests: GuestInput[]
   contact: ContactInput
   termsAccepted: TermsAcceptance
@@ -125,7 +116,6 @@ export interface CreateOrderData {
   orderStatus: OrderStatusCode
   payParams?: { channelCode: string; token: string }
   total: Money
-  display: DisplayMoney
   createdAt: number
 }
 
@@ -159,7 +149,6 @@ export interface OrderDetail {
   guests: GuestView[]
   amounts: {
     total: Money
-    display: DisplayMoney
     items: AmountItem[]
   }
   cancelPolicy: CancelPolicy
@@ -177,8 +166,6 @@ export interface CancelPreview {
   isFreeCancel: boolean
   penalty: Money & { penaltyType: PenaltyTypeCode }
   refundCny: Money
-  refundDisplay: DisplayMoney
-  fxMode: FxModeCode
   refundEtaWorkdays: RefundEtaCode
   termsVersion: string
   policyVersion: number
@@ -198,8 +185,6 @@ export interface CancelResult {
   refundStatus: RefundStatusCode
   penalty: Money
   refundCny: Money
-  refundDisplay: DisplayMoney
-  fxMode: FxModeCode
   refundEtaWorkdays: RefundEtaCode
   requestedAt: number
 }
@@ -210,8 +195,6 @@ export interface RefundDetail {
   orderId: string
   refundStatus: RefundStatusCode
   refundCny: Money
-  refundDisplay: DisplayMoney
-  fxMode: FxModeCode
   refundEtaWorkdays: RefundEtaCode
   events: TimelineEvent[]
 }
@@ -282,6 +265,10 @@ export interface HotelList {
   nights: number
   items: HotelSummary[]
   totalCount?: number
+  /** 是否还有下一页：服务端多取一条判断，不额外返回。 */
+  hasMore?: boolean
+  /** 下一页的起始条数，由服务端给出；null 表示没有下一页。前端不自行推算。 */
+  nextOffset?: number | null
   filters?: HotelFilterGroup[]
   appliedFilters?: {
     zone: string[]

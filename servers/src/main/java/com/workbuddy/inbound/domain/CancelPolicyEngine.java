@@ -108,16 +108,15 @@ public class CancelPolicyEngine {
     }
 
     /**
-     * 生成取消试算结果（不落库），四步：
+     * 生成取消试算结果（不落库），三步：
      * <ol>
      *   <li>算截止时间 → 判断是否还在免费窗口（{@code now < deadline}，正好等于截止时刻即算收费区）；</li>
      *   <li>按窗口选规则：免费取 {@code FREE}，否则取罚金最高的一条；</li>
-     *   <li>算罚金与 CNY 退款额，再折出支付币种退款额（<b>罚金先折成支付币种再减</b>，不能拿 CNY 退款额反折）；</li>
-     *   <li>展示币种退款额：与支付币种相同直接复用，否则把 CNY 退款额折一次。</li>
+     *   <li>退款额 = 订单总价 − 罚金（CNY 分），不做任何币种换算。</li>
      * </ol>
      *
      * @param policy 订单下单时锁定的那版取消政策
-     * @param order  订单（提供总价、实付、汇率、币种）
+     * @param order  订单（提供总价）
      * @param now    计算基准时间点；由调用方传入，保证同一次请求内多个计算口径一致
      * @return 试算结果（仅响应，不落库）
      */
@@ -130,8 +129,6 @@ public class CancelPolicyEngine {
 
         long penalty = Math.max(0L, rule.getFeeMinor());   // 规则里配了负数也不能变成“倒贴”
         long refundCny = Money.subtractNonNegative(order.getTotalAmountMinor(), penalty);
-        // 支付币种退款额：罚金先折成支付币种再减，与 Money.refundInPayCurrency 的口径保持一致
-        long refundPay = Money.refundInPayCurrency(order.getPayAmountMinor(), penalty, order.getFxRate());
 
         Model.CancelPreview p = new Model.CancelPreview();
         p.setCalculatedAt(now);
@@ -140,14 +137,6 @@ public class CancelPolicyEngine {
         p.setPenaltyType(rule.getPenaltyType());
         p.setPenaltyMinor(penalty);
         p.setRefundCnyMinor(refundCny);
-        p.setRefundPayMinor(refundPay);
-        p.setPayCurrency(order.getPayCurrency());
-        // 展示币种与支付币种相同则直接复用，否则把 CNY 退款额折成展示币种（除法，见 FxRate 注释）
-        p.setRefundDisplayMinor(order.getDisplayCurrency().equals(order.getPayCurrency())
-                ? refundPay : Money.exchange(refundCny, order.getFxRate()));
-        p.setFxRateId(order.getFxRateId());
-        p.setRate(order.getFxRate());
-        p.setFxMode("ORIGINAL_AMOUNT");   // v1 只支持原币原额退回；RATE_AT_REFUND 需财务确认后才可开
         p.setPolicyVersion(policy.getVersion());
         p.setDeadlineRule(policy.getDeadlineRule());
         return p;
@@ -165,7 +154,7 @@ public class CancelPolicyEngine {
                     Model.PolicyRule zero = new Model.PolicyRule();
                     zero.setPenaltyType("FREE");
                     zero.setFeeMinor(0L);
-                    zero.setFeeCurrency(order.getTotalCurrency());
+                    zero.setFeeCurrency("CNY");
                     return zero;
                 });
     }
@@ -182,7 +171,7 @@ public class CancelPolicyEngine {
                     Model.PolicyRule full = new Model.PolicyRule();
                     full.setPenaltyType("FIXED");
                     full.setFeeMinor(order.getTotalAmountMinor());
-                    full.setFeeCurrency(order.getTotalCurrency());
+                    full.setFeeCurrency("CNY");
                     return full;
                 });
     }

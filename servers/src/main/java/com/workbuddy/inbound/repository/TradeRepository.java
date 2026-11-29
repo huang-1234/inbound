@@ -42,6 +42,51 @@ public class TradeRepository {
         return rows.isEmpty() ? null : rows.get(0);
     }
 
+    /**
+     * 列表页候选集：只返回涉外酒店（入境游场景的硬闸门，与询价阶段的 {@code HOTEL_NOT_ELIGIBLE} 判定一致）。
+     *
+     * <p>筛选、排序与「筛选项计数」都在 {@code HotelQueryService} 内存中完成，原因：
+     * 候选集上限 100 条；而 facet 计数需要对每个选项反复过滤<b>排除自身维度后</b>的集合，
+     * 若走 SQL 就要按选项数发 N 次查询，反而更慢。超过该量级时再改为 SQL 下推 + 单独 facet 接口。
+     */
+    public List<Model.HotelInfo> listEligibleHotels() {
+        return jdbc.query(
+                "SELECT * FROM hotels WHERE accepts_foreign_guest=1 ORDER BY hotel_id ASC LIMIT 100",
+                (rs, n) -> mapHotel(rs));
+    }
+
+    /** 筛选框定义：分组与选项一次取全，按 sort_no 排序，由 service 组装成树。 */
+    public List<Model.HotelFilterGroup> listFilterGroups() {
+        return jdbc.query("SELECT * FROM hotel_filter_groups ORDER BY sort_no",
+                (rs, n) -> {
+                    Model.HotelFilterGroup g = new Model.HotelFilterGroup();
+                    g.setGroupCode(rs.getString("group_code"));
+                    g.setGroupName(rs.getString("group_name"));
+                    g.setGroupNameEn(rs.getString("group_name_en"));
+                    g.setFilterType(rs.getString("filter_type"));
+                    g.setMultiSelect(rs.getInt("multi_select") == 1);
+                    g.setSortNo(rs.getInt("sort_no"));
+                    return g;
+                });
+    }
+
+    public List<Model.HotelFilterOption> listFilterOptions() {
+        return jdbc.query("SELECT * FROM hotel_filter_options ORDER BY group_code, sort_no",
+                (rs, n) -> {
+                    Model.HotelFilterOption o = new Model.HotelFilterOption();
+                    o.setGroupCode(rs.getString("group_code"));
+                    o.setOptionCode(rs.getString("option_code"));
+                    o.setOptionName(rs.getString("option_name"));
+                    o.setOptionNameEn(rs.getString("option_name_en"));
+                    long min = rs.getLong("min_value");
+                    o.setMinValue(rs.wasNull() ? null : min);
+                    long max = rs.getLong("max_value");
+                    o.setMaxValue(rs.wasNull() ? null : max);
+                    o.setSortNo(rs.getInt("sort_no"));
+                    return o;
+                });
+    }
+
     private Model.HotelInfo mapHotel(ResultSet rs) throws SQLException {
         Model.HotelInfo h = new Model.HotelInfo();
         h.setHotelId(rs.getString("hotel_id"));
@@ -56,23 +101,26 @@ public class TradeRepository {
                 ? new ArrayList<>() : Arrays.asList(types.split(",")));
         h.setNightlyMinor(rs.getLong("nightly_minor"));
         h.setTaxPerNightMinor(rs.getLong("tax_per_night_minor"));
-        return h;
-    }
 
-    public Model.FxRate findActiveFxRate(String base, String quote, long now) {
-        List<Model.FxRate> rows = jdbc.query(
-                "SELECT * FROM fx_rates WHERE base_currency=? AND quote_currency=? AND valid_until>? ORDER BY locked_at DESC LIMIT 1",
-                (rs, n) -> {
-                    Model.FxRate r = new Model.FxRate();
-                    r.setRateId(rs.getString("rate_id"));
-                    r.setBase(rs.getString("base_currency"));
-                    r.setQuote(rs.getString("quote_currency"));
-                    r.setRate(rs.getBigDecimal("rate"));
-                    r.setLockedAt(rs.getLong("locked_at"));
-                    r.setValidUntil(rs.getLong("valid_until"));
-                    return r;
-                }, base, quote, now);
-        return rows.isEmpty() ? null : rows.get(0);
+        // 列表页展示位：用 getObject 取 Number 再转，避免 (a) getInt 把 NULL 读成 0 造成「0 星级 / 0 分」假数据，
+        // (b) TINYINT 在 MySQL 驱动下可能是 Byte、H2 下是 Integer，直接强转 Integer 会 ClassCastException
+        Number star = (Number) rs.getObject("star");
+        h.setStar(star == null ? null : star.intValue());
+        h.setScore(rs.getBigDecimal("score"));
+        h.setScoreLabel(rs.getString("score_label"));
+        Number reviewCount = (Number) rs.getObject("review_count");
+        h.setReviewCount(reviewCount == null ? null : reviewCount.intValue());
+        h.setImageUrl(rs.getString("image_url"));
+        h.setPositionDesc(rs.getString("position_desc"));
+        Number deleteTotal = (Number) rs.getObject("delete_total_minor");
+        h.setDeleteTotalMinor(deleteTotal == null ? null : deleteTotal.longValue());
+        h.setCityCode(rs.getString("city_code"));
+        h.setCityName(rs.getString("city_name"));
+        h.setCityNameEn(rs.getString("city_name_en"));
+        h.setZoneCode(rs.getString("zone_code"));
+        h.setZoneName(rs.getString("zone_name"));
+        // 原币溯源列（source_currency / source_nightly_minor）已由 V906 单币种改造删除，不再读取。
+        return h;
     }
 
     public Model.CancelPolicy findPolicy(String policyId, int version) {
@@ -135,13 +183,11 @@ public class TradeRepository {
 
     public void insertQuote(Model.Quote q) {
         jdbc.update("INSERT INTO quotes (quote_id,user_id,hotel_id,room_type_id,check_in_at,check_out_at," +
-                        "guest_count,display_currency,total_minor,currency,rate_id,rate,locked_at,expire_at," +
-                        "hold_token,policy_id,policy_version,terms_version,created_at) " +
-                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        "guest_count,total_minor,expire_at,hold_token,policy_id,policy_version,terms_version,created_at) " +
+                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 q.getQuoteId(), q.getUserId(), q.getHotelId(), q.getRoomTypeId(), q.getCheckInAt(), q.getCheckOutAt(),
-                q.getGuestCount(), q.getDisplayCurrency(), q.getTotalMinor(), q.getCurrency(), q.getRateId(),
-                q.getRate(), q.getLockedAt(), q.getExpireAt(), q.getHoldToken(), q.getPolicyId(), q.getPolicyVersion(),
-                q.getTermsVersion(), q.getCreatedAt());
+                q.getGuestCount(), q.getTotalMinor(), q.getExpireAt(), q.getHoldToken(), q.getPolicyId(),
+                q.getPolicyVersion(), q.getTermsVersion(), q.getCreatedAt());
     }
 
     public Model.Quote findQuote(String quoteId) {
@@ -154,12 +200,7 @@ public class TradeRepository {
             q.setCheckInAt(rs.getLong("check_in_at"));
             q.setCheckOutAt(rs.getLong("check_out_at"));
             q.setGuestCount(rs.getInt("guest_count"));
-            q.setDisplayCurrency(rs.getString("display_currency"));
             q.setTotalMinor(rs.getLong("total_minor"));
-            q.setCurrency(rs.getString("currency"));
-            q.setRateId(rs.getString("rate_id"));
-            q.setRate(rs.getBigDecimal("rate"));
-            q.setLockedAt(rs.getLong("locked_at"));
             q.setExpireAt(rs.getLong("expire_at"));
             q.setHoldToken(rs.getString("hold_token"));
             q.setPolicyId(rs.getString("policy_id"));
@@ -175,15 +216,13 @@ public class TradeRepository {
 
     public void insertOrder(Model.Order o) {
         jdbc.update("INSERT INTO orders (order_no,user_id,hotel_id,room_type_id,status,version,quote_id," +
-                        "check_in_at,check_out_at,hotel_tz,display_tz,display_lang,display_currency,pay_currency," +
-                        "total_amount_minor,total_currency,pay_amount_minor,fx_rate_id,fx_rate,fx_locked_at," +
+                        "check_in_at,check_out_at,hotel_tz,display_tz,display_lang,total_amount_minor," +
                         "terms_version,accepted_lang,cancel_policy_version,created_at,updated_at) " +
-                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 o.getOrderNo(), o.getUserId(), o.getHotelId(), o.getRoomTypeId(), o.getStatus(), o.getVersion(),
                 o.getQuoteId(), o.getCheckInAt(), o.getCheckOutAt(), o.getHotelTz(), o.getDisplayTz(), o.getDisplayLang(),
-                o.getDisplayCurrency(), o.getPayCurrency(), o.getTotalAmountMinor(), o.getTotalCurrency(),
-                o.getPayAmountMinor(), o.getFxRateId(), o.getFxRate(), o.getFxLockedAt(), o.getTermsVersion(),
-                o.getAcceptedLang(), o.getCancelPolicyVersion(), o.getCreatedAt(), o.getUpdatedAt());
+                o.getTotalAmountMinor(), o.getTermsVersion(), o.getAcceptedLang(), o.getCancelPolicyVersion(),
+                o.getCreatedAt(), o.getUpdatedAt());
         Long id = jdbc.queryForObject("SELECT id FROM orders WHERE order_no=?", Long.class, o.getOrderNo());
         o.setId(id == null ? 0L : id);
     }
@@ -253,14 +292,7 @@ public class TradeRepository {
         o.setHotelTz(rs.getString("hotel_tz"));
         o.setDisplayTz(rs.getString("display_tz"));
         o.setDisplayLang(rs.getString("display_lang"));
-        o.setDisplayCurrency(rs.getString("display_currency"));
-        o.setPayCurrency(rs.getString("pay_currency"));
         o.setTotalAmountMinor(rs.getLong("total_amount_minor"));
-        o.setTotalCurrency(rs.getString("total_currency"));
-        o.setPayAmountMinor(rs.getLong("pay_amount_minor"));
-        o.setFxRateId(rs.getString("fx_rate_id"));
-        o.setFxRate(rs.getBigDecimal("fx_rate"));
-        o.setFxLockedAt(rs.getLong("fx_locked_at"));
         o.setTermsVersion(rs.getString("terms_version"));
         o.setAcceptedLang(rs.getString("accepted_lang"));
         o.setCancelPolicyVersion(rs.getInt("cancel_policy_version"));
@@ -317,19 +349,20 @@ public class TradeRepository {
         }, orderId);
     }
 
-    public void insertAmount(long orderId, String itemType, long amount, String currency, String rateId, String descCode) {
-        jdbc.update("INSERT INTO order_amounts (order_id,item_type,amount_minor,currency,fx_rate_id,description_code) VALUES (?,?,?,?,?,?)",
-                orderId, itemType, amount, currency, rateId, descCode);
+    /** 金额明细：只记 CNY 分，不存币种与汇率（本服务单币种）。 */
+    public void insertAmount(long orderId, String itemType, long amount, String descCode) {
+        jdbc.update("INSERT INTO order_amounts (order_id,item_type,amount_minor,description_code) VALUES (?,?,?,?)",
+                orderId, itemType, amount, descCode);
     }
 
     public List<Map<String, Object>> findAmounts(long orderId) {
-        // 只暴露契约 §2.4 定义的四个字段，汇率信息由 amounts.display 承载；字段名手工装配防大小写折叠。
-        return jdbc.query("SELECT item_type, amount_minor, currency, description_code FROM order_amounts " +
+        // 只暴露契约 §2.4 定义的四个字段；币种恒为 CNY，不再从列里读（列已随迁移删除）。
+        return jdbc.query("SELECT item_type, amount_minor, description_code FROM order_amounts " +
                 "WHERE order_id=? ORDER BY id", (rs, n) -> {
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("itemType", rs.getString("item_type"));
             row.put("amount", rs.getLong("amount_minor"));
-            row.put("currency", rs.getString("currency"));
+            row.put("currency", "CNY");
             row.put("descriptionCode", rs.getString("description_code"));
             return row;
         }, orderId);
@@ -381,9 +414,10 @@ public class TradeRepository {
 
     // ---------- payments / refunds / outbox ----------
 
-    public void insertPayment(String payNo, String orderNo, long amount, String currency, long paidAt, String rawJson) {
-        jdbc.update("INSERT INTO payments (pay_no,order_no,amount_minor,currency,paid_at,raw_callback_json,created_at) VALUES (?,?,?,?,?,?,?)",
-                payNo, orderNo, amount, currency, paidAt, rawJson, System.currentTimeMillis());
+    /** 支付留证：本服务单币种（CNY 分），不再落币种列。 */
+    public void insertPayment(String payNo, String orderNo, long amount, long paidAt, String rawJson) {
+        jdbc.update("INSERT INTO payments (pay_no,order_no,amount_minor,paid_at,raw_callback_json,created_at) VALUES (?,?,?,?,?,?)",
+                payNo, orderNo, amount, paidAt, rawJson, System.currentTimeMillis());
     }
 
     public Map<String, Object> findPayment(String payNo) {
@@ -393,13 +427,10 @@ public class TradeRepository {
 
     public void insertRefund(Model.Refund r) {
         jdbc.update("INSERT INTO refunds (refund_no,order_id,user_id,status,version,penalty_minor,refund_cny_minor," +
-                        "refund_display_minor,display_currency,pay_amount_minor,pay_currency,fx_rate_id,fx_mode," +
                         "cancel_reason_code,requested_at,updated_at) " +
-                        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        "VALUES (?,?,?,?,?,?,?,?,?,?)",
                 r.getRefundNo(), r.getOrderId(), r.getUserId(), r.getStatus(), r.getVersion(), r.getPenaltyMinor(),
-                r.getRefundCnyMinor(), r.getRefundDisplayMinor(), r.getDisplayCurrency(), r.getPayAmountMinor(),
-                r.getPayCurrency(), r.getFxRateId(), r.getFxMode(), r.getCancelReasonCode(), r.getRequestedAt(),
-                r.getUpdatedAt());
+                r.getRefundCnyMinor(), r.getCancelReasonCode(), r.getRequestedAt(), r.getUpdatedAt());
         Long id = jdbc.queryForObject("SELECT id FROM refunds WHERE refund_no=?", Long.class, r.getRefundNo());
         r.setId(id == null ? 0L : id);
     }
@@ -443,12 +474,6 @@ public class TradeRepository {
         r.setVersion(rs.getInt("version"));
         r.setPenaltyMinor(rs.getLong("penalty_minor"));
         r.setRefundCnyMinor(rs.getLong("refund_cny_minor"));
-        r.setRefundDisplayMinor(rs.getLong("refund_display_minor"));
-        r.setDisplayCurrency(rs.getString("display_currency"));
-        r.setPayAmountMinor(rs.getLong("pay_amount_minor"));
-        r.setPayCurrency(rs.getString("pay_currency"));
-        r.setFxRateId(rs.getString("fx_rate_id"));
-        r.setFxMode(rs.getString("fx_mode"));
         r.setCancelReasonCode(rs.getString("cancel_reason_code"));
         r.setRequestedAt(rs.getLong("requested_at"));
         r.setUpdatedAt(rs.getLong("updated_at"));

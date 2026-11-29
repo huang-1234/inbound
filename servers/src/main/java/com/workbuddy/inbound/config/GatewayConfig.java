@@ -20,11 +20,6 @@ public class GatewayConfig {
     }
 
     @Bean
-    public Gateways.FxGateway fxGateway(TradeRepository repo) {
-        return new Gateways.DbFxGateway(repo);
-    }
-
-    @Bean
     public Gateways.InventoryGateway inventoryGateway() {
         return new Gateways.InMemoryInventoryGateway();
     }

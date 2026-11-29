@@ -6,6 +6,7 @@ import com.workbuddy.inbound.common.PaySignature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -61,6 +62,10 @@ class ApiContractConformanceTest {
     @Autowired
     private MockMvc mvc;
 
+    /** 询价配额：跟随 app.quote-limit-per-minute，测试不再写死次数，避免配置调整后测试失真。 */
+    @Value("${app.quote-limit-per-minute:20}")
+    private int quoteLimit;
+
     // ---------------------------------------------------------------- 询价
 
     @Test
@@ -88,14 +93,9 @@ class ApiContractConformanceTest {
         assertTrue(hotel.get("phoneIntl").asText().startsWith("+86"));
 
         JsonNode amounts = d.get("amounts");
-        assertFields(amounts, "total", "display", "items");
+        assertFields(amounts, "total", "items");
         assertFields(amounts.get("total"), "amount", "currency");
-        assertFields(amounts.get("display"), "amount", "currency", "fxRateId", "rate", "lockedAt");
         assertMoney(amounts.get("total"), 123_456L, "CNY");
-        assertMoney(amounts.get("display"), usd(123_456L), "USD");
-        assertEquals("fx_001", amounts.get("display").get("fxRateId").asText());
-        assertEquals(7.21, amounts.get("display").get("rate").asDouble(), 1e-9);
-        assertEquals(1764000000000L, amounts.get("display").get("lockedAt").asLong());
 
         JsonNode items = amounts.get("items");
         assertEquals(2, items.size());
@@ -155,8 +155,6 @@ class ApiContractConformanceTest {
                 400, "INVALID_PARAM", "field", "guestCount");
         assertError(postQuote(user(), quoteJson("88210031", "55201", in, out, 21, "USD")),
                 400, "INVALID_PARAM", "field", "guestCount");
-        assertError(postQuote(user(), quoteJson("88210031", "55201", in, out, 1, "US")),
-                400, "INVALID_PARAM", "field", "displayCurrency");
 
         // 供给查不到按下游不可用处理，不能当成参数错误或 500。
         assertError(postQuote(user(), quoteJson("00000000", "55201", in, out, 1, "USD")),
@@ -166,9 +164,7 @@ class ApiContractConformanceTest {
         assertError(postQuote(user(), quoteJson("88210032", "55201", in, out, 1, "USD")),
                 400, "HOTEL_NOT_ELIGIBLE", null, null);
 
-        // 展示币种无可用汇率时阻断并提示，不静默降级。
-        assertError(postQuote(user(), quoteJson("88210031", "55201", in, out, 1, "EUR")),
-                503, "FX_RATE_UNAVAILABLE", null, null);
+        // v2.0 起移除多币种：请求里的 displayCurrency 字段会被忽略（DTO 无此字段），不再有 503。
 
         // 公共头部
         MvcResult noAuth = mvc.perform(post("/api/v1/orders/quotes")
@@ -206,13 +202,52 @@ class ApiContractConformanceTest {
     }
 
     @Test
-    @DisplayName("POST /orders/quotes 同一用户超过 3 次/分钟返回 429 RATE_LIMITED")
+    @DisplayName("POST /orders/quotes 同一用户超过每分钟配额返回 429 RATE_LIMITED")
     void quoteIsRateLimitedPerUser() throws Exception {
         long u = user();
-        for (int i = 0; i < 3; i++) quoteData(u);
+        for (int i = 0; i < quoteLimit; i++) quoteData(u);
         MvcResult limited = postQuote(u, quoteJson("88210031", "55201", checkIn(), checkOut(), 1, "USD"));
         assertError(limited, 429, "RATE_LIMITED", null, null);
         assertEquals(60_000L, M().readTree(body(limited)).get("params").get("retryAfterMs").asLong());
+    }
+
+    @Test
+    @DisplayName("非法参数不消耗询价配额：连续填错不会把正常询价挡在 429 之外")
+    void invalidQuoteDoesNotConsumeQuota() throws Exception {
+        long u = user();
+        // 日期倒置连发「配额」次：全部 400，且这几次都不应计入额度
+        for (int i = 0; i < quoteLimit + 5; i++) {
+            MvcResult bad = postQuote(u, quoteJson("88210031", "55201", checkOut(), checkIn(), 1, "USD"));
+            assertError(bad, 400, "INVALID_PARAM", "field", "checkOutAt");
+        }
+        // 配额仍然完整可用
+        quoteData(u);
+    }
+
+    /**
+     * v2.0 单币种回归：无论请求里带不带 displayCurrency（DTO 已无此字段，会被忽略），
+     * 询价都必须成功且响应里只有 CNY 金额，不存在 display 对象与汇率字段。
+     *
+     * <p>回归背景：列表页默认把 displayCurrency=CNY 带到提单页，而 fx_rates 只存「CNY→外币」，
+     * 导致列表页点「去预订」后询价一律 503 FX_RATE_UNAVAILABLE。
+     */
+    @Test
+    @DisplayName("CNY 询价不再有 display/汇率字段；携带 displayCurrency 也不报错")
+    void quoteIsCnyOnlyAndIgnoresCurrencyField() throws Exception {
+        long u = user();
+        MvcResult withCurrency = postQuote(u, quoteJson("88210031", "55201", checkIn(), checkOut(), 1, "CNY"));
+        assertEquals(200, withCurrency.getResponse().getStatus(), body(withCurrency));
+
+        JsonNode amounts = M().readTree(body(withCurrency)).get("data").get("amounts");
+        assertEquals("CNY", amounts.get("total").get("currency").asText());
+        assertFalse(amounts.has("display"), "单币种下不存在 display 金额");
+        assertFalse(amounts.has("rate"), "单币种下不存在汇率字段");
+
+        // 即使前端继续传 displayCurrency（旧版本兼容），也只是被忽略，询价不受影响
+        MvcResult legacy = postQuote(u, quoteJson("88210031", "55201", checkIn(), checkOut(), 1, "USD"));
+        assertEquals(200, legacy.getResponse().getStatus(), body(legacy));
+        assertEquals(amounts.get("total").get("amount").asLong(),
+                M().readTree(body(legacy)).get("data").get("amounts").get("total").get("amount").asLong());
     }
 
     // ---------------------------------------------------------------- 创建订单
@@ -224,7 +259,7 @@ class ApiContractConformanceTest {
         String quoteId = quoteData(u).get("quoteId").asText();
         JsonNode d = createData(u, quoteId, "conf-create-1");
 
-        assertFields(d, "orderId", "orderNo", "orderStatus", "payParams", "total", "display",
+        assertFields(d, "orderId", "orderNo", "orderStatus", "payParams", "total",
                 "createdAt", "serverTime");
         assertTrue(d.get("orderId").isTextual());
         assertTrue(d.get("orderId").asText().matches("\\d+"));
@@ -234,10 +269,7 @@ class ApiContractConformanceTest {
         assertEquals("CARD_3DS", d.get("payParams").get("channelCode").asText());
         assertEquals("pay_tok_" + d.get("orderNo").asText(), d.get("payParams").get("token").asText());
         assertFields(d.get("total"), "amount", "currency");
-        assertFields(d.get("display"), "amount", "currency", "fxRateId");
         assertMoney(d.get("total"), 123_456L, "CNY");
-        assertMoney(d.get("display"), usd(123_456L), "USD");
-        assertEquals("fx_001", d.get("display").get("fxRateId").asText());
         assertTrue(d.get("createdAt").asLong() > 0);
         assertTrue(d.get("serverTime").asLong() > 0);
         assertNoDisplayCopy(d);
@@ -258,12 +290,12 @@ class ApiContractConformanceTest {
         MvcResult conflict = mvc.perform(authed(post("/api/v1/orders"), u)
                         .header("X-Idempotency-Key", "conf-idem-1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(createJson(quoteId, DEFAULT_GUEST, termsJson(), "EUR")))
+                        .content(createJson("another-quote", DEFAULT_GUEST, termsJson(), null)))
                 .andReturn();
         assertError(conflict, 409, "IDEMPOTENCY_CONFLICT", null, null);
 
         MvcResult missingKey = mvc.perform(authed(post("/api/v1/orders"), u)
-                        .contentType(MediaType.APPLICATION_JSON).content(createJson(quoteId, DEFAULT_GUEST, termsJson(), "USD")))
+                        .contentType(MediaType.APPLICATION_JSON).content(createJson(quoteId, DEFAULT_GUEST, termsJson(), null)))
                 .andReturn();
         assertError(missingKey, 400, "INVALID_PARAM", "field", "X-Idempotency-Key");
 
@@ -281,8 +313,6 @@ class ApiContractConformanceTest {
 
         assertError(postCreate(u, key + "-q", createJson(null, DEFAULT_GUEST, termsJson(), "USD")),
                 400, "INVALID_PARAM", "field", "quoteId");
-        assertError(postCreate(u, key + "-c", createJson(quoteId, DEFAULT_GUEST, termsJson(), "EUR")),
-                400, "INVALID_PARAM", "field", "displayCurrency");
         assertError(postCreate(u, key + "-g0", createJson(quoteId, null, termsJson(), "USD")),
                 400, "INVALID_PARAM", "field", "guests");
         assertError(postCreate(u, key + "-t", createJson(quoteId, DEFAULT_GUEST, null, "USD")),
@@ -373,9 +403,8 @@ class ApiContractConformanceTest {
         assertEquals("E12****78", guest.get("docNoMask").asText());
         assertEquals("US", guest.get("nationality").asText());
 
-        assertFields(d.get("amounts"), "total", "display", "items");
+        assertFields(d.get("amounts"), "total", "items");
         assertMoney(d.get("amounts").get("total"), 123_456L, "CNY");
-        assertMoney(d.get("amounts").get("display"), usd(123_456L), "USD");
         assertEquals(2, d.get("amounts").get("items").size());
         for (JsonNode item : d.get("amounts").get("items")) {
             assertFields(item, "itemType", "amount", "currency", "descriptionCode");
@@ -506,7 +535,7 @@ class ApiContractConformanceTest {
         // 试算
         JsonNode preview = data(getJson("/api/v1/orders/" + orderId + "/cancel-preview", u));
         assertFields(preview, "orderId", "calculatedAt", "freeCancelDeadlineAt", "isFreeCancel",
-                "penalty", "refundCny", "refundDisplay", "fxMode", "refundEtaWorkdays",
+                "penalty", "refundCny", "refundEtaWorkdays",
                 "termsVersion", "policyVersion");
         assertEquals(orderId, preview.get("orderId").asText());
         assertTrue(preview.get("isFreeCancel").asBoolean());
@@ -515,9 +544,6 @@ class ApiContractConformanceTest {
         assertEquals(0L, preview.get("penalty").get("amount").asLong());
         assertEquals("CNY", preview.get("penalty").get("currency").asText());
         assertMoney(preview.get("refundCny"), 123_456L, "CNY");
-        assertMoney(preview.get("refundDisplay"), usd(123_456L), "USD");
-        assertEquals("fx_001", preview.get("refundDisplay").get("fxRateId").asText());
-        assertEquals("ORIGINAL_AMOUNT", preview.get("fxMode").asText());
         assertEquals("7_15", preview.get("refundEtaWorkdays").asText());
         assertEquals("cn-2026-11-01", preview.get("termsVersion").asText());
         assertEquals(3, preview.get("policyVersion").asInt());
@@ -544,14 +570,13 @@ class ApiContractConformanceTest {
                 + "\"currency\":\"CNY\"},\"termsAccepted\":{\"version\":\"cn-2026-11-01\",\"lang\":\"en-US\"}}";
         JsonNode cancelled = data(postCancel(u, orderId, "conf-cancel-ok", cancelBody));
         assertFields(cancelled, "orderId", "orderStatus", "refundId", "refundNo", "refundStatus",
-                "penalty", "refundCny", "refundDisplay", "fxMode", "refundEtaWorkdays",
+                "penalty", "refundCny", "refundEtaWorkdays",
                 "requestedAt", "serverTime");
         assertEquals("CANCELLING", cancelled.get("orderStatus").asText());
         assertTrue(cancelled.get("refundId").isTextual());
         assertTrue(REFUND_NO.matcher(cancelled.get("refundNo").asText()).matches());
         assertEquals("INIT", cancelled.get("refundStatus").asText());
         assertMoney(cancelled.get("refundCny"), 123_456L, "CNY");
-        assertMoney(cancelled.get("refundDisplay"), usd(123_456L), "USD");
         assertTrue(cancelled.get("requestedAt").asLong() > 0);
         String refundId = cancelled.get("refundId").asText();
 
@@ -571,13 +596,11 @@ class ApiContractConformanceTest {
         assertTrue(ETAG.matcher(etag).matches());
         JsonNode refund = M().readTree(body(refundResult)).get("data");
         assertFields(refund, "refundId", "refundNo", "orderId", "refundStatus", "refundCny",
-                "refundDisplay", "fxMode", "refundEtaWorkdays", "events", "serverTime");
+                "refundEtaWorkdays", "events", "serverTime");
         assertEquals(refundId, refund.get("refundId").asText());
         assertEquals(orderId, refund.get("orderId").asText());
         assertEquals("INIT", refund.get("refundStatus").asText());
         assertMoney(refund.get("refundCny"), 123_456L, "CNY");
-        assertMoney(refund.get("refundDisplay"), usd(123_456L), "USD");
-        assertEquals("ORIGINAL_AMOUNT", refund.get("fxMode").asText());
         assertEquals("7_15", refund.get("refundEtaWorkdays").asText());
         assertFalse(refund.get("events").isEmpty());
         for (JsonNode event : refund.get("events")) assertFields(event, "eventCode", "at", "params");
@@ -598,12 +621,10 @@ class ApiContractConformanceTest {
         assertFalse(afterCancel.get("refundUnavailable").asBoolean());
         JsonNode refundBlock = afterCancel.get("refund");
         assertTrue(refundBlock.isObject());
-        assertFields(refundBlock, "refundId", "refundNo", "refundStatus", "refundCny", "refundDisplay", "fxMode");
+        assertFields(refundBlock, "refundId", "refundNo", "refundStatus", "refundCny");
         assertEquals(refundId, refundBlock.get("refundId").asText());
         assertEquals("INIT", refundBlock.get("refundStatus").asText());
         assertMoney(refundBlock.get("refundCny"), 123_456L, "CNY");
-        assertMoney(refundBlock.get("refundDisplay"), usd(123_456L), "USD");
-        assertEquals("ORIGINAL_AMOUNT", refundBlock.get("fxMode").asText());
     }
 
     // ---------------------------------------------------------------- 条款
@@ -837,11 +858,7 @@ class ApiContractConformanceTest {
     private void assertListOrderFields(JsonNode item) {
         assertEquals(123_456L, item.get("total").get("amount").asLong());
         assertEquals("CNY", item.get("total").get("currency").asText());
-        assertEquals(usd(123_456L), item.get("display").get("amount").asLong());
-        assertEquals("USD", item.get("display").get("currency").asText());
-        assertEquals("fx_001", item.get("display").get("fxRateId").asText());
-        assertTrue(item.get("display").get("rate").asDouble() > 0);
-        assertTrue(item.get("display").get("lockedAt").asLong() > 0);
+
         assertEquals("88210031", item.get("hotel").get("hotelId").asText());
         assertEquals("The Peninsula Beijing", item.get("hotel").get("nameEn").asText());
         assertFalse(item.get("hotel").get("nameOriginal").asText().isBlank());

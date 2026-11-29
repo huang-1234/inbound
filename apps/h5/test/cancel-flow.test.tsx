@@ -18,8 +18,6 @@ const mocks = vi.hoisted(() => ({
     isFreeCancel: false,
     penalty: { amount: 56800, currency: 'CNY', penaltyType: 'FIXED' },
     refundCny: { amount: 66656, currency: 'CNY' },
-    refundDisplay: { amount: 9242, currency: 'USD', fxRateId: 'fx_001' },
-    fxMode: 'ORIGINAL_AMOUNT',
     refundEtaWorkdays: '7_15',
     termsVersion: 'cn-2026-11-01',
     policyVersion: 3,
@@ -50,14 +48,14 @@ function renderPage() {
 }
 
 describe('取消链路', () => {
-  it('二次确认包含不可恢复、到账周期与退款币种规则', () => {
+  // 单币种改造（契约 8.9）后不再有「退款币种规则」：后端已删 fx_mode 列，只展示不可恢复提示与到账周期。
+  it('二次确认包含不可恢复提示与到账周期', () => {
     renderPage()
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: '取消订单' }))
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveTextContent('取消后不可恢复')
     expect(dialog).toHaveTextContent('7 至 15 个工作日')
-    expect(dialog).toHaveTextContent('原支付币种同额原路退回')
   })
 
   it('PENALTY_CHANGED 中断流程回试算页，不自动重试提交', async () => {

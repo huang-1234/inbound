@@ -21,7 +21,24 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../src/api/hotels', () => ({
   useHotels: (...args: unknown[]) => {
     mocks.lastArgs = args
-    return mocks.state
+    // useHotels 现在返回扁平结构（items/totalCount/filters/hasMore），
+    // 这里把旧形态的 data 摊平成新形态，测试断言不用跟着改。
+    const state = mocks.state as {
+      isPending: boolean
+      error: unknown
+      data?: { items?: unknown[]; totalCount?: number; filters?: unknown[]; hasMore?: boolean; nights?: number }
+      refetch: () => void
+    }
+    return {
+      ...state,
+      items: state.data?.items ?? [],
+      totalCount: state.data?.totalCount ?? state.data?.items?.length ?? 0,
+      filters: state.data?.filters ?? [],
+      hasMore: state.data?.hasMore ?? false,
+      nights: state.data?.nights,
+      isFetchingNextPage: false,
+      fetchNextPage: vi.fn(),
+    }
   },
 }))
 

@@ -68,7 +68,6 @@ class CancelPolicyEngineTest {
         assertFalse(preview.isFreeCancel());
         assertEquals(1006L, preview.getPenaltyMinor());
         assertEquals(0L, preview.getRefundCnyMinor());
-        assertEquals(0L, preview.getRefundPayMinor());
     }
 
     @Test
@@ -81,21 +80,7 @@ class CancelPolicyEngineTest {
 
         assertTrue(preview.isFreeCancel());
         assertEquals(0L, preview.getPenaltyMinor());
-        assertEquals(17120L, preview.getRefundPayMinor());
         assertEquals(123456L, preview.getRefundCnyMinor());
-    }
-
-    /** 退款额先折算罚金再从实付额扣减，与「先算 CNY 退款额再折算」在舍入上会差 1 分。 */
-    @Test
-    void refundIsComputedInPayCurrencyAfterPenaltyConversion() {
-        Model.CancelPolicy policy = policy(504L);
-        Model.Order order = order(1006L, 101L, new BigDecimal("10"));
-
-        Model.CancelPreview preview = engine.preview(policy, order, Long.MAX_VALUE);
-
-        assertEquals(504L, preview.getPenaltyMinor());
-        assertEquals(51L, preview.getRefundPayMinor());
-        assertEquals(502L, preview.getRefundCnyMinor());
     }
 
     @Test
@@ -135,16 +120,11 @@ class CancelPolicyEngineTest {
     }
 
     private Model.Order order(long totalMinor, long payAmountMinor, BigDecimal rate) {
+        // payAmountMinor / rate 参数保留只为少改调用点；单币种后引擎不再读取它们
         Model.Order order = new Model.Order();
         order.setId(1L);
         order.setCheckInAt(LocalDateTime.of(2026, 12, 1, 15, 0).atZone(SHANGHAI).toInstant().toEpochMilli());
         order.setTotalAmountMinor(totalMinor);
-        order.setTotalCurrency("CNY");
-        order.setPayAmountMinor(payAmountMinor);
-        order.setPayCurrency("USD");
-        order.setDisplayCurrency("USD");
-        order.setFxRate(rate);
-        order.setFxRateId("fx_001");
         return order;
     }
 }

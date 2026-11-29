@@ -60,6 +60,34 @@ public final class Model {
         /** 每晚税费，最小货币单位（CNY 分）；与房价分开存是为了对账口径与供应商账单一致。 */
         private long taxPerNightMinor;
 
+        // ---- 列表页展示位（契约 §5.10）：全部可为 null，缺失时前端不渲染对应区块，禁止补默认值 ----
+        /** 星级（3/4/5）；供应侧未标注时为 {@code null}。 */
+        private Integer star;
+        /** 住客评分，0–10，一位小数；{@code null} 表示无评分数据。 */
+        private BigDecimal score;
+        /** 评分档位文案（如「极好」），由供应侧给出，不按分数本地推导。 */
+        private String scoreLabel;
+        /** 评价条数；与 {@link #score} 配套，用于列表卡片展示「9.6 极好 · 7850 条评价」。 */
+        private Integer reviewCount;
+        /** 首图 URL；仅做展示，不参与业务判定，加载失败由前端降级为文字占位。 */
+        private String imageUrl;
+        /** 位置亮点文案（如「邻近罗湖口岸 | 万象城」）；比完整地址更适合卡片展示。 */
+        private String positionDesc;
+        /** 划线原价（促销前总价，CNY 分）；{@code null} 表示无促销，前端不渲染删除线。 */
+        private Long deleteTotalMinor;
+
+        // ---- 筛选维度：城市与商圈 ----
+        /** 城市短码（如 {@code SZ}）；列表筛选与未来多城市扩展用。 */
+        private String cityCode;
+        /** 城市名（简体），列表分组展示用。 */
+        private String cityName;
+        /** 城市英文名。 */
+        private String cityNameEn;
+        /** 商圈短码（如 {@code SZ_LUOHU}），筛选项 {@code hotel_filter_options.option_code} 与之对应。 */
+        private String zoneCode;
+        /** 商圈名（简体），筛选项文案与卡片标签展示用。 */
+        private String zoneName;
+
         public String getHotelId() { return hotelId; }
         public void setHotelId(String hotelId) { this.hotelId = hotelId; }
         public String getNameOriginal() { return nameOriginal; }
@@ -80,42 +108,103 @@ public final class Model {
         public void setNightlyMinor(long nightlyMinor) { this.nightlyMinor = nightlyMinor; }
         public long getTaxPerNightMinor() { return taxPerNightMinor; }
         public void setTaxPerNightMinor(long taxPerNightMinor) { this.taxPerNightMinor = taxPerNightMinor; }
+        public Integer getStar() { return star; }
+        public void setStar(Integer star) { this.star = star; }
+        public BigDecimal getScore() { return score; }
+        public void setScore(BigDecimal score) { this.score = score; }
+        public String getScoreLabel() { return scoreLabel; }
+        public void setScoreLabel(String scoreLabel) { this.scoreLabel = scoreLabel; }
+        public Integer getReviewCount() { return reviewCount; }
+        public void setReviewCount(Integer reviewCount) { this.reviewCount = reviewCount; }
+        public String getImageUrl() { return imageUrl; }
+        public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+        public String getPositionDesc() { return positionDesc; }
+        public void setPositionDesc(String positionDesc) { this.positionDesc = positionDesc; }
+        public Long getDeleteTotalMinor() { return deleteTotalMinor; }
+        public void setDeleteTotalMinor(Long deleteTotalMinor) { this.deleteTotalMinor = deleteTotalMinor; }
+        public String getCityCode() { return cityCode; }
+        public void setCityCode(String cityCode) { this.cityCode = cityCode; }
+        public String getCityName() { return cityName; }
+        public void setCityName(String cityName) { this.cityName = cityName; }
+        public String getCityNameEn() { return cityNameEn; }
+        public void setCityNameEn(String cityNameEn) { this.cityNameEn = cityNameEn; }
+        public String getZoneCode() { return zoneCode; }
+        public void setZoneCode(String zoneCode) { this.zoneCode = zoneCode; }
+        public String getZoneName() { return zoneName; }
+        public void setZoneName(String zoneName) { this.zoneName = zoneName; }
     }
 
     /**
-     * 汇率记录，对应 {@code fx_rates} 表，经 {@code gateway/FxGateway}（{@code DbFxGateway}）读取，
-     * 且只取 {@code valid_until > now} 的最新一条。
+     * 筛选框分组（对应 {@code hotel_filter_groups}），由服务端下发，前端不硬编码筛选项。
      *
-     * <p><b>方向极易搞反</b>：本系统的 {@code rate} 语义是「<b>1 单位 quote 币种 = 多少 CNY</b>」，
-     * 查询恒为 {@code base=CNY, quote=展示币种}。例如 {@code CNY/USD = 7.21} 表示 1 USD 折 7.21 CNY，
-     * 因此 CNY 金额换展示币种是<b>除以</b> rate（见 {@code Money.exchange}）。
+     * <p>{@code filterType} 决定选项语义：{@code ENUM} 用 {@code optionCode} 匹配业务字段；
+     * {@code RANGE} 用选项的 {@code [minValue, maxValue)} 与业务数值比较。
      */
-    public static class FxRate {
-        /** 汇率记录 ID，下单时写入订单，用于事后追溯“当时用的是哪一条汇率”。 */
-        private String rateId;
-        /** 基准币种，当前实现恒为 {@code CNY}（供应商报价基准）。 */
-        private String base;
-        /** 报价币种，即展示/支付币种。 */
-        private String quote;
-        /** 汇率值：1 quote 币种 = rate 个 base 币种；DECIMAL(18,6)，避免浮点误差。 */
-        private BigDecimal rate;
-        private long lockedAt;
-        /** 该汇率的失效时点（epoch 毫秒）；查询时作为 {@code valid_until > now} 的过滤条件。 */
-        private long validUntil;
+    public static class HotelFilterGroup {
+        /** 分组短码（{@code ZONE} / {@code STAR} / {@code PRICE} / {@code SCORE}）。 */
+        private String groupCode;
+        /** 中文分组名。 */
+        private String groupName;
+        /** 英文分组名。 */
+        private String groupNameEn;
+        /** {@code ENUM} 或 {@code RANGE}。 */
+        private String filterType;
+        /** 是否可多选：商圈、星级是；价格、评分区间互斥。 */
+        private boolean multiSelect;
+        /** 分组展示顺序。 */
+        private int sortNo;
+        private List<HotelFilterOption> options = new ArrayList<>();
 
-        public String getRateId() { return rateId; }
-        public void setRateId(String rateId) { this.rateId = rateId; }
-        public String getBase() { return base; }
-        public void setBase(String base) { this.base = base; }
-        public String getQuote() { return quote; }
-        public void setQuote(String quote) { this.quote = quote; }
-        public BigDecimal getRate() { return rate; }
-        public void setRate(BigDecimal rate) { this.rate = rate; }
-        public long getLockedAt() { return lockedAt; }
-        public void setLockedAt(long lockedAt) { this.lockedAt = lockedAt; }
-        public long getValidUntil() { return validUntil; }
-        public void setValidUntil(long validUntil) { this.validUntil = validUntil; }
+        public String getGroupCode() { return groupCode; }
+        public void setGroupCode(String groupCode) { this.groupCode = groupCode; }
+        public String getGroupName() { return groupName; }
+        public void setGroupName(String groupName) { this.groupName = groupName; }
+        public String getGroupNameEn() { return groupNameEn; }
+        public void setGroupNameEn(String groupNameEn) { this.groupNameEn = groupNameEn; }
+        public String getFilterType() { return filterType; }
+        public void setFilterType(String filterType) { this.filterType = filterType; }
+        public boolean isMultiSelect() { return multiSelect; }
+        public void setMultiSelect(boolean multiSelect) { this.multiSelect = multiSelect; }
+        public int getSortNo() { return sortNo; }
+        public void setSortNo(int sortNo) { this.sortNo = sortNo; }
+        public List<HotelFilterOption> getOptions() { return options; }
+        public void setOptions(List<HotelFilterOption> options) { this.options = options; }
     }
+
+    /**
+     * 单个筛选项（对应 {@code hotel_filter_options}）。
+     *
+     * <p>{@code minValue}/{@code maxValue} 的单位随分组而变：价格是 CNY 分，评分是 10 倍整数（9.5 → 95）。
+     * 区间语义为<b>左闭右开</b>，两端为 {@code null} 表示该侧无界。
+     */
+    public static class HotelFilterOption {
+        private String groupCode;
+        /** {@code ENUM} 组里与业务字段对齐的取值（如 {@code SZ_LUOHU}、{@code 4}）；{@code RANGE} 组仅作标识。 */
+        private String optionCode;
+        private String optionName;
+        private String optionNameEn;
+        /** 区间下界（含）；{@code null} 表示不限。 */
+        private Long minValue;
+        /** 区间上界（不含）；{@code null} 表示不限。 */
+        private Long maxValue;
+        private int sortNo;
+
+        public String getGroupCode() { return groupCode; }
+        public void setGroupCode(String groupCode) { this.groupCode = groupCode; }
+        public String getOptionCode() { return optionCode; }
+        public void setOptionCode(String optionCode) { this.optionCode = optionCode; }
+        public String getOptionName() { return optionName; }
+        public void setOptionName(String optionName) { this.optionName = optionName; }
+        public String getOptionNameEn() { return optionNameEn; }
+        public void setOptionNameEn(String optionNameEn) { this.optionNameEn = optionNameEn; }
+        public Long getMinValue() { return minValue; }
+        public void setMinValue(Long minValue) { this.minValue = minValue; }
+        public Long getMaxValue() { return maxValue; }
+        public void setMaxValue(Long maxValue) { this.maxValue = maxValue; }
+        public int getSortNo() { return sortNo; }
+        public void setSortNo(int sortNo) { this.sortNo = sortNo; }
+    }
+
 
     /**
      * 报价单，对应 {@code quotes} 表。生命周期很短：询价时生成，下单时消费，
@@ -137,17 +226,8 @@ public final class Model {
         private long checkOutAt;
         /** 入住人数，用于可住人数校验与房量计算。 */
         private int guestCount;
-        /** 用户选择的展示币种（{@code X-Display-*} 上下文的产物），也是后续支付币种。 */
-        private String displayCurrency;
         /** 报价总价，CNY 分（供应商报价基准币种）。 */
         private long totalMinor;
-        /** 总价币种，恒为 {@code CNY}；与 {@link #displayCurrency} 区分开，避免“展示价”与“基准价”混为一谈。 */
-        private String currency;
-        /** 本次报价锁定的汇率记录 ID。 */
-        private String rateId;
-        /** 锁定的汇率值（1 displayCurrency = rate CNY）。 */
-        private BigDecimal rate;
-        private long lockedAt;
         /** 报价失效时点（epoch 毫秒）；下单时 {@code expireAt <= now} 即 {@code QUOTE_EXPIRED}。 */
         private long expireAt;
         /** 库存预占令牌，由 {@code InventoryGateway} 签发；下单成功后立即释放（防止一价多单）。 */
@@ -173,18 +253,8 @@ public final class Model {
         public void setCheckOutAt(long checkOutAt) { this.checkOutAt = checkOutAt; }
         public int getGuestCount() { return guestCount; }
         public void setGuestCount(int guestCount) { this.guestCount = guestCount; }
-        public String getDisplayCurrency() { return displayCurrency; }
-        public void setDisplayCurrency(String displayCurrency) { this.displayCurrency = displayCurrency; }
         public long getTotalMinor() { return totalMinor; }
         public void setTotalMinor(long totalMinor) { this.totalMinor = totalMinor; }
-        public String getCurrency() { return currency; }
-        public void setCurrency(String currency) { this.currency = currency; }
-        public String getRateId() { return rateId; }
-        public void setRateId(String rateId) { this.rateId = rateId; }
-        public BigDecimal getRate() { return rate; }
-        public void setRate(BigDecimal rate) { this.rate = rate; }
-        public long getLockedAt() { return lockedAt; }
-        public void setLockedAt(long lockedAt) { this.lockedAt = lockedAt; }
         public long getExpireAt() { return expireAt; }
         public void setExpireAt(long expireAt) { this.expireAt = expireAt; }
         public String getHoldToken() { return holdToken; }
@@ -202,21 +272,14 @@ public final class Model {
     /**
      * 金额载体，用于响应体（如 {@code total} / {@code display} / 错误码 params 里的 {@code newAmount}）。
      *
-     * <p>契约 §2.4：plain 金额只有 {@code amount/currency}；display 金额才带汇率三件套
-     * （{@code fxRateId}/{@code rate}/{@code lockedAt}）。靠 {@code NON_NULL} 让这两形态共用一个类，
-     * 序列化时未赋值的汇率字段直接不出现，前端无需判空。
+     * <p>契约 §2.4：金额只有 {@code amount / currency} 两个字段；本服务不换汇，
+     * {@code currency} 恒为 {@code CNY}，不存在「展示金额」形态。
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class MoneyAmount {
         /** 金额，最小货币单位（分）。 */
         private long amount;
         private String currency;
-        /** 汇率记录 ID；仅 display 金额有。 */
-        private String fxRateId;
-        /** 汇率值（1 currency = rate CNY）；仅 display 金额有。 */
-        private BigDecimal rate;
-        /** 汇率锁定时点（epoch 毫秒）；仅 display 金额有。用包装类型是为了能区分“未设置”与 0。 */
-        private Long lockedAt;
 
         public MoneyAmount() {}
         public MoneyAmount(long amount, String currency) {
@@ -227,12 +290,6 @@ public final class Model {
         public void setAmount(long amount) { this.amount = amount; }
         public String getCurrency() { return currency; }
         public void setCurrency(String currency) { this.currency = currency; }
-        public String getFxRateId() { return fxRateId; }
-        public void setFxRateId(String fxRateId) { this.fxRateId = fxRateId; }
-        public BigDecimal getRate() { return rate; }
-        public void setRate(BigDecimal rate) { this.rate = rate; }
-        public Long getLockedAt() { return lockedAt; }
-        public void setLockedAt(Long lockedAt) { this.lockedAt = lockedAt; }
     }
 
     /**
@@ -350,9 +407,8 @@ public final class Model {
     /**
      * 订单主表，对应 {@code orders} 表——整个交易链路的聚合根。
      *
-     * <p>三组金额字段不要混：{@link #totalAmountMinor}（CNY 基准总价）、
-     * {@link #payAmountMinor}（折算后实付）、{@link #fxRate}（折算所用汇率）。
-     * 三者在下单时<b>一次性锁定</b>，之后不再随汇率变动，退款按锁定值反算。
+     * <p>本服务只处理人民币：{@link #totalAmountMinor} 是唯一金额口径（CNY 分），
+     * 不存展示币种、支付币种与汇率——换汇由上游/支付网关负责。
      */
     public static class Order {
         /** 内部主键（BIGINT AUTO_INCREMENT）；只在服务端与 DB 之间流转，对外一律转成字符串（契约 §2.4）。 */
@@ -378,20 +434,8 @@ public final class Model {
         private String displayTz;
         /** 用户请求头 {@code X-Display-Lang} 的快照，用于还原条款接受语言与展示语言。 */
         private String displayLang;
-        /** 展示币种（用户看到的价格币种）。 */
-        private String displayCurrency;
-        /** 支付币种（实际扣款币种）；v1 与展示币种相同，分开存是为将来“展示 USD、支付 CNY”留位。 */
-        private String payCurrency;
         /** 总价，CNY 分（供应商基准价，含房费与税费）。 */
         private long totalAmountMinor;
-        /** 总价币种，恒为 {@code CNY}；与 {@code payCurrency} 分开，避免退款时口径混淆。 */
-        private String totalCurrency;
-        /** 实付金额，{@link #payCurrency} 的最小单位；由 {@code Money.exchange(totalAmountMinor, fxRate)} 折算。 */
-        private long payAmountMinor;
-        private String fxRateId;
-        /** 锁定的汇率值（1 payCurrency = fxRate CNY）；退款按此值反算，不取实时汇率。 */
-        private BigDecimal fxRate;
-        private long fxLockedAt;
         /** 下单时接受的条款版本；售后争议时用它定位“用户同意的是哪一版”。 */
         private String termsVersion;
         /** 接受条款时的语言（条款正文是多语言的，版本 + 语言才唯一定位一份文本）。 */
@@ -430,22 +474,8 @@ public final class Model {
         public void setDisplayTz(String displayTz) { this.displayTz = displayTz; }
         public String getDisplayLang() { return displayLang; }
         public void setDisplayLang(String displayLang) { this.displayLang = displayLang; }
-        public String getDisplayCurrency() { return displayCurrency; }
-        public void setDisplayCurrency(String displayCurrency) { this.displayCurrency = displayCurrency; }
-        public String getPayCurrency() { return payCurrency; }
-        public void setPayCurrency(String payCurrency) { this.payCurrency = payCurrency; }
         public long getTotalAmountMinor() { return totalAmountMinor; }
         public void setTotalAmountMinor(long totalAmountMinor) { this.totalAmountMinor = totalAmountMinor; }
-        public String getTotalCurrency() { return totalCurrency; }
-        public void setTotalCurrency(String totalCurrency) { this.totalCurrency = totalCurrency; }
-        public long getPayAmountMinor() { return payAmountMinor; }
-        public void setPayAmountMinor(long payAmountMinor) { this.payAmountMinor = payAmountMinor; }
-        public String getFxRateId() { return fxRateId; }
-        public void setFxRateId(String fxRateId) { this.fxRateId = fxRateId; }
-        public BigDecimal getFxRate() { return fxRate; }
-        public void setFxRate(BigDecimal fxRate) { this.fxRate = fxRate; }
-        public long getFxLockedAt() { return fxLockedAt; }
-        public void setFxLockedAt(long fxLockedAt) { this.fxLockedAt = fxLockedAt; }
         public String getTermsVersion() { return termsVersion; }
         public void setTermsVersion(String termsVersion) { this.termsVersion = termsVersion; }
         public String getAcceptedLang() { return acceptedLang; }
@@ -464,10 +494,8 @@ public final class Model {
      * 退款单，对应 {@code refunds} 表。业务上一笔订单只发起一次退款（DB 无唯一约束兜底，
      * 防重靠订单状态机：只有 PAID/CONFIRMED 能进 CANCELLING，重复取消会被 {@code REFUND_IN_PROGRESS} 挡住）。
      *
-     * <p><b>三个退款口径必须同时记录</b>，因为三者是不同币种/不同舍入路径的结果，
-     * 财务对账时任意一个对不上都要能解释：{@link #refundCnyMinor}（CNY 口径）、
-     * {@link #refundPayMinor} / {@link #payAmountMinor}（支付币种口径）、
-     * {@link #refundDisplayMinor}（展示币种口径）。
+     * <p>退款额只有 CNY 一个口径（{@link #refundCnyMinor}）：本服务不换汇，
+     * 退款金额 = 订单总价 − 罚金，直接按 CNY 分计算。
      */
     public static class Refund {
         private long id;
@@ -485,16 +513,6 @@ public final class Model {
         private long penaltyMinor;
         /** 退款额（CNY 分）= 订单总价 − 罚金；不低于 0。 */
         private long refundCnyMinor;
-        /** 退款额（展示币种最小单位）；用于给用户看“退了多少”。 */
-        private long refundDisplayMinor;
-        private String displayCurrency;
-        /** 退款额（支付币种最小单位），即真正回到用户账户的金额；见 {@code Money.refundInPayCurrency} 的舍入口径。 */
-        private long payAmountMinor;
-        private String payCurrency;
-        /** 使用的汇率记录 ID（下单时锁定那条，不是退款时实时汇率）。 */
-        private String fxRateId;
-        /** 退款汇率模式：{@code ORIGINAL_AMOUNT}（原币原额退回，v1 默认）/ {@code RATE_AT_REFUND}（按退款时汇率重算，未启用）。 */
-        private String fxMode;
         /** 取消原因码（{@code PLAN_CHANGED} 等 5 个枚举之一），用于运营归因统计。 */
         private String cancelReasonCode;
         private long requestedAt;
@@ -516,18 +534,6 @@ public final class Model {
         public void setPenaltyMinor(long penaltyMinor) { this.penaltyMinor = penaltyMinor; }
         public long getRefundCnyMinor() { return refundCnyMinor; }
         public void setRefundCnyMinor(long refundCnyMinor) { this.refundCnyMinor = refundCnyMinor; }
-        public long getRefundDisplayMinor() { return refundDisplayMinor; }
-        public void setRefundDisplayMinor(long refundDisplayMinor) { this.refundDisplayMinor = refundDisplayMinor; }
-        public String getDisplayCurrency() { return displayCurrency; }
-        public void setDisplayCurrency(String displayCurrency) { this.displayCurrency = displayCurrency; }
-        public long getPayAmountMinor() { return payAmountMinor; }
-        public void setPayAmountMinor(long payAmountMinor) { this.payAmountMinor = payAmountMinor; }
-        public String getPayCurrency() { return payCurrency; }
-        public void setPayCurrency(String payCurrency) { this.payCurrency = payCurrency; }
-        public String getFxRateId() { return fxRateId; }
-        public void setFxRateId(String fxRateId) { this.fxRateId = fxRateId; }
-        public String getFxMode() { return fxMode; }
-        public void setFxMode(String fxMode) { this.fxMode = fxMode; }
         public String getCancelReasonCode() { return cancelReasonCode; }
         public void setCancelReasonCode(String cancelReasonCode) { this.cancelReasonCode = cancelReasonCode; }
         public long getRequestedAt() { return requestedAt; }
@@ -579,16 +585,6 @@ public final class Model {
         private long penaltyMinor;
         /** 扣罚金后退款额（CNY 分）。 */
         private long refundCnyMinor;
-        /** 扣罚金后退款额（展示币种最小单位）。 */
-        private long refundDisplayMinor;
-        /** 扣罚金后退款额（支付币种最小单位）；真正原路退回的金额。 */
-        private long refundPayMinor;
-        private String payCurrency;
-        private String fxRateId;
-        /** 汇率值（1 payCurrency = rate CNY）。 */
-        private BigDecimal rate;
-        /** 汇率模式，当前恒为 {@code ORIGINAL_AMOUNT}（原币原额退回）。 */
-        private String fxMode;
         /** 试算所依据的取消政策版本；下单后政策可能已升级，故要与订单上的版本对齐看。 */
         private int policyVersion;
         /** 试算所依据的截止规则原文（如 {@code HOTEL_LOCAL_DAY_18:00}），前端可据此解释“为什么这个时间点”。 */
@@ -606,18 +602,6 @@ public final class Model {
         public void setPenaltyMinor(long penaltyMinor) { this.penaltyMinor = penaltyMinor; }
         public long getRefundCnyMinor() { return refundCnyMinor; }
         public void setRefundCnyMinor(long refundCnyMinor) { this.refundCnyMinor = refundCnyMinor; }
-        public long getRefundDisplayMinor() { return refundDisplayMinor; }
-        public void setRefundDisplayMinor(long refundDisplayMinor) { this.refundDisplayMinor = refundDisplayMinor; }
-        public long getRefundPayMinor() { return refundPayMinor; }
-        public void setRefundPayMinor(long refundPayMinor) { this.refundPayMinor = refundPayMinor; }
-        public String getPayCurrency() { return payCurrency; }
-        public void setPayCurrency(String payCurrency) { this.payCurrency = payCurrency; }
-        public String getFxRateId() { return fxRateId; }
-        public void setFxRateId(String fxRateId) { this.fxRateId = fxRateId; }
-        public BigDecimal getRate() { return rate; }
-        public void setRate(BigDecimal rate) { this.rate = rate; }
-        public String getFxMode() { return fxMode; }
-        public void setFxMode(String fxMode) { this.fxMode = fxMode; }
         public int getPolicyVersion() { return policyVersion; }
         public void setPolicyVersion(int policyVersion) { this.policyVersion = policyVersion; }
         public String getDeadlineRule() { return deadlineRule; }

@@ -34,7 +34,6 @@ export function CheckoutPage() {
     checkInAt: parseAt(query.checkInAt),
     checkOutAt: parseAt(query.checkOutAt),
     guestCount: Math.max(1, Number(query.guestCount ?? 1) || 1),
-    displayCurrency: query.displayCurrency ?? 'USD',
   }), [query])
 
   const canQuote = Boolean(quoteInput.hotelId && quoteInput.roomTypeId && quoteInput.checkInAt && quoteInput.checkOutAt)
@@ -50,7 +49,7 @@ export function CheckoutPage() {
   const quote = quoteQuery.data
 
   const [entry, setEntry] = useState({
-    hotelId: '', roomTypeId: '', checkIn: '', checkOut: '', guestCount: '2', displayCurrency: 'USD',
+    hotelId: '', roomTypeId: '', checkIn: '', checkOut: '', guestCount: '2',
   })
   const [contact, setContact] = useState({ email: '', phoneIntl: '' })
   const [guests, setGuests] = useState<GuestInput[]>([])
@@ -145,7 +144,6 @@ export function CheckoutPage() {
     try {
       const created = await createOrder({
         quoteId: quote.quoteId,
-        displayCurrency: quoteInput.displayCurrency,
         guests,
         contact,
         termsAccepted: { version: quote.terms.version, lang: quote.terms.recommendedLang ?? lang },
@@ -184,14 +182,10 @@ export function CheckoutPage() {
             <T id="LABEL_QUOTE_GUEST_COUNT" />
             <Input type="number" value={entry.guestCount} onChange={(event) => setEntry({ ...entry, guestCount: event.target.value })} />
           </label>
-          <label className={styles.field}>
-            <T id="LABEL_QUOTE_CURRENCY" />
-            <Input value={entry.displayCurrency} onChange={(event) => setEntry({ ...entry, displayCurrency: event.target.value })} />
-          </label>
           <Button onClick={() => navigateWithQuery('/checkout', {
             hotelId: entry.hotelId, roomTypeId: entry.roomTypeId,
             checkInAt: String(Date.parse(entry.checkIn)), checkOutAt: String(Date.parse(entry.checkOut)),
-            guestCount: entry.guestCount, displayCurrency: entry.displayCurrency,
+            guestCount: entry.guestCount,
           })}>
             <T id="BTN_GO_QUOTE" />
           </Button>
@@ -213,11 +207,9 @@ export function CheckoutPage() {
   }
   if (!quote) return null
 
-  const display = quote.amounts.display
   const hotelTz = quote.hotel.timezone ?? 'Asia/Shanghai'
   const retryable = banner?.key === 'ERROR_DOWNSTREAM_UNAVAILABLE'
     || banner?.key === 'ERROR_REQUEST_TIMEOUT'
-    || banner?.key === 'ERROR_FX_RATE_UNAVAILABLE'
     || banner?.key === 'ERROR_NETWORK'
 
   return (
@@ -277,11 +269,6 @@ export function CheckoutPage() {
       <section className="card">
         <T id="PRICE_TITLE" className="card-title" />
         <AmountLine labelKey="LABEL_TOTAL" money={quote.amounts.total} />
-        <AmountLine labelKey="LABEL_DISPLAY_AMOUNT" money={display} />
-        <T id="LABEL_RATE_LOCKED_AT" className={styles.metaLabel} />
-        <span translate="no" data-notranslate className={styles.metaValue}>
-          {display.lockedAt ? new Date(display.lockedAt).toISOString() : '-'}
-        </span>
         {quote.amounts.items.map((item, index) => (
           <AmountLine
             key={`${item.itemType}-${index}`}

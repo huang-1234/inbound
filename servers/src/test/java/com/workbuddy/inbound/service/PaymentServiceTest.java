@@ -63,7 +63,7 @@ class PaymentServiceTest {
         Map<String, Object> result = service.callback(request(123456L), "{}");
 
         assertEquals("OK", result.get("code"));
-        verify(repo).insertPayment("pay-1", "INB1", 123456L, "CNY", 1000L, "{}");
+        verify(repo).insertPayment("pay-1", "INB1", 123456L, 1000L, "{}");
         verify(repo).insertOutbox(eq("ORDER"), eq("INB1"), eq("ORDER_PAID"), any(), eq(1000L));
     }
 
@@ -76,7 +76,7 @@ class PaymentServiceTest {
         Map<String, Object> result = service.callback(request(123456L), "{}");
 
         assertEquals("OK", result.get("code"));
-        verify(repo, never()).insertPayment(anyString(), anyString(), anyLong(), anyString(), anyLong(), anyString());
+        verify(repo, never()).insertPayment(anyString(), anyString(), anyLong(), anyLong(), anyString());
     }
 
     @Test
@@ -109,7 +109,6 @@ class PaymentServiceTest {
         order.setStatus(status);
         order.setVersion(version);
         order.setTotalAmountMinor(123456L);
-        order.setTotalCurrency("CNY");
         return order;
     }
 }

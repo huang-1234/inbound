@@ -17,6 +17,9 @@ spring:
     # 存量库（有表无历史）baseline 到 1 → 跳过 V1；空库照常执行 V1。
     baseline-on-migrate: true
     baseline-version: 1
+    # 种子数据占用了 V900+ 版本段，之后新增表结构迁移（如 V2）版本号必然低于已应用的 V900。
+    # 不开乱序会报 "Detected resolved migration not applied to database: 2" 并中断启动。
+    out-of-order: ${FLYWAY_OUT_OF_ORDER:true}
     validate-on-migrate: true
     clean-disabled: true
   jackson:
@@ -75,7 +78,9 @@ app:
   doc-cipher-key: ${DOC_CIPHER_KEY:ZGV2LW9ubHktZG9jLWNpcGhlci1rZXktMzJieXRlcyE=}
   hold-ttl-minutes: 15
   pay-timeout-minutes: 15
-  quote-limit-per-minute: 3
+  # 每用户每分钟询价上限。3 次只能容纳「进页面 + 改一次日期」，正常浏览会误伤：
+  # 提单页改日期/人数/币种、刷新、来回切酒店，一分钟 10 次很常见。20 次既挡脚本刷单，也不影响人工操作。
+  quote-limit-per-minute: ${QUOTE_LIMIT_PER_MINUTE:20}
   idempotency-ttl-days: 7
   idempotency-processing-timeout-seconds: 30
   refund-eta-code: "7_15"

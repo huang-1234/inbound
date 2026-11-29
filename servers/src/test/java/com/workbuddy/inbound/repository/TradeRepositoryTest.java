@@ -24,9 +24,13 @@ class TradeRepositoryTest {
         JdbcDataSource ds = new JdbcDataSource();
         ds.setURL("jdbc:h2:mem:repo_" + System.nanoTime() + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1");
         ds.setUser("sa");
+        // 手工建库 = Flyway 真实序列的子集：V1 → V2 → V900 → V906。
+        // 顺序不能乱：V2 先给 hotels 加列（V900 的酒店种子会写入），V906 最后删掉全部汇率列与 fx_rates 表。
         ResourceDatabasePopulator populator = new ResourceDatabasePopulator(
                 new ClassPathResource("db/migration/V1__init_schema.sql"),
-                new ClassPathResource("db/seed/V900__dev_fixture.sql"));
+                new ClassPathResource("db/migration/V2__hotel_list_columns.sql"),
+                new ClassPathResource("db/seed/V900__dev_fixture.sql"),
+                new ClassPathResource("db/migration/V906__drop_fx.sql"));
         populator.execute(ds);
         jdbc = new JdbcTemplate(ds);
         repo = new TradeRepository(jdbc);
@@ -81,12 +85,6 @@ class TradeRepositoryTest {
         refund.setVersion(0);
         refund.setPenaltyMinor(56800L);
         refund.setRefundCnyMinor(66656L);
-        refund.setRefundDisplayMinor(9242L);
-        refund.setDisplayCurrency("USD");
-        refund.setPayAmountMinor(9242L);
-        refund.setPayCurrency("USD");
-        refund.setFxRateId("fx_001");
-        refund.setFxMode("ORIGINAL_AMOUNT");
         refund.setCancelReasonCode("FLIGHT_CHANGED");
         refund.setRequestedAt(1L);
         refund.setUpdatedAt(1L);
@@ -94,8 +92,7 @@ class TradeRepositoryTest {
 
         Model.Refund loaded = repo.findRefundById(refund.getId());
 
-        assertEquals(9242L, loaded.getPayAmountMinor());
-        assertEquals("USD", loaded.getPayCurrency());
+        assertEquals(66656L, loaded.getRefundCnyMinor());
     }
 
     @Test
@@ -136,14 +133,7 @@ class TradeRepositoryTest {
         o.setHotelTz("Asia/Shanghai");
         o.setDisplayTz("America/New_York");
         o.setDisplayLang("en-US");
-        o.setDisplayCurrency("USD");
-        o.setPayCurrency("USD");
         o.setTotalAmountMinor(123456L);
-        o.setTotalCurrency("CNY");
-        o.setPayAmountMinor(17120L);
-        o.setFxRateId("fx_001");
-        o.setFxRate(new BigDecimal("7.21"));
-        o.setFxLockedAt(1764172800000L);
         o.setTermsVersion("cn-2026-11-01");
         o.setAcceptedLang("en-US");
         o.setCancelPolicyVersion(3);

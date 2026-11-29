@@ -100,7 +100,7 @@ class OrderServiceTest {
 
         assertEquals("9", data.get("orderId"));
         assertEquals("PENDING_PAY", data.get("orderStatus"));
-        assertEquals(17123L, ((Model.MoneyAmount) data.get("display")).getAmount());
+        assertEquals(123456L, ((Model.MoneyAmount) data.get("total")).getAmount());
         verify(repo).casOrderStatus(eq(9L), eq("CREATED"), eq(0), eq("PENDING_PAY"), anyLong());
         verify(repo).insertOutbox(eq("ORDER"), anyString(), eq("ORDER_CREATED"), any(), anyLong());
     }
@@ -166,7 +166,7 @@ class OrderServiceTest {
     void docTypeMustBeAllowedByHotel() {
         when(repo.findQuote("q-1")).thenReturn(quote(123456L, new BigDecimal("7.21")));
 
-        Dtos.CreateOrderRequest req = new Dtos.CreateOrderRequest("q-1", "USD",
+        Dtos.CreateOrderRequest req = new Dtos.CreateOrderRequest("q-1",
                 List.of(guest("ID_CARD")), null, new Dtos.TermsAccept("cn-2026-11-01", "en-US"));
 
         BizException e = assertThrows(BizException.class, () -> service.create(req));
@@ -178,7 +178,7 @@ class OrderServiceTest {
     private Dtos.CreateOrderRequest request(int guestCount) {
         List<Dtos.GuestRequest> guests = new java.util.ArrayList<>();
         for (int i = 0; i < guestCount; i++) guests.add(guest("PASSPORT"));
-        return new Dtos.CreateOrderRequest("q-1", "USD", guests, null,
+        return new Dtos.CreateOrderRequest("q-1", guests, null,
                 new Dtos.TermsAccept("cn-2026-11-01", "en-US"));
     }
 
@@ -208,12 +208,7 @@ class OrderServiceTest {
         q.setCheckInAt(1764480000000L);
         q.setCheckOutAt(1764480000000L + 2 * 86_400_000L);
         q.setGuestCount(1);
-        q.setDisplayCurrency("USD");
         q.setTotalMinor(totalMinor);
-        q.setCurrency("CNY");
-        q.setRateId("fx_001");
-        q.setRate(rate);
-        q.setLockedAt(1764172800000L);
         q.setExpireAt(System.currentTimeMillis() + 900_000L);
         q.setHoldToken("hold-1");
         q.setPolicyId("cp_8821");

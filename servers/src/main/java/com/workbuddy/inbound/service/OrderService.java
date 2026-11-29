@@ -86,9 +86,6 @@ public class OrderService {
         if (quote == null || quote.getUserId() != ctx.getUserId()) throw new BizException(ErrorCode.QUOTE_EXPIRED);
         if (quote.getExpireAt() <= now) throw new BizException(ErrorCode.QUOTE_EXPIRED);
         if (!inventory.isValid(quote.getHoldToken(), now)) throw new BizException(ErrorCode.ROOM_UNAVAILABLE);
-        if (!quote.getDisplayCurrency().equals(req.displayCurrency())) {
-            throw BizException.of(ErrorCode.INVALID_PARAM, "field", "displayCurrency");
-        }
 
         Model.HotelInfo hotel = supply.findHotel(quote.getHotelId());
         long nights = (quote.getCheckOutAt() - quote.getCheckInAt()) / 86_400_000L;
@@ -123,10 +120,8 @@ public class OrderService {
             if (rows == 0) throw new BizException(ErrorCode.ORDER_STATUS_CONFLICT);
             stateMachine.transition(order, OrderStatus.CREATED, OrderStatus.PENDING_PAY, "PAY_PREPARED", now);
             for (Model.Guest g : guests) repo.insertGuest(order.getId(), g, docCipher.encrypt(g.getDocNo()));
-            repo.insertAmount(order.getId(), "ROOM", hotel.getNightlyMinor() * nights, "CNY",
-                    order.getFxRateId(), "ROOM_NIGHTS");
-            repo.insertAmount(order.getId(), "TAX", hotel.getTaxPerNightMinor() * nights, "CNY",
-                    order.getFxRateId(), "CITY_TAX");
+            repo.insertAmount(order.getId(), "ROOM", hotel.getNightlyMinor() * nights, "ROOM_NIGHTS");
+            repo.insertAmount(order.getId(), "TAX", hotel.getTaxPerNightMinor() * nights, "CITY_TAX");
             repo.insertSnapshot(order.getId(), "CREATE", snapshotPayload(order, guests), snapshotLang,
                     order.getTermsVersion(), now);
             repo.insertOrderEvent(order.getId(), "ORDER_CREATED", now);
@@ -143,9 +138,6 @@ public class OrderService {
         data.put("orderStatus", order.getStatus());
         data.put("payParams", payParams);
         data.put("total", new Model.MoneyAmount(order.getTotalAmountMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(order.getPayAmountMinor(), order.getPayCurrency());
-        display.setFxRateId(order.getFxRateId());
-        data.put("display", display);
         data.put("createdAt", order.getCreatedAt());
         data.put("serverTime", now);
         return data;
@@ -166,14 +158,7 @@ public class OrderService {
         order.setHotelTz(hotelTimezone);
         order.setDisplayTz(ctx.getDisplayTz());
         order.setDisplayLang(ctx.getDisplayLang());
-        order.setDisplayCurrency(req.displayCurrency());
-        order.setPayCurrency(req.displayCurrency());
         order.setTotalAmountMinor(quote.getTotalMinor());
-        order.setTotalCurrency("CNY");
-        order.setPayAmountMinor(Money.exchange(quote.getTotalMinor(), quote.getRate()));
-        order.setFxRateId(quote.getRateId());
-        order.setFxRate(quote.getRate());
-        order.setFxLockedAt(quote.getLockedAt());
         order.setTermsVersion(req.termsAccepted().version());
         order.setAcceptedLang(req.termsAccepted().lang());
         order.setCancelPolicyVersion(quote.getPolicyVersion());
@@ -236,12 +221,7 @@ public class OrderService {
         Map<String, Object> m = new HashMap<>();
         m.put("orderNo", o.getOrderNo());
         m.put("amountMinor", o.getTotalAmountMinor());
-        m.put("currency", o.getTotalCurrency());
-        m.put("payAmountMinor", o.getPayAmountMinor());
-        m.put("payCurrency", o.getPayCurrency());
-        m.put("fxRateId", o.getFxRateId());
-        m.put("fxRate", o.getFxRate());
-        m.put("displayCurrency", o.getDisplayCurrency());
+        m.put("currency", "CNY");
         m.put("termsVersion", o.getTermsVersion());
         m.put("acceptedLang", o.getAcceptedLang());
         m.put("cancelPolicyVersion", o.getCancelPolicyVersion());

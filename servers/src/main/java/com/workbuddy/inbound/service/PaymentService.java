@@ -62,7 +62,7 @@ public class PaymentService {
 
         Model.Order order = repo.findOrderByNo(req.orderNo());
         if (order == null) throw new BizException(ErrorCode.ORDER_NOT_FOUND);
-        if (order.getTotalAmountMinor() != req.payAmount() || !order.getTotalCurrency().equals(req.currency())) {
+        if (order.getTotalAmountMinor() != req.payAmount() || !"CNY".equals(req.currency())) {
             throw new BizException(ErrorCode.AMOUNT_MISMATCH);
         }
 
@@ -70,7 +70,7 @@ public class PaymentService {
         Boolean applied = tx.execute(status -> {
             int rows = repo.casOrderPaid(order.getId(), order.getVersion(), paidAt);
             if (rows == 0) return false;
-            repo.insertPayment(req.payNo(), req.orderNo(), req.payAmount(), req.currency(), paidAt, rawBody);
+            repo.insertPayment(req.payNo(), req.orderNo(), req.payAmount(), paidAt, rawBody);
             repo.insertOrderEvent(order.getId(), "PAY_SUCCEEDED", paidAt);
             repo.insertOutbox("ORDER", order.getOrderNo(), "ORDER_PAID",
                     Map.of("orderNo", order.getOrderNo()), paidAt);

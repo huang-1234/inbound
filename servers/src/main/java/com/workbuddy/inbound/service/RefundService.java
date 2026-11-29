@@ -29,10 +29,6 @@ public class RefundService {
         data.put("orderId", String.valueOf(r.getOrderId()));
         data.put("refundStatus", r.getStatus());
         data.put("refundCny", new Model.MoneyAmount(r.getRefundCnyMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(r.getRefundDisplayMinor(), r.getDisplayCurrency());
-        display.setFxRateId(r.getFxRateId());
-        data.put("refundDisplay", display);
-        data.put("fxMode", r.getFxMode());
         data.put("refundEtaWorkdays", refundEtaCode);
         data.put("events", repo.findRefundEvents(r.getId()));
         data.put("serverTime", System.currentTimeMillis());

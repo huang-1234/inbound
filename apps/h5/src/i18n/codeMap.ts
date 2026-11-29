@@ -8,7 +8,6 @@ export type RefundStatusCode = 'INIT' | 'PROCESSING' | 'SUCCESS' | 'FAILED'
 export type PenaltyTypeCode = 'FREE' | 'FIXED' | 'FIRST_NIGHT'
 export type DocTypeCode = 'PASSPORT' | 'HKMO_PERMIT' | 'TW_PERMIT'
 export type AmountItemTypeCode = 'ROOM' | 'TAX' | 'FEE' | 'DISCOUNT' | 'PENALTY' | 'REFUND'
-export type FxModeCode = 'ORIGINAL_AMOUNT' | 'RATE_AT_REFUND'
 export type CancelReasonCode = 'PLAN_CHANGED' | 'FLIGHT_CHANGED' | 'BOOKED_ELSEWHERE' | 'PRICE_ISSUE' | 'OTHER'
 export type RefundEtaCode = '7_15' | '3_7'
 export type ServiceHoursCode = 'SERVICE_HOURS_0900_2100' | 'SERVICE_HOURS_24H'
@@ -21,7 +20,7 @@ export type TimelineEventCode =
 export type ErrorCode =
   | 'INVALID_PARAM' | 'UNAUTHORIZED' | 'FORBIDDEN' | 'QUOTE_EXPIRED' | 'PRICE_CHANGED'
   | 'ROOM_UNAVAILABLE' | 'HOTEL_NOT_ELIGIBLE' | 'GUEST_DOC_INVALID' | 'TERMS_VERSION_EXPIRED'
-  | 'FX_RATE_UNAVAILABLE' | 'AMOUNT_MISMATCH' | 'IDEMPOTENCY_CONFLICT' | 'PAYMENT_FAILED'
+  | 'AMOUNT_MISMATCH' | 'IDEMPOTENCY_CONFLICT' | 'PAYMENT_FAILED'
   | 'ORDER_STATUS_CONFLICT' | 'CANCEL_DEADLINE_PASSED' | 'PENALTY_CHANGED' | 'REFUND_IN_PROGRESS'
   | 'DOWNSTREAM_UNAVAILABLE' | 'RATE_LIMITED' | 'PAYLOAD_TOO_LARGE' | 'REQUEST_TIMEOUT'
   | 'INTERNAL_ERROR' | 'ORDER_NOT_FOUND' | 'TERMS_LANG_UNAVAILABLE' | 'RISK_REJECTED'
@@ -84,11 +83,6 @@ export const eventKeys: Record<TimelineEventCode, TranslationKey> = {
   REFUND_FAILED: 'EVENT_REFUND_FAILED',
 }
 
-export const fxModeKeys: Record<FxModeCode, TranslationKey> = {
-  ORIGINAL_AMOUNT: 'FX_MODE_ORIGINAL_AMOUNT',
-  RATE_AT_REFUND: 'FX_MODE_RATE_AT_REFUND',
-}
-
 export const refundEtaKeys: Record<RefundEtaCode, TranslationKey> = {
   '7_15': 'REFUND_ETA_7_15',
   '3_7': 'REFUND_ETA_3_7',
@@ -121,7 +115,6 @@ export const errorKeys: Record<ErrorCode, TranslationKey> = {
   HOTEL_NOT_ELIGIBLE: 'ERROR_HOTEL_NOT_ELIGIBLE',
   GUEST_DOC_INVALID: 'ERROR_GUEST_DOC_INVALID',
   TERMS_VERSION_EXPIRED: 'ERROR_TERMS_VERSION_EXPIRED',
-  FX_RATE_UNAVAILABLE: 'ERROR_FX_RATE_UNAVAILABLE',
   AMOUNT_MISMATCH: 'ERROR_AMOUNT_MISMATCH',
   IDEMPOTENCY_CONFLICT: 'ERROR_IDEMPOTENCY_CONFLICT',
   PAYMENT_FAILED: 'ERROR_PAYMENT_FAILED',
@@ -144,7 +137,7 @@ export const errorKeys: Record<ErrorCode, TranslationKey> = {
 
 const maps = [
   orderStatusKeys, refundStatusKeys, penaltyTypeKeys, docTypeKeys, amountItemKeys,
-  descriptionKeys, eventKeys, fxModeKeys, refundEtaKeys, serviceHoursKeys,
+  descriptionKeys, eventKeys, refundEtaKeys, serviceHoursKeys,
   deadlineRuleKeys, cancelReasonKeys, errorKeys,
 ]
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { T, Overlay } from '../i18n/translateAdapter'
 import { usePageQuery } from '../pageQuery'
 import {
-  cancelReasonKeys, codeKey, fxModeKeys, penaltyTypeKeys, refundEtaKeys, refundStatusKeys, eventKeys,
+  cancelReasonKeys, codeKey, penaltyTypeKeys, refundEtaKeys, refundStatusKeys, eventKeys,
   type CancelReasonCode,
 } from '../i18n/codeMap'
 import { ApiError, newIdempotencyKey } from '../api/client'
@@ -150,9 +150,6 @@ export function CancelPage() {
             <T id={codeKey(penaltyTypeKeys, preview.penalty.penaltyType, 'PENALTY_UNKNOWN')} />
             <AmountLine labelKey="LABEL_PENALTY" money={preview.penalty} />
             <AmountLine labelKey="LABEL_REFUND_CNY" money={preview.refundCny} />
-            <AmountLine labelKey="LABEL_REFUND_DISPLAY" money={preview.refundDisplay} />
-            <T id="LABEL_FX_MODE_RULE" className={styles.metaLabel} />
-            <T id={codeKey(fxModeKeys, preview.fxMode, 'FX_MODE_UNKNOWN')} />
             <T id="LABEL_REFUND_ETA" className={styles.metaLabel} />
             <T id={codeKey(refundEtaKeys, preview.refundEtaWorkdays, 'REFUND_ETA_UNKNOWN')} />
           </section>
@@ -211,8 +208,6 @@ export function CancelPage() {
             <T id="CANCEL_CONFIRM_IRREVERSIBLE" className={styles.warning} />
             <T id="LABEL_REFUND_ETA" className={styles.metaLabel} />
             <T id={codeKey(refundEtaKeys, preview.refundEtaWorkdays, 'REFUND_ETA_UNKNOWN')} />
-            <T id="LABEL_FX_MODE_RULE" className={styles.metaLabel} />
-            <T id={codeKey(fxModeKeys, preview.fxMode, 'FX_MODE_UNKNOWN')} />
             <div className={styles.dialogActions}>
               <Button variant="secondary" onClick={() => setStep('preview')}><T id="BTN_BACK" /></Button>
               <Button disabled={submitting} onClick={() => void submit()}><T id="BTN_CONFIRM_CANCEL" /></Button>
@@ -229,7 +224,6 @@ export function CancelPage() {
           {refund && (
             <>
               <AmountLine labelKey="LABEL_REFUND_CNY" money={refund.refundCny} />
-              <AmountLine labelKey="LABEL_REFUND_DISPLAY" money={refund.refundDisplay} />
               {refund.events.map((event, index) => (
                 <div className={styles.event} key={`${event.eventCode}-${index}`}>
                   <T id={codeKey(eventKeys, event.eventCode, 'EVENT_UNKNOWN')} />

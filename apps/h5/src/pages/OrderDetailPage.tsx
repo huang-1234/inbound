@@ -139,21 +139,6 @@ export function OrderDetailPage() {
             money: item,
           }))}
         />
-        <AmountLine labelKey="LABEL_DISPLAY_AMOUNT" money={order.amounts.display} />
-        {order.amounts.display.rate !== undefined && (
-          <div className={styles.kv}>
-            <T id="LABEL_RATE" className={styles.metaLabel} />
-            <span translate="no" data-notranslate>{order.amounts.display.rate}</span>
-          </div>
-        )}
-        {order.amounts.display.lockedAt && (
-          <div className={styles.kv}>
-            <T id="LABEL_RATE_LOCKED_AT" className={styles.metaLabel} />
-            <span className={styles.mono} translate="no" data-notranslate>
-              {formatStamp(order.amounts.display.lockedAt, tz)}
-            </span>
-          </div>
-        )}
       </section>
 
       <CancelPolicy policy={order.cancelPolicy} hotelTz={hotelTz} displayTz={tz} />
@@ -214,7 +199,6 @@ export function OrderDetailPage() {
             <span className={styles.mono} translate="no" data-notranslate>{order.refund.refundNo}</span>
           </div>
           <AmountLine labelKey="LABEL_REFUND_CNY" money={order.refund.refundCny} />
-          <AmountLine labelKey="LABEL_REFUND_DISPLAY" money={order.refund.refundDisplay} />
         </section>
       )}
 

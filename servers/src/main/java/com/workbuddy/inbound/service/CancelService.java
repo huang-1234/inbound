@@ -112,12 +112,6 @@ public class CancelService {
         refund.setVersion(0);
         refund.setPenaltyMinor(p.getPenaltyMinor());
         refund.setRefundCnyMinor(p.getRefundCnyMinor());
-        refund.setRefundDisplayMinor(p.getRefundDisplayMinor());
-        refund.setDisplayCurrency(order.getDisplayCurrency());
-        refund.setPayAmountMinor(p.getRefundPayMinor());
-        refund.setPayCurrency(order.getPayCurrency());
-        refund.setFxRateId(order.getFxRateId());
-        refund.setFxMode("ORIGINAL_AMOUNT");
         refund.setCancelReasonCode(req.cancelReasonCode());
         refund.setRequestedAt(now);
         refund.setUpdatedAt(now);
@@ -150,10 +144,6 @@ public class CancelService {
         penalty.put("currency", "CNY");
         data.put("penalty", penalty);
         data.put("refundCny", new Model.MoneyAmount(p.getRefundCnyMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(p.getRefundDisplayMinor(), order.getDisplayCurrency());
-        display.setFxRateId(p.getFxRateId());
-        data.put("refundDisplay", display);
-        data.put("fxMode", p.getFxMode());
         data.put("refundEtaWorkdays", refundEtaCode);
         data.put("requestedAt", now);
         data.put("serverTime", now);
@@ -171,10 +161,6 @@ public class CancelService {
         penalty.put("penaltyType", p.getPenaltyType());
         data.put("penalty", penalty);
         data.put("refundCny", new Model.MoneyAmount(p.getRefundCnyMinor(), "CNY"));
-        Model.MoneyAmount display = new Model.MoneyAmount(p.getRefundDisplayMinor(), order.getDisplayCurrency());
-        display.setFxRateId(p.getFxRateId());
-        data.put("refundDisplay", display);
-        data.put("fxMode", p.getFxMode());
         data.put("refundEtaWorkdays", refundEtaCode);
         data.put("termsVersion", order.getTermsVersion());
         data.put("policyVersion", p.getPolicyVersion());
@@ -186,10 +172,6 @@ public class CancelService {
         m.put("refundNo", r.getRefundNo());
         m.put("penaltyMinor", r.getPenaltyMinor());
         m.put("refundCnyMinor", r.getRefundCnyMinor());
-        m.put("refundPayMinor", r.getPayAmountMinor());
-        m.put("payCurrency", r.getPayCurrency());
-        m.put("fxMode", r.getFxMode());
-        m.put("fxRateId", r.getFxRateId());
         m.put("policyVersion", p.getPolicyVersion());
         m.put("deadlineRule", p.getDeadlineRule());
         return m;
