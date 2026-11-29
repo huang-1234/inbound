@@ -68,6 +68,8 @@ public final class Common {
         PAYMENT_FAILED(HttpStatus.BAD_REQUEST, "PAYMENT_FAILED"),
         ORDER_STATUS_CONFLICT(HttpStatus.CONFLICT, "ORDER_STATUS_CONFLICT"),
         ORDER_NOT_FOUND(HttpStatus.NOT_FOUND, "ORDER_NOT_FOUND"),
+        /** 酒店详情/相册资源不存在：无该 hotelId 的展示数据。区别于路由级 ROUTE_NOT_FOUND 的端点不存在。 */
+        HOTEL_NOT_FOUND(HttpStatus.NOT_FOUND, "HOTEL_NOT_FOUND"),
         /** 路由级 404：请求路径没有对应端点（拼错、接口未注册、服务版本落后）。区别于 ORDER_NOT_FOUND 的资源不存在。 */
         ROUTE_NOT_FOUND(HttpStatus.NOT_FOUND, "ROUTE_NOT_FOUND"),
         // CANCEL_DEADLINE_PASSED 已收敛移除：免费取消截止已过由试算 isFreeCancel=false 表达（契约 v1.3 §8.2）。

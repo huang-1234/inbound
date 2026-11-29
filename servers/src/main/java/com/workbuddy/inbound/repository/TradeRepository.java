@@ -42,6 +42,73 @@ public class TradeRepository {
         return rows.isEmpty() ? null : rows.get(0);
     }
 
+    // ---------- hotel detail / album（契约「酒店详情页」§4） ----------
+
+    /**
+     * 读取酒店详情页 8 大块。各 JSON 载荷列反序列化为 {@code Map}/{@code List} 原样透传；
+     * 无该 hotelId 返回 {@code null}（由 service 转 {@code HOTEL_NOT_FOUND}）。
+     */
+    public Model.HotelDetail findHotelDetail(String hotelId) {
+        List<Model.HotelDetail> rows = jdbc.query(
+                "SELECT hotel_id, policy_info_json, description_info_json, image_pop_json, top_image_json, " +
+                        "place_info_list_json, low_carbon_info_json, dsa_info_json, gray_hit_version " +
+                        "FROM hotel_details WHERE hotel_id=?",
+                (rs, n) -> {
+                    Model.HotelDetail d = new Model.HotelDetail();
+                    d.setHotelId(rs.getString("hotel_id"));
+                    d.setPolicyInfo(readJsonMap(rs.getString("policy_info_json")));
+                    d.setDescriptionInfo(readJsonMap(rs.getString("description_info_json")));
+                    d.setImagePop(readJsonMap(rs.getString("image_pop_json")));
+                    d.setTopImage(readJsonMap(rs.getString("top_image_json")));
+                    d.setPlaceInfoList(readJsonList(rs.getString("place_info_list_json")));
+                    d.setLowCarbonInfo(readJsonMap(rs.getString("low_carbon_info_json")));
+                    d.setDsaInfo(readJsonMap(rs.getString("dsa_info_json")));
+                    d.setGrayHitVersion(rs.getString("gray_hit_version"));
+                    return d;
+                }, hotelId);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    /**
+     * 读取酒店相册分组（按 category_type 拆行）。按 sort_no 排序，保证响应顺序稳定。
+     * 无该 hotelId 返回空列表（由 service 转 {@code HOTEL_NOT_FOUND}）。
+     */
+    public List<Model.HotelAlbum> findHotelAlbums(String hotelId) {
+        return jdbc.query(
+                "SELECT hotel_id, category_type, category_name, total, img_tab_list_json FROM hotel_albums " +
+                        "WHERE hotel_id=? ORDER BY sort_no, category_type",
+                (rs, n) -> {
+                    Model.HotelAlbum a = new Model.HotelAlbum();
+                    a.setHotelId(rs.getString("hotel_id"));
+                    a.setCategoryType(rs.getInt("category_type"));
+                    a.setCategoryName(rs.getString("category_name"));
+                    Number total = (Number) rs.getObject("total");
+                    a.setTotal(total == null ? null : total.intValue());
+                    a.setImgTabList(readJsonList(rs.getString("img_tab_list_json")));
+                    return a;
+                }, hotelId);
+    }
+
+    /** JSON 字符串反序列化为 {@code Map}；null/空白返回 null（区别于空对象 {} 返回空 Map）。 */
+    private Map<String, Object> readJsonMap(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            return mapper.readValue(json, new com.fasterxml.jackson.core.type.TypeReference<Map<String, Object>>() {});
+        } catch (JsonProcessingException e) {
+            throw new BizException(ErrorCode.INTERNAL_ERROR);
+        }
+    }
+
+    /** JSON 字符串反序列化为 {@code List<Map>}；null/空白返回 null。 */
+    private List<Map<String, Object>> readJsonList(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            return mapper.readValue(json, new com.fasterxml.jackson.core.type.TypeReference<List<Map<String, Object>>>() {});
+        } catch (JsonProcessingException e) {
+            throw new BizException(ErrorCode.INTERNAL_ERROR);
+        }
+    }
+
     /**
      * 列表页候选集：只返回涉外酒店（入境游场景的硬闸门，与询价阶段的 {@code HOTEL_NOT_ELIGIBLE} 判定一致）。
      *

@@ -135,6 +135,82 @@ public final class Model {
     }
 
     /**
+     * 酒店详情页数据（对应 {@code hotel_details} 表，契约「酒店详情页」§4.1）。
+     *
+     * <p>详情页数据是<b>供应侧内容透传</b>：结构高度嵌套、字段随携程/Trip.com 供应侧迭代变化，
+     * 服务端不做业务裁决。因此各块用 {@link Map}/{@link List} 承载反序列化后的 JSON，
+     * 不为一层一层的嵌套字段建 POJO——缺块为 {@code null}、空对象为 {@code {}}，
+     * 原样下发（{@code default-property-inclusion: always} 保证 null 不被裁掉）。
+     */
+    public static class HotelDetail {
+        private String hotelId;
+        /** 政策信息（hotelPolicyInfo），12 个子块，JSON 反序列化；缺失为 null。 */
+        private Map<String, Object> policyInfo;
+        /** 酒店描述（hotelDescriptionInfo），JSON。 */
+        private Map<String, Object> descriptionInfo;
+        /** 图片弹层（hotelImagePop），JSON。 */
+        private Map<String, Object> imagePop;
+        /** 顶部图（hotelTopImage），JSON。 */
+        private Map<String, Object> topImage;
+        /** 周边 POI 列表（placeInfoList），JSON 数组反序列化。 */
+        private List<Map<String, Object>> placeInfoList;
+        /** 低碳信息（lowCarbonInfo），JSON；descLists 可能为 null。 */
+        private Map<String, Object> lowCarbonInfo;
+        /** DSA 合规信息（dsaInfo），通常为 {}。 */
+        private Map<String, Object> dsaInfo;
+        /** 灰度命中版本（grayHitVersion），如 TARGET。 */
+        private String grayHitVersion;
+
+        public String getHotelId() { return hotelId; }
+        public void setHotelId(String hotelId) { this.hotelId = hotelId; }
+        public Map<String, Object> getPolicyInfo() { return policyInfo; }
+        public void setPolicyInfo(Map<String, Object> policyInfo) { this.policyInfo = policyInfo; }
+        public Map<String, Object> getDescriptionInfo() { return descriptionInfo; }
+        public void setDescriptionInfo(Map<String, Object> descriptionInfo) { this.descriptionInfo = descriptionInfo; }
+        public Map<String, Object> getImagePop() { return imagePop; }
+        public void setImagePop(Map<String, Object> imagePop) { this.imagePop = imagePop; }
+        public Map<String, Object> getTopImage() { return topImage; }
+        public void setTopImage(Map<String, Object> topImage) { this.topImage = topImage; }
+        public List<Map<String, Object>> getPlaceInfoList() { return placeInfoList; }
+        public void setPlaceInfoList(List<Map<String, Object>> placeInfoList) { this.placeInfoList = placeInfoList; }
+        public Map<String, Object> getLowCarbonInfo() { return lowCarbonInfo; }
+        public void setLowCarbonInfo(Map<String, Object> lowCarbonInfo) { this.lowCarbonInfo = lowCarbonInfo; }
+        public Map<String, Object> getDsaInfo() { return dsaInfo; }
+        public void setDsaInfo(Map<String, Object> dsaInfo) { this.dsaInfo = dsaInfo; }
+        public String getGrayHitVersion() { return grayHitVersion; }
+        public void setGrayHitVersion(String grayHitVersion) { this.grayHitVersion = grayHitVersion; }
+    }
+
+    /**
+     * 酒店相册（对应 {@code hotel_albums} 表，契约「酒店详情页」§4.2）。
+     *
+     * <p>按 {@code categoryType} 拆行（1 = 酒店上传、2 = 用户上传），{@link #imgTabList}
+     * 承载该分类下的 imgTabList 数组（JSON 反序列化），原样透传。
+     */
+    public static class HotelAlbum {
+        private String hotelId;
+        /** 1 = 酒店上传，2 = 用户上传（对应 hotelAlbumList[].categoryType）。 */
+        private int categoryType;
+        /** 分组展示名（供应侧原文：酒店上傳 / 用戶上傳）。 */
+        private String categoryName;
+        /** 该分组图片总数（供应侧口径）；缺失为 null。 */
+        private Integer total;
+        /** 该分类下的 imgTabList 数组，JSON 反序列化。 */
+        private List<Map<String, Object>> imgTabList;
+
+        public String getHotelId() { return hotelId; }
+        public void setHotelId(String hotelId) { this.hotelId = hotelId; }
+        public int getCategoryType() { return categoryType; }
+        public void setCategoryType(int categoryType) { this.categoryType = categoryType; }
+        public String getCategoryName() { return categoryName; }
+        public void setCategoryName(String categoryName) { this.categoryName = categoryName; }
+        public Integer getTotal() { return total; }
+        public void setTotal(Integer total) { this.total = total; }
+        public List<Map<String, Object>> getImgTabList() { return imgTabList; }
+        public void setImgTabList(List<Map<String, Object>> imgTabList) { this.imgTabList = imgTabList; }
+    }
+
+    /**
      * 筛选框分组（对应 {@code hotel_filter_groups}），由服务端下发，前端不硬编码筛选项。
      *
      * <p>{@code filterType} 决定选项语义：{@code ENUM} 用 {@code optionCode} 匹配业务字段；
