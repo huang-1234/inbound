@@ -30,7 +30,10 @@
   - 关键约束：ETag / 304 直接用缓存；`staleTime` 10s；退款轮询 10 分钟后停
 - 路由
   - 本项目用：React Router
-  - 关键约束：三页面；切页 abort 旧请求
+  - 关键约束：四页面；切页 abort 旧请求
+- 酒店列表
+  - 本项目用：`useHotels` + `HotelListPage`
+  - 关键约束：只读；`staleTime` 5min；总价取服务端 `total`，禁止前端乘算
 - 样式与 RTL
   - 本项目用：CSS Modules + 逻辑属性
   - 关键约束：`margin-inline-start` 等，禁止物理方向硬编码

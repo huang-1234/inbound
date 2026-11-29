@@ -50,10 +50,24 @@
 
 ## F. 依赖与包体
 
-- **FE-L1-22 禁用清单**：新代码**禁止**引入 `moment` / `moment-timezone` / `date-fns` / `@date-fns/tz` / `luxon` / `decimal.js` / `axios` / `ky` / 全量 `lodash` / 全量 `antd` / `@mui/*` / `react-day-picker` / `Dinero.js v2`。检查：`package.json` diff + CR。
+- **FE-L1-22 禁用清单**：新代码**禁止**引入 `moment` / `moment-timezone` / `date-fns` / `@date-fns/tz` / `luxon` / `decimal.js` / `axios` / `ky` / 全量 `lodash` / 全量 `antd` / `@mui/*` / `react-day-picker` / `Dinero.js v2`；组件库**禁止** `radix-ui` / `@radix-ui/*` 与 Base UI 并存。检查：`package.json` diff + CR。
 - **FE-L1-23 平台能力优先**：能用原生（`fetch`、`Intl`、`crypto.randomUUID`、CSS）解决的**禁止**引库；第三方库只补原生缺口。检查：CR。
 - **FE-L1-24 新增依赖须过五维**：新增 / 替换依赖**必须**在 PR 附五维核对（周下载 / 社区反馈 / 解法密度 / gzip 体积 / 近 12 月发版）与体积评估；**禁止**以「更新、更优雅」为由换库。检查：PR 模板必填。
 - **FE-L1-25 首屏预算**：首屏 JS（gzip）**必须** ≤ 200KB；重依赖**必须**按需 `import()`。检查：`pnpm build` 产物 + CR（`size-limit` 待接入）。
+  - **口径**：首屏 = `index.html` 里 `modulepreload` + `script src` 引用到的全部 JS 的 gzip 合计（不含路由懒加载 chunk）。
+  - **落地**（2026-11-29 实测，从 152.0KB 降到 71.0KB）：
+    1. **路由级懒加载**：`App.tsx` 用 `React.lazy` 拆四个页面，`Suspense` 包住 `Routes`；
+    2. **React 固定进 entry**：`vite.config.ts` 的 `manualChunks` 把 `node_modules/react` + `scheduler` 固定为 `react-vendor`，
+       否则 Rollup 会把它切成异步 chunk，首屏反而多一轮网络往返；
+    3. **顶层设置项用原生控件**：顶栏语言/时区是纯设置项，用原生 `<select>`（体积 0，移动端直接调起系统 picker），
+       **不占用** Base UI `Select` 的 44.5KB gzip；Base UI `Select` 只留给业务表单（证件类型 / 国籍 / 签发国）；
+    4. **URL 参数用原生 `URLSearchParams`**：`qs` 的 17.8KB gzip 换一个浏览器原生 API，不引 `nuqs`（存量口径不变）。
+  - **禁止**：把重依赖留在 entry chunk 里「反正首屏用不到」——`Select` 一进 entry 就吃掉 44.5KB gzip。
+- **FE-L1-25a 列表分页**：列表接口**必须**分页取数，**禁止**一次性拉全量再前端切片。
+  - 游标**必须**用服务端给的 `nextOffset`，**禁止**前端按「已加载条数」自行推算——末页不满时会重复拉取或漏数据。
+  - 筛选条件**必须**进 `queryKey`：条件一变 key 就变，分页自动归零，不会把上一页 offset 带到新结果上。
+  - `totalCount` 与 facet 计数**必须**是全量命中数，不随分页变化；只有 `items` 是当前页。
+  - 触底加载用 `IntersectionObserver` 哨兵，**禁止**用 `scroll` 事件轮询。
 
 ## G. 安全与隐私
 
@@ -73,7 +87,12 @@
 - **FE-L1-33 交付门禁**：PR 前**必须**跑通 `pnpm build` 与 `pnpm test` 并贴结果；失败自行修复，不得原样交付。检查：CI / 人工核对。
 - **FE-L1-34 受保护文件**：`api/client.ts`、`api/types.ts`、`components/AmountLine*`、`pageQuery.ts`、`i18n/zh-CN.ts`、`.claude/rules/` 的改动**必须**人工审批。检查：CODEOWNERS / CR。
 
-## J. 与上游规则的关系
+## J. 组件库与样式
+
+- **FE-L1-35 组件库唯一出口**：交互与表单原语**必须**走 `@base-ui/react`，且**只能**在 `src/ui/**` 内 import；业务文件（`pages` / `components`）**禁止**直接 import `@base-ui/react/*`，只从 `src/ui` 导入。细则见 `frontend-ui-baseui.md`。检查：`grep -rn "@base-ui/react" apps/h5/src | grep -v '^apps/h5/src/ui/'` 应为空。
+- **FE-L1-36 全局样式白名单**：`styles/global.css` **只允许**中性 reset、`#root { isolation: isolate }`、`body { position: relative }`；**禁止** `button {}` / `input {}` 这类带视觉决策的元素选择器。检查：`grep -n` 元素选择器 + CR。
+
+## K. 与上游规则的关系
 
 - 本文件只写「怎么写」；「选什么库」见 `frontend-transaction-standards.md`，「页面行为」见前端方案 §4。
 - 冲突裁决：任务明确要求 > `coding-constraints.md` > 本文件 > L2 > 既有代码风格。

@@ -32,6 +32,9 @@
 - 前端交易页
   - 文件：`rules/frontend-transaction-standards.md`
   - 生效条件：只写 L1/L2 **未覆盖**的增量（选型判据与基线、`domain/` 状态派生、组件契约、包体门槛），已覆盖项只引用；冲突时 L1 > L2 > 本文件
+- 前端组件库
+  - 文件：`rules/frontend-ui-baseui.md`
+  - 生效条件：改 `src/ui/**`、`styles/global.css`、Base UI 版本或业务里的按钮/输入/下拉前读；业务**禁止**直接 import `@base-ui/react/*`
 - 条件特例
   - 文件：`rules/spring-ai.mdc`
   - 生效条件：引入 Spring AI 前**先读第 0 节版本闸门**
@@ -83,7 +86,7 @@
 
 **未引入即禁止私自添加**：上述「手册推荐」列的所有组件当前都不在 POM 里。需要引入时必须先报告、由人决定；不得因为「手册推荐」或「官方示例这么写」就加依赖、改父 POM 或改命名空间。
 
-前端基线（v1 仅 H5）：React 18 + TypeScript + Vite + TanStack Query + React Router + CSS Modules + 本地翻译 SDK；日期计算统一 dayjs（IANA 时区名）；最低支持版本 `h5.3.0.0`。详见 `20261127/frontend/入境游酒店交易链路_前端技术方案.md`。
+前端基线（v1 仅 H5）：React 18 + TypeScript + Vite + TanStack Query + React Router + CSS Modules + **Base UI 1.9（`src/ui/` 薄封装）** + 本地翻译 SDK；日期计算统一 dayjs（IANA 时区名）；最低支持版本 `h5.3.0.0`。详见 `20261127/frontend/入境游酒店交易链路_前端技术方案.md`。
 
 交易页技术栈与编码规范见 `rules/frontend-transaction-standards.md`：其中「参考目标」（React 19 / Vite 8 / Tailwind / RHF+Zod 等）**不是本项目现状**，大版本升级一律走待决项 + ADR，**禁止**在业务需求里顺手升级。
 
