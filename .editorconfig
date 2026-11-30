@@ -1,0 +1,31 @@
+# 跨 IDE 格式基线：IDEA 原生读取；VSCode 装 EditorConfig for VS Code 扩展后同样生效。
+# 取值依据：仓库现有代码实测（TS 2 空格 / 单引号 / 无分号；Java 4 空格）+ VSCode 用户设置
+# （editor.tabSize=2、files.trimTrailingWhitespace=true、files.insertFinalNewline=true、editor.rulers=[300]）。
+# 注意：本文件只管「缩进/换行/编码/右边距」这类编辑器级规则，不管引号与分号——
+# 那两项在 IDEA 的 代码样式 → TypeScript → 标点符号 里设，见 20261201/idea-vscode-ts-parity.md。
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+max_line_length = 300
+
+[*.java]
+indent_size = 4
+
+[*.xml]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+
+[{*.yml,*.yaml}]
+indent_size = 2
