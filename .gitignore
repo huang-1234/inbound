@@ -6,3 +6,17 @@ target/
 
 # husky 运行时目录，由 `husky` 命令（package.json 的 prepare）自动生成
 .husky/_
+
+# Java / JVM artifacts（来自 GitHub 初始模板）
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
