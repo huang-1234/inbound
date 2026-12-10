@@ -6,7 +6,7 @@
 ## 0. 三步启动并验证（照抄即可）
 
 ```bash
-cd /Users/huangshuiqing/code/mac-mini-m6/java-code/java-code
+cd /Users/huangshuiqing/code/mac-mini-m6/java-code/inbound
 
 # ① 起 MySQL（已在跑则跳过；没有开机自启，重启机器后必须执行）
 ~/opt/mysql/start.sh
@@ -130,7 +130,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY '<新密码>';
 ### 方式 A：连真实 MySQL（接近生产口径）
 
 ```bash
-cd /Users/huangshuiqing/code/mac-mini-m6/java-code/java-code
+cd /Users/huangshuiqing/code/mac-mini-m6/java-code/inbound
 java -jar servers/target/inbound-trade-service-1.0.0.jar
 ```
 
